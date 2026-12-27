@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Waymark cheat sheet</title>
-<meta name="claude:search" content="A GeoGuessr cheat sheet with 20 picture clues from the Waymark Shorts: stop signs, letters, poles, number plates, road lines and the sun. Search or filter by what you see and read the country on a green road sign. Flip through flashcards, or take a ten-question quiz with a score. Also a geography clue guide or list of metas, with 3D road scenes.">
-<meta name="description" content="20 picture clues for GeoGuessr, with flashcards and a quiz. From the Waymark Shorts.">
+<meta name="claude:search" content="A GeoGuessr cheat sheet with 24 picture clues from the Waymark Shorts: stop signs, letters, poles, number plates, road lines and the sun. Search or filter by what you see and read the country on a green road sign. Flip through flashcards, or take a ten-question quiz with a score. Also a geography clue guide or list of metas, with 3D road scenes.">
+<meta name="description" content="24 picture clues for GeoGuessr, with flashcards and a quiz. From the Waymark Shorts.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fonts/Overpass-Regular.woff2) format("woff2")}
@@ -63,37 +63,42 @@ footer{margin-top:56px;background:var(--panel);padding-block:30px 36px;color:var
 [hidden]{display:none!important}
 </style></head><body>
 <header><img class="hero" id="hero" src="img/hero.jpg" alt="A green highway sign over a desert road that says Waymark Cheat Sheet">
-<div class="top"><div class="in"><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz me</a></nav><h1 id="title">What do you see?</h1><p id="intro">20 GeoGuessr clues from the Waymark Shorts. They're strong hints, not rules, so look for a second clue too.</p>
+<div class="top"><div class="in"><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz me</a></nav><h1 id="title">What do you see?</h1><p id="intro">24 GeoGuessr clues from the Waymark Shorts. They're strong hints, not rules, so look for a second clue too.</p>
 <div class="bar" id="bar"><input id="q" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"></div></div></div></header>
 <main class="in"><div id="v-clues"><div class="kinds" id="kinds" role="group" aria-label="Filter clues"></div><div id="list" aria-live="polite"></div><p id="none" hidden>No clue for that yet. Try a color, an object or a country.</p></div><div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div></main>
 <footer><div class="in"><p><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">Waymark on YouTube</a> posts short videos with these clues.</p><p>Pictures are drawings, so real places can look a little different. Waymark is not affiliated with GeoGuessr or Google.</p><p><strong>Privacy:</strong> We don’t collect your name or email, and we don’t use ads or tracking. Your best quiz score stays on your device. GitHub hosts this site and logs visitors’ IP addresses for security.</p></div></footer>
 <script>{
 const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads', 'Sun'];
-// kind, picture, what you see, answer, how to remember it, watch out, YouTube id ('' until the Short is public), extra search words
+// kind, picture, what you see, answer, how to remember it, watch out, YouTube id (add the release time after it and the link stays hidden until then), extra search words
 const CLUES = [
-[0,'alto','Stop sign says ALTO','Mexico or Central America','Alto also means high in Spanish, and it’s higher on the map.','','','red octagon guatemala'],
-[0,'pare','Stop sign says PARE','South America','It’s the one lower on the map.','Puerto Rico and the Dominican Republic say PARE too.','','red octagon chile brazil argentina'],
+[0,'alto','Stop sign says ALTO','Mexico or Central America','Alto also means high in Spanish, and it’s higher on the map.','','xi-NhNDExjY 2026-12-27T20:00-08:00','red octagon guatemala'],
+[0,'pare','Stop sign says PARE','South America','It’s the one lower on the map.','Puerto Rico and the Dominican Republic say PARE too.','xi-NhNDExjY 2026-12-27T20:00-08:00','red octagon chile brazil argentina'],
 [0,'pl','ł, an L with a line through it','Poland','','','h8FauUSBOm8','letter language polish'],
 [0,'cz','ř, an R with a little hook','Czechia','','','h8FauUSBOm8','letter language czech republic'],
 [0,'hu','ő, an O with two long dots','Hungary','','','h8FauUSBOm8','letter language hungarian'],
 [0,'ua','ї, an I with two dots','Ukraine','','','h8FauUSBOm8','letter language ukrainian cyrillic'],
-[1,'japan','Striped pole, and they drive on the left','Japan','Picture a bee on the left side of the road.','','','yellow black stripes'],
-[1,'korea','Striped pole, and they drive on the right','South Korea','Same stripes as Japan, other side of the road.','','','yellow black stripes'],
+[0,'is','Þ, a P with an extra bit on top','Iceland','','','5RVK070lpvc 2026-12-28T12:00-08:00','letter language icelandic thorn'],
+[0,'tr','ı, a small I with no dot','Turkey or Azerbaijan','','','5RVK070lpvc 2026-12-28T12:00-08:00','letter language turkish azerbaijani dotless'],
+[0,'de','ß, a B with a tail','Germany or Austria','','','5RVK070lpvc 2026-12-28T12:00-08:00','letter language german eszett'],
+[0,'ro','ț, a T with a tiny comma under it','Romania','','Moldova uses it too.','5RVK070lpvc 2026-12-28T12:00-08:00','letter language romanian'],
+[1,'japan','Striped pole, and they drive on the left','Japan','Picture a bee on the left side of the road.','','mVhbT2ty6SA 2026-12-27T16:00-08:00','yellow black stripes'],
+[1,'korea','Striped pole, and they drive on the right','South Korea','Same stripes as Japan, other side of the road.','','mVhbT2ty6SA 2026-12-27T16:00-08:00','yellow black stripes'],
 [1,'ladder','Concrete pole with dents like a ladder','Brazil','Climb the ladder to Brazil.','Chile, France and Senegal can have similar poles.','','steps'],
 [1,'holes','Holes go all the way down the pole','Hungary or Romania','','','YHDJ2LQzB_c','concrete holey'],
 [1,'solid','Holes stop above the ground','Poland','Poland keeps its feet dry.','','YHDJ2LQzB_c','concrete holey pole'],
 [1,'bollard','White post with a black cap','Austria','A top hat at the Vienna opera.','','UYYAJfTdskw','bollard hat reflector'],
-[2,'uk','Yellow plate on the back, white on the front','United Kingdom','','','','uk england britain number license plate'],
-[2,'nl','Yellow plates on both ends','Netherlands','Two yellow tulips: one front, one back.','It could be Luxembourg. Dutch words like “straat” mean Netherlands.','','number license plate holland dutch'],
+[2,'uk','Yellow plate on the back, white on the front','United Kingdom','','','U6-Dsm2c4cE 2026-12-27T12:00-08:00','uk england britain number license plate'],
+[2,'nl','Yellow plates on both ends','Netherlands','Two yellow tulips: one front, one back.','It could be Luxembourg. Dutch words like “straat” mean Netherlands.','U6-Dsm2c4cE 2026-12-27T12:00-08:00','number license plate holland dutch'],
 [2,'snorkel','Snorkel pipe on the Google car','Kenya','Snorkel safari.','','5qZd1j2InBg','street view car black pipe'],
 [2,'camping','Camping gear on the Google car','Mongolia','No hotels, so pack a bed.','','vUr4rUnBhiM','street view car bags roof'],
-[3,'yellowroad','Every line is yellow, and you’re in South America','Chile','Picture a yellow chili.','Chile has lots of white lines too.','','road middle edges'],
+[3,'yellowroad','Every line is yellow, and you’re in South America','Chile','Picture a yellow chili.','Chile has lots of white lines too.','HxuG48OC3yc','road middle edges'],
 [3,'safrica','Yellow edge lines, left-side driving, sun in the north','South Africa','You need all three together.','Botswana, Namibia and Eswatini can look close.','X33KXIYrWik','southern africa'],
 [4,'sunsouth','Sun in the south','Northern hemisphere','Think opposite: sun south, you’re north.','Near the equator it can be either.','','compass half europe asia north america'],
 [4,'sunnorth','Sun in the north','Southern hemisphere','Think opposite: sun north, you’re south.','Near the equator it can be either.','','compass half australia south america africa']];
 // wrong answers for the quiz, picked by hand so that none of them could also be right
 const WRONG = {alto: ['South America', 'Turkey', 'Quebec, Canada'], pare: ['Mexico or Central America', 'Turkey', 'Quebec, Canada'],
 pl: ['Czechia', 'Hungary', 'Ukraine'], cz: ['Poland', 'Hungary', 'Ukraine'], hu: ['Poland', 'Czechia', 'Ukraine'], ua: ['Poland', 'Czechia', 'Hungary'],
+is: ['Norway', 'Poland', 'Germany or Austria'], tr: ['Hungary', 'Romania', 'Poland'], de: ['Netherlands', 'Poland', 'Czechia'], ro: ['Poland', 'Hungary', 'Turkey or Azerbaijan'],
 japan: ['South Korea', 'South Africa', 'United Kingdom'], korea: ['Japan', 'Mongolia', 'Brazil'], ladder: ['Poland', 'Hungary or Romania', 'Japan'],
 holes: ['Poland', 'Brazil', 'Austria'], solid: ['Hungary or Romania', 'Brazil', 'Austria'], bollard: ['Poland', 'United Kingdom', 'Japan'],
 uk: ['Netherlands', 'Japan', 'Austria'], nl: ['United Kingdom', 'Poland', 'Austria'], snorkel: ['Mongolia', 'South Africa', 'Chile'], camping: ['Kenya', 'South Africa', 'Chile'],
@@ -114,6 +119,7 @@ function drawClues(){
   $('list').innerHTML = KINDS.map((k, i) => { const a = hit.filter(c => c[0] === i); return a.length ? `<section><h2>${k}</h2><div class="grid">${a.map(card).join('')}</div></section>` : '' }).join('');
   $('none').hidden = hit.length > 0; $('kinds').innerHTML = chips(kind);
 }
+for (const c of CLUES) { const [id, at] = c[6].split(' '); c[6] = !at || Date.now() >= Date.parse(at) ? id : ''; }
 const card = c => `<article><img src="img/${c[1]}.jpg" alt="" width="880" height="660" loading="lazy"><h3>${c[2]}</h3><p class="ans">${c[3]}</p>${c[4] ? `<p>${c[4]}</p>` : ''}${c[5] ? `<p class="but">Careful: ${c[5]}</p>` : ''}${c[6] ? `<div><a href="https://www.youtube.com/shorts/${c[6]}" aria-label="Watch the Short: ${c[2]}">Watch the Short</a></div>` : ''}</article>`;
 $('q').addEventListener('input', drawClues);
 $('kinds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kind = +b.dataset.k; drawClues(); $('kinds').children[kind+1].focus(); } });
