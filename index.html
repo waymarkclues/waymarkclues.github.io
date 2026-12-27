@@ -21,7 +21,7 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 8p
 input{flex:1 1 260px;height:52px;border:3px solid #fff;border-radius:10px;padding:4px 16px 0;font:600 18px Overpass,system-ui,sans-serif;background:#fff;color:#14211b}
 input::placeholder{color:#5c6a62;opacity:1}
 button{font:600 16px/1 Overpass,system-ui,sans-serif;min-height:44px;padding:4px 16px 0;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-nav{display:flex;gap:8px;margin-bottom:22px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 nav a{flex:0 1 150px;min-height:48px;display:grid;place-items:center;padding:6px 10px 2px;border-radius:10px;border:2px solid #ffffff80;color:#fff;font-weight:600;text-decoration:none;text-align:center}
 nav a[aria-current]{background:var(--yellow);border-color:var(--yellow);color:#14211b;font-weight:800}
 .play{max-width:620px;margin:auto;padding-top:22px}
@@ -60,13 +60,25 @@ article p{margin:10px 0 0}.but{color:var(--soft)}
 article a{display:inline-block;margin-top:8px;padding-block:8px;color:var(--link);font-weight:600}
 #none{padding-block:40px;font-size:19px}
 footer{margin-top:56px;background:var(--panel);padding-block:30px 36px;color:var(--soft)}footer p{margin:0 0 8px;max-width:70ch}footer a{color:var(--link);font-weight:600}
+.wide{max-width:none}.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;max-width:760px}
+.modes button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:24px 22px 18px;background:var(--sign);border-color:var(--sign);color:#fff;border-radius:16px;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 7px #fff;line-height:1.35}
+.modes b{font-size:32px;line-height:1.1;font-weight:800}.modes small{font-size:15px;color:var(--yellow)}
+.bar{display:flex;align-items:center;gap:16px;margin-bottom:10px}.bar .count{flex:1;margin:0}#v-practice{scroll-margin-top:12px}.spot{position:relative}.pano,.chart{position:relative;border-radius:12px;overflow:hidden;background:#12291f}
+.pano{height:clamp(260px,58vh,640px)}.hard .pano{height:clamp(340px,66vh,720px)}.hard .tip{left:10px;top:10px;bottom:auto;translate:none}
+.map{position:absolute;right:12px;bottom:12px;width:260px;display:grid;gap:8px}.map.big{width:min(64%,680px)}.chart{height:165px;background:#a9d3ea;box-shadow:0 0 0 2px #fff,0 4px 16px #0007}.big .chart{height:clamp(200px,42vh,460px)}.map:not(.big) .zoom,.less{display:none}.map .go{width:100%}#p-a:empty{display:none}
+.pano canvas,.chart canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.chart canvas{cursor:crosshair}.spot canvas:focus-visible{outline-offset:-4px}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}.zoom button{width:44px;padding:0;font-size:24px;background:#fff;color:#14211b;border-color:#14211b40}
+.wait{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:12px;margin:0;padding:20px;text-align:center;color:#fff;pointer-events:none}.wait button{pointer-events:auto}.loading .wait{display:grid}.loading canvas{opacity:0}.loading .tip{display:none}
+.tip{position:absolute;left:50%;bottom:12px;translate:-50%;margin:0;padding:7px 14px 4px;border-radius:9px;background:#0b1d16d9;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none}
+.wide .opts{margin-top:14px}.wide .go:disabled{background:var(--panel);border-color:var(--line);color:var(--soft);cursor:default}.say a,.done li a{color:var(--link)}.wide .done{max-width:620px;margin:auto}.wide .done li{justify-content:space-between}.wide .done li span{font-size:15px;line-height:1.45}.wide .done li strong{font-size:18px}.wide .done li b{font-size:20px}
+@media(max-width:600px){nav a{flex:1 1 40%}.pano{height:48vh}.hard .pano{height:max(400px,64vh)}.map{right:10px;bottom:10px;width:150px}.map.big{width:calc(100% - 20px)}.chart{height:105px}.big .chart{height:max(200px,34vh)}.less{display:block}}@media(hover:none){.less{display:block}}
 [hidden]{display:none!important}
 </style></head><body>
 <header><img class="hero" id="hero" src="img/hero.jpg" alt="A green highway sign over a desert road that says Waymark Cheat Sheet">
-<div class="top"><div class="in"><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz me</a></nav><h1 id="title">What do you see?</h1><p id="intro">24 GeoGuessr clues from the Waymark Shorts. They're strong hints, not rules, so look for a second clue too.</p>
+<div class="top"><div class="in"><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz me</a><a href="#practice">Practice</a></nav><h1 id="title">What do you see?</h1><p id="intro">24 GeoGuessr clues from the Waymark Shorts. They're strong hints, not rules, so look for a second clue too.</p>
 <div class="bar" id="bar"><input id="q" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"></div></div></div></header>
-<main class="in"><div id="v-clues"><div class="kinds" id="kinds" role="group" aria-label="Filter clues"></div><div id="list" aria-live="polite"></div><p id="none" hidden>No clue for that yet. Try a color, an object or a country.</p></div><div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div></main>
-<footer><div class="in"><p><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">Waymark on YouTube</a> posts short videos with these clues.</p><p>Pictures are drawings, so real places can look a little different. Waymark is not affiliated with GeoGuessr or Google.</p><p><strong>Privacy:</strong> We don’t collect your name or email, and we don’t use ads or tracking. Your best quiz score stays on your device. GitHub hosts this site and logs visitors’ IP addresses for security.</p></div></footer>
+<main class="in"><div id="v-clues"><div class="kinds" id="kinds" role="group" aria-label="Filter clues"></div><div id="list" aria-live="polite"></div><p id="none" hidden>No clue for that yet. Try a color, an object or a country.</p></div><div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div><div class="play wide" id="v-practice" hidden></div></main>
+<footer><div class="in"><p><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">Waymark on YouTube</a> posts short videos with these clues.</p><p>Clue pictures are drawings, so real places can look a little different. Practice photos are real, from <a href="https://panoramax.fr">Panoramax</a> (<a href="credits.html">photo credits, with the answers</a>). Map: Natural Earth. Waymark is not affiliated with GeoGuessr or Google.</p><p><strong>Privacy:</strong> We don’t collect your name or email, and we don’t use ads or tracking. Your best scores stay on your device. GitHub hosts this site and logs visitors’ IP addresses for security.</p></div></footer>
 <script>{
 const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads', 'Sun'];
 // kind, picture, what you see, answer, how to remember it, watch out, YouTube id (add the release time after it and the link stays hidden until then), extra search words
@@ -103,7 +115,7 @@ japan: ['South Korea', 'South Africa', 'United Kingdom'], korea: ['Japan', 'Mong
 holes: ['Poland', 'Brazil', 'Austria'], solid: ['Hungary or Romania', 'Brazil', 'Austria'], bollard: ['Poland', 'United Kingdom', 'Japan'],
 uk: ['Netherlands', 'Japan', 'Austria'], nl: ['United Kingdom', 'Poland', 'Austria'], snorkel: ['Mongolia', 'South Africa', 'Chile'], camping: ['Kenya', 'South Africa', 'Chile'],
 yellowroad: ['Brazil', 'Argentina', 'Peru'], safrica: ['Australia', 'United Kingdom', 'Japan'], sunsouth: ['Southern hemisphere'], sunnorth: ['Northern hemisphere']};
-const VIEWS = {clues: ['What do you see?', $0('intro').textContent], flashcards: ['Flashcards', 'Look at the picture, say the country, then tap the card to check.'], quiz: ['Quiz me', 'Ten clues. Pick the best guess for each one.']};
+const VIEWS = {clues: ['What do you see?', $0('intro').textContent], flashcards: ['Flashcards', 'Look at the picture, say the country, then tap the card to check.'], quiz: ['Quiz me', 'Ten clues. Pick the best guess for each one.'], practice: ['Practice', 'Stand in a real place, look around, and work out where you are.']};
 function $0(i){ return document.getElementById(i) }
 const $ = $0, plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), clue = id => CLUES.find(c => c[1] === id);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a };
@@ -172,9 +184,16 @@ $('v-quiz').addEventListener('click', e => {
   }
 });
 
+// Practice lives in practice.js and only loads when someone opens the tab
+let P;
+function openPractice(){
+  if (P) return; const box = $('v-practice'); box.innerHTML = '<p>Loading practice…</p>';
+  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
+    .catch(() => { P = null; box.innerHTML = '<p>Practice didn’t load. Check your connection.</p><div class="row"><button class="go">Try again</button></div>'; box.querySelector('button').onclick = openPractice; });
+}
 function show(){
   const v = view(); $('title').textContent = VIEWS[v][0]; $('intro').textContent = VIEWS[v][1];
-  $('hero').hidden = $('bar').hidden = v !== 'clues'; $('v-clues').hidden = v !== 'clues'; $('v-cards').hidden = v !== 'flashcards'; $('v-quiz').hidden = v !== 'quiz';
+  $('hero').hidden = $('bar').hidden = v !== 'clues'; $('v-clues').hidden = v !== 'clues'; $('v-cards').hidden = v !== 'flashcards'; $('v-quiz').hidden = v !== 'quiz'; $('v-practice').hidden = v !== 'practice'; if (v === 'practice') openPractice();
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
 addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
