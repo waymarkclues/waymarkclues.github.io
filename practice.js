@@ -2,7 +2,7 @@
 // Places are in places.json (made by scripts/practice/build.py), the map is map.json (Natural Earth, public domain).
 window.Practice = async (root, clues) => {
 const [PLACES, MAP] = await Promise.all(['places.json', 'map.json'].map(f => fetch(f).then(r => { if (!r.ok) throw Error(f); return r.json() })));
-const ROUNDS = 5, MAX = {easy: 1000, hard: 5000};
+const ROUNDS = 5, MAX = {easy: 1000, hard: 5000}, ME = window.Waymark;
 // wrong answers for Easy: countries that really look alike
 const LIKE = {'France': 'Belgium,Switzerland,Italy,Spain,Portugal', 'Germany': 'Austria,Netherlands,Czechia,Poland,Denmark', 'Spain': 'Portugal,Italy,Greece,France,Mexico', 'Italy': 'Spain,Greece,Croatia,France,Portugal',
 'United Kingdom': 'Ireland,Australia,New Zealand,Belgium,Netherlands', 'Ireland': 'United Kingdom,New Zealand,Australia,Norway,Netherlands', 'Norway': 'Sweden,Finland,Iceland,Switzerland,Canada', 'Sweden': 'Norway,Finland,Denmark,Estonia,Poland',
@@ -13,7 +13,7 @@ const LIKE = {'France': 'Belgium,Switzerland,Italy,Spain,Portugal', 'Germany': '
 'Mexico': 'Guatemala,Colombia,Peru,Spain,Brazil', 'Brazil': 'Colombia,Argentina,Uruguay,Portugal,Mexico', 'Argentina': 'Uruguay,Chile,Brazil,Spain,South Africa', 'Peru': 'Bolivia,Ecuador,Colombia,Mexico,Guatemala',
 'Japan': 'South Korea,Taiwan,Thailand,Malaysia,Singapore', 'Taiwan': 'Japan,South Korea,Malaysia,Thailand,Philippines', 'Philippines': 'Indonesia,Malaysia,Thailand,Taiwan,Vietnam', 'India': 'Sri Lanka,Bangladesh,Thailand,Philippines,Malaysia',
 'Australia': 'New Zealand,South Africa,United Kingdom,United States,Ireland', 'New Zealand': 'Australia,United Kingdom,Ireland,South Africa,Canada', 'South Africa': 'Australia,Botswana,Spain,Argentina,Portugal', 'Morocco': 'Tunisia,Spain,Turkey,Jordan,Senegal'};
-const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+const shuffle = (a, r = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), num = n => Math.round(n).toLocaleString('en-US');
 const $ = s => root.querySelector(s), store = {get: m => { try { return +localStorage.getItem('waymark-practice-' + m) || 0 } catch { return 0 } }, set: (m, v) => { try { localStorage.setItem('waymark-practice-' + m, v) } catch {} }};
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -98,18 +98,36 @@ function chart(cv, onpin, busy){
   }, px: ll => px(toXY(ll))};
 }
 
+// ---- Daily Drive: the same five places for everyone. Every photo comes up once before any comes back
+const dice = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
+function dailyList(day){
+  const n = Math.floor(PLACES.length / ROUNDS), r = dice(Math.floor(day / n)), all = shuffle([...PLACES].sort((a, b) => a.f < b.f ? -1 : 1), r), sets = Array.from({length: n}, () => []), fits = (s, p) => s.length < ROUNDS && !s.some(q => q.c === p.c);
+  for (const p of all) sets.find(s => fits(s, p))?.push(p);
+  const s = sets[day % n]; for (const p of all) if (fits(s, p)) s.push(p); return s;
+}
+// is the pin inside the country?
+const pen = document.createElement('canvas').getContext('2d'), inside = (name, ll) => { const l = land().find(l => l.name === name), [x, y] = toXY(ll); return !!l && pen.isPointInPath(l.p, x, y, 'evenodd') };
+function stamped(country){
+  const before = ME.level().name; if (!ME.stamp(country)) return ''; const now = ME.level().name;
+  $('.spot').insertAdjacentHTML('beforeend', `<div class="thump" aria-hidden="true"><span class="stamp"><b>${country}</b>${ME.date(ME.today())}</span></div>`);
+  return ` New stamp!${now !== before ? ` You’re now ${now === 'Explorer' ? 'an' : 'a'} ${now}.` : ''}`;
+}
+
 // ---- the game
 let G, V, M;
 const credit = p => `Photo: ${p.w}, <a href="${p.lu}">${p.l}</a>, <a href="https://api.panoramax.xyz/#focus=pic&pic=${p.id}">Panoramax</a> (edited)`;
 const hint = p => { const c = clues.find(c => c[3] === p.c || c[3].split(' or ').includes(p.c)); return c ? `<p>From the cheat sheet: ${c[2]}. Think ${c[3]}.</p>` : '' };
 function menu(){
   G = V = M = null; const b = m => store.get(m) ? `Your best: ${num(store.get(m))}` : 'No score yet';
-  root.innerHTML = `<div class="modes"><button class="sign" data-p="easy"><svg viewBox="0 0 240 130" aria-hidden="true">${[[6, 8], [124, 8], [6, 70], [124, 70]].map(([x, y], i) => `<g ${i === 1 ? 'class="hop"' : ''}><rect x="${x}" y="${y}" width="110" height="52" rx="9" fill="${i === 1 ? '#ffc53d' : '#fff'}" ${i === 1 ? '' : 'opacity=".22"'}/>${i === 1 ? '<path d="m164 34 11 11 20-22" fill="none" stroke="#14211b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' : ''}</g>`).join('')}</svg><b>Easy</b><span>Pick from four countries</span><small>${b('easy')}</small></button><button class="sign" data-p="hard"><svg viewBox="0 0 240 130" aria-hidden="true"><path d="m8 34 72-22 80 22 72-22v84l-72 22-80-22-72 22Z" fill="#fff" opacity=".22"/><path d="M80 12v84m80-62v84" stroke="#fff" stroke-width="3" opacity=".45"/><path class="hop" d="M122 92c-6-14-26-26-26-46a26 26 0 0 1 52 0c0 20-20 32-26 46Zm0-37a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" fill="#ffc53d"/></svg><b>Hard</b><span>Drop a pin on the map. Closer is better.</span><small>${b('hard')}</small></button></div>`;
+  const d = ME.status(), say = d.done ? `Done today: ${d.right} out of ${ROUNDS}. Next one in ${ME.until()}.` : d.started ? 'You’re partway through. Finish today’s drive.' : d.onSpare ? `Drive today and your spare tire saves your ${ME.days(d.streak)}.` : d.streak ? `Drive today to keep your ${ME.days(d.streak)}.` : 'Same 5 places for everyone today. One try each.';
+  root.innerHTML = `<div class="modes"><button class="drive" data-p="daily"><span><b>Daily Drive</b>${say}</span>${ME.week()}<span class="btn go">${d.done ? 'See result' : d.started ? 'Keep going' : 'Start'}</span></button><button class="sign" data-p="easy"><svg viewBox="0 0 240 130" aria-hidden="true">${[[6, 8], [124, 8], [6, 70], [124, 70]].map(([x, y], i) => `<g ${i === 1 ? 'class="hop"' : ''}><rect x="${x}" y="${y}" width="110" height="52" rx="9" fill="${i === 1 ? '#ffc53d' : '#fff'}" ${i === 1 ? '' : 'opacity=".22"'}/>${i === 1 ? '<path d="m164 34 11 11 20-22" fill="none" stroke="#14211b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' : ''}</g>`).join('')}</svg><b>Easy</b><span>Pick from four countries</span><small>${b('easy')}</small></button><button class="sign" data-p="hard"><svg viewBox="0 0 240 130" aria-hidden="true"><path d="m8 34 72-22 80 22 72-22v84l-72 22-80-22-72 22Z" fill="#fff" opacity=".22"/><path d="M80 12v84m80-62v84" stroke="#fff" stroke-width="3" opacity=".45"/><path class="hop" d="M122 92c-6-14-26-26-26-46a26 26 0 0 1 52 0c0 20-20 32-26 46Zm0-37a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" fill="#ffc53d"/></svg><b>Hard</b><span>Drop a pin on the map. Closer is better.</span><small>${b('hard')}</small></button></div>`;
 }
-function begin(mode){
-  const seen = new Set(), list = shuffle(PLACES).filter(p => !seen.has(p.c) && seen.add(p.c)).slice(0, ROUNDS);
-  G = {mode, at: 0, score: 0, log: [], list};
-  if (history.state?.game) history.replaceState({game: 1}, ''); else history.pushState({game: 1}, '');
+function begin(kind){
+  const day = kind === 'daily' ? ME.today() : 0, mode = day ? 'easy' : kind, seen = new Set(), list = shuffle(PLACES).filter(p => !seen.has(p.c) && seen.add(p.c)).slice(0, ROUNDS);
+  G = {mode, day, at: 0, score: 0, log: [], list: day ? dailyList(day) : list};
+  if (day) for (const a of ME.picks(day)) { const p = G.list[G.at++], points = +(a === p.c); G.score += points; G.log.push({p, points}) } // carry on where they left off
+  if (history.state?.game) history.replaceState({game: 1}, ''); else history.pushState({game: 1}, ''); was = location.hash;
+  if (G.at >= ROUNDS) return finish();
   root.innerHTML = `<div class="bar"><button data-p="back">Back</button><p class="count"><span id="p-n" tabindex="-1"></span><span id="p-s"></span></p></div><div class="track"><i id="p-t"></i></div>
     <div class="spot ${mode}"><div class="pano loading"><canvas tabindex="0" role="img" aria-label="A real place. Drag or use the arrow keys to look around."></canvas><p class="wait"></p><div class="zoom"><button data-p="in" aria-label="Zoom in">+</button><button data-p="out" aria-label="Zoom out">−</button></div><p class="tip">Drag to look around</p></div>
     ${mode === 'hard' ? '<div class="map"><div class="chart"><canvas tabindex="0" role="application" aria-label="World map. Tap to drop your pin. With a keyboard, use the arrow keys to move, plus and minus to zoom, and Enter to drop the pin."></canvas><div class="zoom"><button data-p="min" aria-label="Zoom map in">+</button><button data-p="mout" aria-label="Zoom map out">−</button><button data-p="small" class="less" aria-label="Make the map smaller">↘</button></div></div><div id="p-a"></div></div>' : ''}</div>${mode === 'easy' ? '<div id="p-a"></div>' : ''}<div class="result"><div class="say" id="p-r" role="status"></div><div id="p-x"></div></div>`;
@@ -125,36 +143,51 @@ function corner(el){
   $('.chart canvas').addEventListener('focus', grow); $('.chart canvas').addEventListener('keydown', () => { first = 0 }, true); $('.pano canvas').addEventListener('pointerdown', shrink); $('.pano canvas').addEventListener('focus', () => { if (!G?.done) shrink() });
   return () => first; // the tap that opens the map doesn't drop a pin
 }
+const tally = () => G.day ? `${G.score} right` : `Score ${num(G.score)}`;
 function round(focus){
-  const p = G.list[G.at]; G.done = 0; G.pin = null; $('#p-n').textContent = `Place ${G.at + 1} of ${ROUNDS}`; $('#p-s').textContent = `Score ${num(G.score)}`; $('#p-t').style.width = G.at / ROUNDS * 100 + '%'; $('#p-r').innerHTML = $('#p-x').innerHTML = '';
-  if (G.mode === 'easy') { G.opts = shuffle([p.c, ...shuffle(LIKE[p.c].split(',')).slice(0, 3)]); $('#p-a').innerHTML = `<div class="opts">${G.opts.map((o, i) => `<button data-o="${i}">${o}</button>`).join('')}</div>` }
+  const p = G.list[G.at]; G.done = 0; G.pin = null; $('.thump')?.remove(); $('#p-n').textContent = `Place ${G.at + 1} of ${ROUNDS}`; $('#p-s').textContent = tally(); $('#p-t').style.width = G.at / ROUNDS * 100 + '%'; $('#p-r').innerHTML = $('#p-x').innerHTML = '';
+  if (G.mode === 'easy') { const r = G.day ? dice(G.day * 10 + G.at + 1e6) : Math.random; G.opts = shuffle([p.c, ...shuffle(LIKE[p.c].split(','), r).slice(0, 3)], r); $('#p-a').innerHTML = `<div class="opts">${G.opts.map((o, i) => `<button data-o="${i}">${o}</button>`).join('')}</div>` }
   else { $('.map').classList.remove('big'); M.reset(); $('#p-a').innerHTML = '<button data-p="guess" class="go" disabled>Drop a pin</button>' }
   V.show(p); if (focus) { $('#p-n').focus({preventScroll: true}); root.scrollIntoView() }
 }
 function settle(points, line){
-  const p = G.list[G.at]; G.done = 1; G.score += points; G.log.push({p, points}); V.pause(); $('#p-s').textContent = `Score ${num(G.score)}`; $('#p-t').style.width = (G.at + 1) / ROUNDS * 100 + '%';
-  $('#p-r').innerHTML = `<p><strong>${line}</strong></p>${hint(p)}<p class="but">${credit(p)}</p>`; $('#p-x').innerHTML = `<div class="row"><button data-p="next" class="go">${G.at + 1 < ROUNDS ? 'Next place' : 'See your score'}</button></div>`; $('[data-p=next]').focus({preventScroll: true});
+  const p = G.list[G.at]; G.done = 1; G.score += points; G.log.push({p, points}); V.pause(); $('#p-s').textContent = tally(); $('#p-t').style.width = (G.at + 1) / ROUNDS * 100 + '%';
+  $('#p-r').innerHTML = `<p><strong>${line}</strong></p>${hint(p)}<p class="but">${credit(p)}</p>`; $('#p-x').innerHTML = `<div class="row"><button data-p="next" class="go">${G.at + 1 < ROUNDS ? 'Next place' : G.day ? 'See your result' : 'See your score'}</button></div>`; $('[data-p=next]').focus({preventScroll: true});
 }
 function pick(i){
   if (G.done) return; const p = G.list[G.at], ok = G.opts[i] === p.c;
   root.querySelectorAll('[data-o]').forEach((b, j) => { b.disabled = true; if (G.opts[j] === p.c) { b.className = 'yes'; b.textContent += ' ✓' } else if (j === i) { b.className = 'no'; b.textContent += ' ✗' } });
-  settle(ok ? MAX.easy : 0, ok ? `Right! It’s ${p.c}.` : `Not quite. It’s ${p.c}.`);
+  if (G.day) ME.pick(G.day, G.opts[i], ok, ROUNDS);
+  settle(ok ? G.day ? 1 : MAX.easy : 0, ok ? `Right! It’s ${p.c}.${stamped(p.c)}` : `Not quite. It’s ${p.c}.`);
 }
 function guess(){
   if (G.done || !G.pin) return; const p = G.list[G.at], d = km(G.pin, p.ll), s = d < 25 ? MAX.hard : Math.round(MAX.hard * Math.exp(-d / 2000)); G.done = 1; $('.map').classList.add('big'); $('#p-a').innerHTML = ''; M.reveal(p.ll);
-  settle(s, `${p.c}. You were ${d < 1 ? 'less than 1' : num(d)} km (${num(Math.max(d * .6214, 1))} mi) away: ${num(s)} point${s === 1 ? '' : 's'}.`);
+  settle(s, `${p.c}. You were ${d < 1 ? 'less than 1' : num(d)} km (${num(Math.max(d * .6214, 1))} mi) away: ${num(s)} point${s === 1 ? '' : 's'}.${d < 25 || inside(p.c, G.pin) ? stamped(p.c) : ''}`);
+}
+let shown; // the day on the result page, which can be yesterday just after midnight
+const share = () => { const d = ME.status(), day = shown, right = dailyList(day).filter((p, i) => ME.picks(day)[i] === p.c).length; return `Waymark Daily Drive ${ME.number(day)}\n${dailyList(day).map((p, i) => ME.picks(day)[i] === p.c ? '🟩' : '⬜').join('')} ${right} out of ${ROUNDS}\n${d.streak > 1 ? ME.days(d.streak) + '\n' : ''}https://waymarkclues.github.io/#daily` };
+async function send(b){
+  const text = share(); try { if (matchMedia('(pointer:coarse)').matches && navigator.share) return await navigator.share({text}); await navigator.clipboard.writeText(text); b.textContent = 'Copied' }
+  catch (e) { if (e.name !== 'AbortError') $('#p-copy').innerHTML = `<label>Copy this:<textarea rows="4" readonly>${text}</textarea></label>`, $('#p-copy textarea').select() }
+}
+function result(){
+  shown = G.day; const d = ME.status(), line = d.streak > 1 ? `${ME.days(d.streak)}.${d.spareUsed === G.day - 1 ? ' Your spare tire saved it.' : ''} Come back tomorrow to keep it going.` : 'Your streak starts today. Come back tomorrow to keep it going.';
+  root.innerHTML = `<div class="done daily"><h2 tabindex="-1">${G.score} out of ${ROUNDS}</h2><p>${line}</p><div class="drive">${ME.week()}</div><div class="row"><a class="btn" href="#passport">Passport</a><button data-p="share" class="go">Share result</button></div><div id="p-copy" role="status"></div><p class="but">${G.day < ME.today() ? 'A new drive is ready.' : `Next drive in ${ME.until()}.`}</p><ul>${G.log.map(({p, points}) => `<li><span><strong>${p.c}</strong><br>${credit(p)}</span><b aria-label="${points ? 'Right' : 'Wrong'}">${points ? '✓' : '✗'}</b></li>`).join('')}</ul><div class="row"><button data-p="back">Back</button></div></div>`;
+  G = V = M = null; $('h2').focus({preventScroll: true}); root.scrollIntoView();
 }
 function finish(){
+  if (G.day) return result();
   const best = store.get(G.mode), top = G.score > best; if (top) store.set(G.mode, G.score); const mode = G.mode, all = ROUNDS * MAX[mode];
   root.innerHTML = `<div class="done"><h2 tabindex="-1">${num(G.score)} out of ${num(all)}</h2><p>${top ? 'That’s your best score yet.' : `Your best is ${num(best)}.`}</p><ul>${G.log.map(({p, points}) => `<li><span><strong>${p.c}</strong><br>${credit(p)}</span><b>${num(points)}</b></li>`).join('')}</ul><div class="row"><button data-p="back">Back</button><button data-p="${mode}" class="go">Play again</button></div></div>`;
   G = V = M = null; $('h2').focus({preventScroll: true}); root.scrollIntoView();
 }
 root.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; if (b.dataset.o) return pick(+b.dataset.o);
-  ({easy: () => begin('easy'), hard: () => begin('hard'), back: () => history.state?.game ? history.back() : leave(), in: () => V.zoom(.8), out: () => V.zoom(1.25), min: () => M.zoom(1.6), mout: () => M.zoom(1 / 1.6), small: () => $('.map').classList.remove('big'), guess, reload: () => V.show(G.list[G.at]), next: () => { G.at++; G.at < ROUNDS ? round(1) : finish() }})[b.dataset.p]?.();
+  ({daily: () => begin('daily'), share: () => send(b), easy: () => begin('easy'), hard: () => begin('hard'), back: () => history.state?.game ? history.back() : leave(), in: () => V.zoom(.8), out: () => V.zoom(1.25), min: () => M.zoom(1.6), mout: () => M.zoom(1 / 1.6), small: () => $('.map').classList.remove('big'), guess, reload: () => V.show(G.list[G.at]), next: () => { G.at++; G.at < ROUNDS ? round(1) : finish() }})[b.dataset.p]?.();
 });
 // the browser's own back button also leaves a game for the mode menu. Switching tabs keeps the game going
 const leave = () => { menu(); $('[data-p=easy]').focus({preventScroll: true}); scrollTo(0, 0) }; let was = location.hash;
 addEventListener('popstate', () => { if (was === '#practice' && location.hash === was && !history.state?.game && !$('.modes')) leave(); was = location.hash });
-menu(); return {get g(){ return G }, get v(){ return V }, get m(){ return M }, PLACES, LIKE, km};
+addEventListener('visibilitychange', () => { if (!document.hidden && $('.modes')) menu() });
+menu(); return {daily: () => { if (!G?.day || G.day !== ME.today()) begin('daily') }, menu: () => { if ($('.modes')) menu() }, dailyList, inside, get g(){ return G }, get v(){ return V }, get m(){ return M }, PLACES, LIKE, km};
 };

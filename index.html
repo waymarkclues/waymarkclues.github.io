@@ -5,25 +5,26 @@
 <meta name="description" content="28 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
 <meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="28 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg"><link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg"><link rel="stylesheet" href="style.css?v=3">
 </head><body>
 <div class="nav"><a class="logo" href="#clues" aria-label="Waymark home"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#c)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#practice">Practice</a></nav><a class="yt" href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></div>
 <div class="page">
 <div id="v-clues"><header class="scene hero"><div class="gantry"><div class="sign"><h1>Know where you are.</h1><p>28 picture clues for GeoGuessr. Type what you see and get the country.</p>
 <form class="find" id="find" role="search"><input id="hq" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"><button class="go" id="hgo">Show all 28</button></form>
 <div class="try">Try: <button data-t="stripe">stripes</button><button data-t="letter">letters</button><button data-t="car">the Google car</button></div></div></div></header>
-<main class="in"><section class="band"><h2>Pick your road</h2><p class="lead">Learn a clue, test yourself, then try it in a real place.</p><div class="bento" id="bento"></div></section>
+<main class="in"><section class="band"><h2>Pick your road</h2><p class="lead">Learn a clue, test yourself, then try it in a real place.</p><div id="drive"></div><div class="bento" id="bento"></div></section>
 <section class="band clues-end" id="results"><h2>What do you see?</h2><p class="lead">These are strong hints, not rules, so look for a second clue too.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search clues" aria-label="Search clues" autocomplete="off"><div class="kinds" id="kinds" role="group" aria-label="Filter clues"></div></div>
 <div class="grid" id="list" aria-live="polite"></div><p id="none" hidden>No clue for that yet. Try a color, an object or a country.</p></section></main></div>
 <main class="scene stage" id="stage" hidden><div class="in two"><div class="side"><div class="sign"><h1 id="title"></h1><p id="intro"></p><ul id="facts"></ul><button id="hidesign">Hide sign</button></div><button class="showsign" id="showsign"><b aria-hidden="true">→</b><span>Show sign</span></button></div>
-<div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div><div class="play" id="v-practice" hidden></div></div></main>
+<div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div><div class="play" id="v-practice" hidden></div><div class="play" id="v-passport" hidden></div></div></main>
 </div>
 <footer><div class="in"><div class="foot"><div><a class="logo" href="#clues"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="d"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#d)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><p>Learn to read the world, one clue at a time.</p></div>
-<div><h2>Learn</h2><ul><li><a href="#clues">Clues</a></li><li><a href="#flashcards">Flashcards</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#practice">Practice</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="#clues">Clues</a></li><li><a href="#flashcards">Flashcards</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#practice">Practice</a></li><li><a href="#passport">Passport</a></li></ul></div>
 <div><h2>Waymark</h2><ul><li><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div></div>
 <div class="end"><span>© 2026 Waymark</span><span>Not affiliated with GeoGuessr or Google. Map: Natural Earth.</span></div></div></footer>
+<script src="progress.js?v=1"></script>
 <script>{
 const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads', 'Sun'];
 // kind, picture, what you see, answer, how to remember it, watch out, YouTube id (add the release time after it and the link stays hidden until then), extra search words
@@ -66,13 +67,14 @@ holes: ['Poland', 'Brazil', 'Austria'], solid: ['Hungary or Romania', 'Brazil', 
 uk: ['Netherlands', 'Japan', 'Austria'], nl: ['United Kingdom', 'Poland', 'Austria'], snorkel: ['Mongolia', 'South Africa', 'Chile'], camping: ['Kenya', 'South Africa', 'Chile'],
 yellowroad: ['Brazil', 'Argentina', 'Peru'], safrica: ['Australia', 'United Kingdom', 'Japan'], sunsouth: ['Southern hemisphere'], sunnorth: ['Northern hemisphere']};
 const VIEWS = {clues: [], flashcards: ['Flashcards', 'Look at the picture, say the country, then flip the card.', [[CLUES.length, 'clues to learn'], ['← →', 'still learning, or know it']]],
-quiz: ['Quiz me', 'Pick the best guess for each clue.', [[10, 'questions'], ['1–4', 'keys pick an answer']]], practice: ['Practice', 'Stand in a real place, look around, and work out where you are.', [[5, 'places in each game'], [33, 'countries'], ['360°', 'real photos']]]};
+quiz: ['Quiz me', 'Pick the best guess for each clue.', [[10, 'questions'], ['1–4', 'keys pick an answer']]], practice: ['Practice', 'Stand in a real place, look around, and work out where you are.', [[5, 'places in each game'], [33, 'countries'], ['360°', 'real photos']]],
+passport: ['Passport', 'Get a country right in Practice and it stamps your passport.', []]};
 function $0(i){ return document.getElementById(i) }
 const $ = $0, plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), clue = id => CLUES.find(c => c[1] === id);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a };
 const chips = on => ['All', ...KINDS].map((k, i) => `<button data-k="${i-1}" aria-pressed="${on === i-1}">${k}</button>`).join('');
 const bar = (n, of) => `<div class="track"><i style="width:${n / of * 100}%"></i></div>`;
-const view = () => { const h = location.hash.slice(1); return h in VIEWS ? h : 'clues' };
+const view = () => { const h = location.hash.slice(1); return h === 'daily' ? 'practice' : h in VIEWS ? h : 'clues' };
 
 // Clues
 let kind = -1;
@@ -150,18 +152,39 @@ $('v-quiz').addEventListener('click', e => {
   }
 });
 
+// Streak and passport. progress.js keeps the numbers, this draws them
+const FLAME = '<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M13 1c1 6 9 9 9 17a10 10 0 0 1-20 0c0-4 2-7 4-9 0 3 1 4 3 5 1-5 0-9 4-13Z" fill="#ff5a36"/><path d="M12 27a5 5 0 0 1-5-5c0-3 3-4 4-8 3 2 6 5 6 8a5 5 0 0 1-5 5Z" fill="#ffc53d"/></svg>';
+const chip = document.createElement('a'); chip.className = 'streak'; chip.href = '#passport'; document.querySelector('.nav nav').after(chip);
+function drawMe(){
+  const d = Waymark.status(), l = Waymark.level(d.count), days = Waymark.days(d.streak);
+  chip.innerHTML = d.streak ? `${FLAME}<b>${d.streak}</b>` : 'Passport'; chip.dataset.on = !!d.streak; d.streak ? chip.setAttribute('aria-label', `${days}. Open your passport`) : chip.removeAttribute('aria-label');
+  document.querySelector('.nav').classList.toggle('hot', !!d.streak);
+  const say = d.done ? `Done for today. ${days}. Next drive in ${Waymark.until()}.` : d.onSpare ? `Drive today and your spare tire saves your ${days}.` : d.streak ? `Drive today to keep your ${days}.` : 'Five places a day, the same for everyone. Finish them to start a streak.';
+  $('drive').innerHTML = `<a class="tile drive" href="#daily"><span><b>Daily Drive</b>${say}</span>${Waymark.week()}<span class="btn go">${d.done ? 'See result' : d.started ? 'Keep going' : 'Start driving'}</span></a>`;
+  const got = Object.entries(d.stamps).sort((a, b) => a[1] - b[1]), blank = Math.max(0, Waymark.TOTAL - got.length);
+  $('v-passport').innerHTML = `<div class="level"><h2>${l.name}</h2><p>${l.next ? `${l.left} more stamp${l.left === 1 ? '' : 's'} to ${l.next}` : 'You have every stamp'}</p></div>${bar(l.next ? d.count - l.from : 1, l.next ? l.to - l.from : 1)}
+    <div class="drive">${Waymark.week()}<a class="btn go" href="#daily">${d.done ? 'See today’s result' : 'Drive today'}</a></div>
+    <div class="stamps" role="list">${got.map(([c, day]) => `<span class="stamp" role="listitem"><b>${c}</b>${Waymark.date(day)}</span>`).join('')}${'<span class="stamp blank" aria-hidden="true"></span>'.repeat(blank)}</div>
+    <p class="but">You can miss one day a week: your spare tire covers it. Everything here is saved in this browser only.</p>`;
+  if (view() === 'passport') drawFacts();
+}
+const drawFacts = () => { const d = Waymark.status(); $('facts').innerHTML = [[d.streak, 'day streak'], [d.best, 'longest streak'], [d.count, `of ${Waymark.TOTAL} stamps`]].map(([n, x]) => `<li><b>${n}</b>${x}</li>`).join('') };
+addEventListener('waymark', drawMe); addEventListener('storage', drawMe); addEventListener('visibilitychange', () => { if (!document.hidden) drawMe() });
+
 // Practice lives in practice.js and only loads when someone opens the tab
 let P;
 function openPractice(){
-  if (P) return; const box = $('v-practice'); box.innerHTML = '<p>Loading practice…</p>';
-  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=3'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
+  if (P) return P; const box = $('v-practice'); box.innerHTML = '<p>Loading practice…</p>';
+  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=4'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
     .catch(() => { P = null; box.innerHTML = '<p>Practice didn’t load. Check your connection.</p><div class="row"><button class="go">Try again</button></div>'; box.querySelector('button').onclick = openPractice; });
+  return P;
 }
 function show(){
+  const daily = location.hash === '#daily'; if (daily) history.replaceState(null, '', '#practice');
   const v = view(), [t, line, facts] = VIEWS[v], home = v === 'clues'; $('v-clues').hidden = !home; $('stage').hidden = home; if (home) drawBento();
   else { $('title').textContent = t; $('intro').textContent = line; $('facts').innerHTML = facts.map(([n, x]) => `<li><b>${n}</b>${x}</li>`).join('') }
-  $('v-cards').hidden = v !== 'flashcards'; $('v-quiz').hidden = v !== 'quiz'; $('v-practice').hidden = v !== 'practice'; if (v === 'practice') openPractice(); document.title = home ? 'Waymark cheat sheet' : `${t} · Waymark`;
-  document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('v-cards').hidden = v !== 'flashcards'; $('v-quiz').hidden = v !== 'quiz'; $('v-practice').hidden = v !== 'practice'; $('v-passport').hidden = v !== 'passport'; if (v === 'passport') drawFacts(); if (v === 'practice') openPractice().then(() => daily ? window.practiceGame?.daily() : window.practiceGame?.menu()); document.title = home ? 'Waymark cheat sheet' : `${t} · Waymark`;
+  document.querySelectorAll('nav a,.streak').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
 const top0 = () => scrollTo({top: 0, behavior: 'instant'});
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === '#' + view()) { e.preventDefault(); scrollTo(0, 0) } });
@@ -180,7 +203,7 @@ const hot = window.claude?.hot; hot?.snapshot?.(() => ({q: $('q').value, kind, F
 const start = d => {
   $('q').value = d?.q || ''; kind = d?.kind ?? -1;
   F = d?.F?.deck?.every(clue) ? d.F : newDeck(-1); Q = d?.Q?.qs?.every(q => clue(q.id)) ? d.Q : newQuiz();
-  drawClues(); drawCards(); drawQuiz(); show();
+  drawClues(); drawCards(); drawQuiz(); drawMe(); show();
 };
 start(); hot?.ready ? hot.ready(d => d && 'Q' in d && start(d)) : hot?.data && start(hot.data);
 }</script></body></html>
