@@ -112,7 +112,7 @@ function begin(mode){
   if (history.state?.game) history.replaceState({game: 1}, ''); else history.pushState({game: 1}, '');
   root.innerHTML = `<div class="bar"><button data-p="back">Back</button><p class="count"><span id="p-n" tabindex="-1"></span><span id="p-s"></span></p></div><div class="track"><i id="p-t"></i></div>
     <div class="spot ${mode}"><div class="pano loading"><canvas tabindex="0" role="img" aria-label="A real place. Drag or use the arrow keys to look around."></canvas><p class="wait"></p><div class="zoom"><button data-p="in" aria-label="Zoom in">+</button><button data-p="out" aria-label="Zoom out">−</button></div><p class="tip">Drag to look around</p></div>
-    ${mode === 'hard' ? '<div class="map"><div class="chart"><canvas tabindex="0" role="application" aria-label="World map. Tap to drop your pin. With a keyboard, use the arrow keys to move, plus and minus to zoom, and Enter to drop the pin."></canvas><div class="zoom"><button data-p="min" aria-label="Zoom map in">+</button><button data-p="mout" aria-label="Zoom map out">−</button><button data-p="small" class="less" aria-label="Make the map smaller">↘</button></div></div><div id="p-a"></div></div>' : ''}</div>${mode === 'easy' ? '<div id="p-a"></div>' : ''}<div class="say" id="p-r" role="status"></div><div id="p-x"></div>`;
+    ${mode === 'hard' ? '<div class="map"><div class="chart"><canvas tabindex="0" role="application" aria-label="World map. Tap to drop your pin. With a keyboard, use the arrow keys to move, plus and minus to zoom, and Enter to drop the pin."></canvas><div class="zoom"><button data-p="min" aria-label="Zoom map in">+</button><button data-p="mout" aria-label="Zoom map out">−</button><button data-p="small" class="less" aria-label="Make the map smaller">↘</button></div></div><div id="p-a"></div></div>' : ''}</div>${mode === 'easy' ? '<div id="p-a"></div>' : ''}<div class="result"><div class="say" id="p-r" role="status"></div><div id="p-x"></div></div>`;
   V = viewer($('.pano')); $('.pano canvas').addEventListener('pointerdown', () => $('.tip')?.remove(), {once: true});
   if (mode === 'hard') M = chart($('.chart canvas'), ll => { G.pin = ll; const b = $('[data-p=guess]'); b.disabled = false; b.textContent = 'Guess' }, corner($('.map')));
   round(1);
@@ -133,7 +133,7 @@ function round(focus){
 }
 function settle(points, line){
   const p = G.list[G.at]; G.done = 1; G.score += points; G.log.push({p, points}); V.pause(); $('#p-s').textContent = `Score ${num(G.score)}`; $('#p-t').style.width = (G.at + 1) / ROUNDS * 100 + '%';
-  $('#p-r').innerHTML = `<p><strong>${line}</strong></p>${hint(p)}<p class="but">${credit(p)}</p>`; $('#p-x').innerHTML = `<div class="row"><button data-p="next" class="go">${G.at + 1 < ROUNDS ? 'Next place' : 'See your score'}</button></div>`; $('[data-p=next]').focus({preventScroll: true}); $('#p-x').scrollIntoView({block: 'nearest'});
+  $('#p-r').innerHTML = `<p><strong>${line}</strong></p>${hint(p)}<p class="but">${credit(p)}</p>`; $('#p-x').innerHTML = `<div class="row"><button data-p="next" class="go">${G.at + 1 < ROUNDS ? 'Next place' : 'See your score'}</button></div>`; $('[data-p=next]').focus({preventScroll: true});
 }
 function pick(i){
   if (G.done) return; const p = G.list[G.at], ok = G.opts[i] === p.c;
@@ -142,7 +142,7 @@ function pick(i){
 }
 function guess(){
   if (G.done || !G.pin) return; const p = G.list[G.at], d = km(G.pin, p.ll), s = d < 25 ? MAX.hard : Math.round(MAX.hard * Math.exp(-d / 2000)); G.done = 1; $('.map').classList.add('big'); $('#p-a').innerHTML = ''; M.reveal(p.ll);
-  settle(s, `${p.c}. You were ${d < 1 ? 'less than 1' : num(d)} km (${num(Math.max(d * .6214, 1))} mi) away: ${num(s)} points.`);
+  settle(s, `${p.c}. You were ${d < 1 ? 'less than 1' : num(d)} km (${num(Math.max(d * .6214, 1))} mi) away: ${num(s)} point${s === 1 ? '' : 's'}.`);
 }
 function finish(){
   const best = store.get(G.mode), top = G.score > best; if (top) store.set(G.mode, G.score); const mode = G.mode, all = ROUNDS * MAX[mode];
