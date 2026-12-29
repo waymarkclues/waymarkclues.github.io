@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Waymark cheat sheet</title>
-<meta name="claude:search" content="A GeoGuessr cheat sheet with 24 picture clues from the Waymark Shorts, each on a green highway sign: stop signs, letters, poles, number plates, road lines and the sun. Search or filter by what you see. Flip through flashcards, take a ten-question quiz, or practice in real 360 photos. Also a geography clue guide or list of metas, with a big road scene at the top.">
-<meta name="description" content="24 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
-<meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="24 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
+<meta name="claude:search" content="A GeoGuessr cheat sheet with 28 picture clues from the Waymark Shorts, each on a green highway sign: stop signs, letters, poles, number plates, road lines and the sun. Search or filter by what you see. Flip through flashcards, take a ten-question quiz, or practice in real 360 photos. Also a geography clue guide or list of metas, with a big road scene at the top.">
+<meta name="description" content="28 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
+<meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="28 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg"><link rel="stylesheet" href="style.css">
 </head><body>
 <div class="nav"><a class="logo" href="#clues" aria-label="Waymark home"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#c)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#practice">Practice</a></nav><a class="yt" href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></div>
 <div class="page">
-<div id="v-clues"><header class="scene hero"><div class="gantry"><div class="sign"><h1>Know where you are.</h1><p>24 picture clues for GeoGuessr. Type what you see and get the country.</p>
-<form class="find" id="find" role="search"><input id="hq" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"><button class="go" id="hgo">Show all 24</button></form>
+<div id="v-clues"><header class="scene hero"><div class="gantry"><div class="sign"><h1>Know where you are.</h1><p>28 picture clues for GeoGuessr. Type what you see and get the country.</p>
+<form class="find" id="find" role="search"><input id="hq" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"><button class="go" id="hgo">Show all 28</button></form>
 <div class="try">Try: <button data-t="stripe">stripes</button><button data-t="letter">letters</button><button data-t="car">the Google car</button></div></div></div></header>
 <main class="in"><section class="band"><h2>Pick your road</h2><p class="lead">Learn a clue, test yourself, then try it in a real place.</p><div class="bento" id="bento"></div></section>
 <section class="band clues-end" id="results"><h2>What do you see?</h2><p class="lead">These are strong hints, not rules, so look for a second clue too.</p>
@@ -30,6 +30,10 @@ const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads', 'Sun'];
 const CLUES = [
 [0,'alto','Stop sign says ALTO','Mexico or Central America','Alto also means high in Spanish, and it’s higher on the map.','','xi-NhNDExjY 2026-12-27T20:00-08:00','red octagon guatemala'],
 [0,'pare','Stop sign says PARE','South America','It’s the one lower on the map.','Puerto Rico and the Dominican Republic say PARE too.','xi-NhNDExjY 2026-12-27T20:00-08:00','red octagon chile brazil argentina'],
+[0,'arret','Stop sign says ARRÊT','Quebec, Canada','It’s French, but stop signs in France say STOP.','If it says ARRÊT and STOP, it could be New Brunswick.','','red octagon french france canadian'],
+[0,'hangul','Letters with circles in them','South Korea','','','','letter language korean hangul script writing'],
+[0,'kana','Soft, curvy letters','Japan','','Japanese uses boxy letters too, so look for a curvy one first.','','letter language japanese hiragana script writing'],
+[0,'hanzi','Letters that are all boxy and full of lines','Taiwan or Hong Kong','','Japanese uses boxy letters too. Check for a curvy one first.','','letter language chinese characters script writing'],
 [0,'pl','ł, an L with a line through it','Poland','','','h8FauUSBOm8','letter language polish'],
 [0,'cz','ř, an R with a little hook','Czechia','','','h8FauUSBOm8','letter language czech republic'],
 [0,'hu','ő, an O with two long dots','Hungary','','','h8FauUSBOm8','letter language hungarian'],
@@ -54,13 +58,14 @@ const CLUES = [
 [4,'sunnorth','Sun in the north','Southern hemisphere','Think opposite: sun north, you’re south.','Near the equator it can be either.','','compass half australia south america africa']];
 // wrong answers for the quiz, picked by hand so that none of them could also be right
 const WRONG = {alto: ['South America', 'Turkey', 'Quebec, Canada'], pare: ['Mexico or Central America', 'Turkey', 'Quebec, Canada'],
+arret: ['France', 'Mexico or Central America', 'South America'], hangul: ['Japan', 'Taiwan or Hong Kong', 'Mongolia'], kana: ['South Korea', 'Taiwan or Hong Kong', 'Mongolia'], hanzi: ['South Korea', 'Mongolia', 'Turkey or Azerbaijan'],
 pl: ['Czechia', 'Hungary', 'Ukraine'], cz: ['Poland', 'Hungary', 'Ukraine'], hu: ['Poland', 'Czechia', 'Ukraine'], ua: ['Poland', 'Czechia', 'Hungary'],
 is: ['Norway', 'Poland', 'Germany or Austria'], tr: ['Hungary', 'Romania', 'Poland'], de: ['Netherlands', 'Poland', 'Czechia'], ro: ['Poland', 'Hungary', 'Turkey or Azerbaijan'],
 japan: ['South Korea', 'South Africa', 'United Kingdom'], korea: ['Japan', 'Mongolia', 'Brazil'], ladder: ['Poland', 'Hungary or Romania', 'Japan'],
 holes: ['Poland', 'Brazil', 'Austria'], solid: ['Hungary or Romania', 'Brazil', 'Austria'], bollard: ['Poland', 'United Kingdom', 'Japan'],
 uk: ['Netherlands', 'Japan', 'Austria'], nl: ['United Kingdom', 'Poland', 'Austria'], snorkel: ['Mongolia', 'South Africa', 'Chile'], camping: ['Kenya', 'South Africa', 'Chile'],
 yellowroad: ['Brazil', 'Argentina', 'Peru'], safrica: ['Australia', 'United Kingdom', 'Japan'], sunsouth: ['Southern hemisphere'], sunnorth: ['Northern hemisphere']};
-const VIEWS = {clues: [], flashcards: ['Flashcards', 'Look at the picture, say the country, then flip the card.', [[24, 'clues to learn'], ['← →', 'still learning, or know it']]],
+const VIEWS = {clues: [], flashcards: ['Flashcards', 'Look at the picture, say the country, then flip the card.', [[CLUES.length, 'clues to learn'], ['← →', 'still learning, or know it']]],
 quiz: ['Quiz me', 'Pick the best guess for each clue.', [[10, 'questions'], ['1–4', 'keys pick an answer']]], practice: ['Practice', 'Stand in a real place, look around, and work out where you are.', [[5, 'places in each game'], [33, 'countries'], ['360°', 'real photos']]]};
 function $0(i){ return document.getElementById(i) }
 const $ = $0, plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), clue = id => CLUES.find(c => c[1] === id);
@@ -74,7 +79,7 @@ let kind = -1;
 function drawClues(){
   const words = plain($('q').value).split(/\s+/).filter(Boolean);
   const hit = CLUES.filter(c => (kind < 0 || c[0] === kind) && words.every(w => plain([KINDS[c[0]], c[2], c[7], c[3], c[4], c[5]].join(' ')).includes(w)));
-  $('list').innerHTML = hit.map(card).join(''); $('hgo').textContent = hit.length === CLUES.length ? 'Show all 24' : hit.length ? `Show ${hit.length} clue${hit.length > 1 ? 's' : ''}` : 'No match'; if ($('hq').value !== $('q').value) $('hq').value = $('q').value;
+  $('list').innerHTML = hit.map(card).join(''); $('hgo').textContent = hit.length === CLUES.length ? `Show all ${CLUES.length}` : hit.length ? `Show ${hit.length} clue${hit.length > 1 ? 's' : ''}` : 'No match'; if ($('hq').value !== $('q').value) $('hq').value = $('q').value;
   $('none').hidden = hit.length > 0; $('kinds').innerHTML = chips(kind);
 }
 for (const c of CLUES) { const [id, at] = c[6].split(' '); c[6] = !at || Date.now() >= Date.parse(at) ? id : ''; }
@@ -91,7 +96,7 @@ function drawBento(){
   $('bento').innerHTML = `<button class="tile day" data-open="${open}" aria-expanded="${open}"><img src="img/${c[1]}.jpg" alt=""><span class="plate">${open ? `<small>${c[2]}</small><b>${c[3]}</b>` : `<small>Clue of the day. Where are you?</small><b>${c[2]}</b><small>Tap for the answer</small>`}</span></button>
     <a class="tile wide2" href="#practice"><img src="img/snorkel.jpg" alt=""><span class="plate"><b>Practice</b>Look around a real place and guess the country.</span></a>
     <a class="tile quizt" href="#quiz"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="18" width="64" height="64" rx="7" transform="rotate(45 50 50)" fill="#14211b"/><rect x="21" y="21" width="58" height="58" rx="5" transform="rotate(45 50 50)" fill="#ffc53d"/><text x="50" y="66" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="800" font-size="46" fill="#14211b">?</text></svg><b>Quiz me</b><span>${best ? `Your best: ${best} out of ${LEN}` : 'Ten clues, one score'}</span></a>
-    <a class="tile cardst" href="#flashcards"><span class="fan"><img src="img/pare.jpg" alt=""><img src="img/ua.jpg" alt=""><img src="img/japan.jpg" alt=""></span><b>Flashcards</b><span>${known ? `${known} of ${F.total} known` : 'Flip through all 24'}</span></a>`;
+    <a class="tile cardst" href="#flashcards"><span class="fan"><img src="img/pare.jpg" alt=""><img src="img/ua.jpg" alt=""><img src="img/japan.jpg" alt=""></span><b>Flashcards</b><span>${known ? `${known} of ${F.total} known` : `Flip through all ${CLUES.length}`}</span></a>`;
 }
 $('bento').addEventListener('click', e => { if (e.target.closest('.day')) { open = !open; drawBento(); $('bento').querySelector('.day').focus({preventScroll: true}) } });
 $('q').addEventListener('input', () => { $('hq').value = $('q').value; drawClues() });
