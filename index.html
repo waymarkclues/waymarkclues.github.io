@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Waymark cheat sheet</title>
-<meta name="claude:search" content="A GeoGuessr cheat sheet with 24 picture clues from the Waymark Shorts: stop signs, letters, poles, number plates, road lines and the sun. Search or filter by what you see and read the country on a green road sign. Flip through flashcards, or take a ten-question quiz with a score. Also a geography clue guide or list of metas, with 3D road scenes.">
-<meta name="description" content="24 picture clues for GeoGuessr, with flashcards and a quiz. From the Waymark Shorts.">
+<meta name="claude:search" content="A GeoGuessr cheat sheet with 28 picture clues from the Waymark Shorts: stop signs, letters, poles, number plates, road lines and the sun. Search or filter by what you see and read the country on a green road sign. Flip through flashcards, or take a ten-question quiz with a score. Also a geography clue guide or list of metas, with 3D road scenes.">
+<meta name="description" content="28 picture clues for GeoGuessr, with flashcards and a quiz. From the Waymark Shorts.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fonts/Overpass-Regular.woff2) format("woff2")}
@@ -75,7 +75,7 @@ footer{margin-top:56px;background:var(--panel);padding-block:30px 36px;color:var
 [hidden]{display:none!important}
 </style></head><body>
 <header><img class="hero" id="hero" src="img/hero.jpg" alt="A green highway sign over a desert road that says Waymark Cheat Sheet">
-<div class="top"><div class="in"><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz me</a><a href="#practice">Practice</a></nav><h1 id="title">What do you see?</h1><p id="intro">24 GeoGuessr clues from the Waymark Shorts. They're strong hints, not rules, so look for a second clue too.</p>
+<div class="top"><div class="in"><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz me</a><a href="#practice">Practice</a></nav><h1 id="title">What do you see?</h1><p id="intro">28 GeoGuessr clues from the Waymark Shorts. They're strong hints, not rules, so look for a second clue too.</p>
 <div class="bar" id="bar"><input id="q" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"></div></div></div></header>
 <main class="in"><div id="v-clues"><div class="kinds" id="kinds" role="group" aria-label="Filter clues"></div><div id="list" aria-live="polite"></div><p id="none" hidden>No clue for that yet. Try a color, an object or a country.</p></div><div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div><div class="play wide" id="v-practice" hidden></div></main>
 <footer><div class="in"><p><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">Waymark on YouTube</a> posts short videos with these clues.</p><p>Clue pictures are drawings, so real places can look a little different. Practice photos are real, from <a href="https://panoramax.fr">Panoramax</a> (<a href="credits.html">photo credits, with the answers</a>). Map: Natural Earth. Waymark is not affiliated with GeoGuessr or Google.</p><p><strong>Privacy:</strong> We don’t collect your name or email, and we don’t use ads or tracking. Your best scores stay on your device. GitHub hosts this site and logs visitors’ IP addresses for security.</p></div></footer>
@@ -85,6 +85,10 @@ const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads', 'Sun'];
 const CLUES = [
 [0,'alto','Stop sign says ALTO','Mexico or Central America','Alto also means high in Spanish, and it’s higher on the map.','','xi-NhNDExjY 2026-12-27T20:00-08:00','red octagon guatemala'],
 [0,'pare','Stop sign says PARE','South America','It’s the one lower on the map.','Puerto Rico and the Dominican Republic say PARE too.','xi-NhNDExjY 2026-12-27T20:00-08:00','red octagon chile brazil argentina'],
+[0,'arret','Stop sign says ARRÊT','Quebec, Canada','It’s French, but stop signs in France say STOP.','If it says ARRÊT and STOP, it could be New Brunswick.','','red octagon french france canadian'],
+[0,'hangul','Letters with circles in them','South Korea','','','','letter language korean hangul script writing'],
+[0,'kana','Soft, curvy letters','Japan','','Japanese uses boxy letters too, so look for a curvy one first.','','letter language japanese hiragana script writing'],
+[0,'hanzi','Letters that are all boxy and full of lines','Taiwan or Hong Kong','','Japanese uses boxy letters too. Check for a curvy one first.','','letter language chinese characters script writing'],
 [0,'pl','ł, an L with a line through it','Poland','','','h8FauUSBOm8','letter language polish'],
 [0,'cz','ř, an R with a little hook','Czechia','','','h8FauUSBOm8','letter language czech republic'],
 [0,'hu','ő, an O with two long dots','Hungary','','','h8FauUSBOm8','letter language hungarian'],
@@ -109,6 +113,7 @@ const CLUES = [
 [4,'sunnorth','Sun in the north','Southern hemisphere','Think opposite: sun north, you’re south.','Near the equator it can be either.','','compass half australia south america africa']];
 // wrong answers for the quiz, picked by hand so that none of them could also be right
 const WRONG = {alto: ['South America', 'Turkey', 'Quebec, Canada'], pare: ['Mexico or Central America', 'Turkey', 'Quebec, Canada'],
+arret: ['France', 'Mexico or Central America', 'South America'], hangul: ['Japan', 'Taiwan or Hong Kong', 'Mongolia'], kana: ['South Korea', 'Taiwan or Hong Kong', 'Mongolia'], hanzi: ['South Korea', 'Mongolia', 'Turkey or Azerbaijan'],
 pl: ['Czechia', 'Hungary', 'Ukraine'], cz: ['Poland', 'Hungary', 'Ukraine'], hu: ['Poland', 'Czechia', 'Ukraine'], ua: ['Poland', 'Czechia', 'Hungary'],
 is: ['Norway', 'Poland', 'Germany or Austria'], tr: ['Hungary', 'Romania', 'Poland'], de: ['Netherlands', 'Poland', 'Czechia'], ro: ['Poland', 'Hungary', 'Turkey or Azerbaijan'],
 japan: ['South Korea', 'South Africa', 'United Kingdom'], korea: ['Japan', 'Mongolia', 'Brazil'], ladder: ['Poland', 'Hungary or Romania', 'Japan'],
