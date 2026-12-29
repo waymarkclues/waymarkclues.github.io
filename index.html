@@ -1,84 +1,29 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Waymark cheat sheet</title>
-<meta name="claude:search" content="A GeoGuessr cheat sheet with 24 picture clues from the Waymark Shorts: stop signs, letters, poles, number plates, road lines and the sun. Search or filter by what you see and read the country on a green road sign. Flip through flashcards, or take a ten-question quiz with a score. Also a geography clue guide or list of metas, with 3D road scenes.">
-<meta name="description" content="24 picture clues for GeoGuessr, with flashcards and a quiz. From the Waymark Shorts.">
+<meta name="claude:search" content="A GeoGuessr cheat sheet with 24 picture clues from the Waymark Shorts, each on a green highway sign: stop signs, letters, poles, number plates, road lines and the sun. Search or filter by what you see. Flip through flashcards, take a ten-question quiz, or practice in real 360 photos. Also a geography clue guide or list of metas, with a big road scene at the top.">
+<meta name="description" content="24 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
+<meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="24 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fonts/Overpass-Regular.woff2) format("woff2")}
-@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fonts/Overpass-SemiBold.woff2) format("woff2")}
-@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fonts/Overpass-ExtraBold.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d16);--ink:light-dark(#14211b,#eef5f0);--soft:light-dark(#4b5a52,#a9bbb1);--line:light-dark(#cfd8d2,#2b4438);--panel:light-dark(#f1f4f0,#12291f);--sign:#0e5a3d;--yellow:#ffc53d;--link:light-dark(#b23312,#ff9a7d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Highway Gothic",system-ui,sans-serif;overflow-x:clip}
-.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-.hero{display:block;width:100%;height:clamp(230px,40vw,480px);object-fit:cover;object-position:50% 40%;background:#83b9cf}
-.top{background:var(--sign);color:#fff;padding-block:26px 24px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
-.top p{margin:0 0 20px;max-width:60ch}
-.bar{display:flex;gap:12px;flex-wrap:wrap}
-input{flex:1 1 260px;height:52px;border:3px solid #fff;border-radius:10px;padding:4px 16px 0;font:600 18px Overpass,system-ui,sans-serif;background:#fff;color:#14211b}
-input::placeholder{color:#5c6a62;opacity:1}
-button{font:600 16px/1 Overpass,system-ui,sans-serif;min-height:44px;padding:4px 16px 0;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-nav a{flex:0 1 150px;min-height:48px;display:grid;place-items:center;padding:6px 10px 2px;border-radius:10px;border:2px solid #ffffff80;color:#fff;font-weight:600;text-decoration:none;text-align:center}
-nav a[aria-current]{background:var(--yellow);border-color:var(--yellow);color:#14211b;font-weight:800}
-.play{max-width:620px;margin:auto;padding-top:22px}
-.play .kinds{padding:4px 4px 10px;margin:0 -4px 8px;flex-wrap:nowrap;overflow-x:auto}.play .kinds button{flex:none}
-.top:has(#bar[hidden]) p{margin:0}.flip img{max-height:42vh}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row button{flex:1 1 150px;min-height:52px}
-.go{background:var(--sign);border-color:var(--sign);color:#fff;font-weight:800}
-.count{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-weight:600}
-.track{height:8px;border-radius:4px;background:var(--line);margin-bottom:16px;overflow:hidden}.track i{display:block;height:100%;background:light-dark(var(--sign),var(--yellow))}
-.flip{display:grid;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:none;text-align:center;line-height:1.35;animation:turn .25s ease-out}
-.flip>span{grid-area:1/1;display:flex;flex-direction:column;background:var(--panel)}
-.flip>.back{justify-content:center;align-items:center;gap:14px;padding:28px 24px;background:var(--sign);color:#fff;border-radius:16px;box-shadow:inset 0 0 0 5px var(--sign),inset 0 0 0 9px #fff;font-size:17px}
-.flip[data-side=front] .back,.flip[data-side=back] .front{visibility:hidden}
-.flip b{font-size:clamp(30px,7vw,46px);line-height:1.08;font-weight:800}
-.flip .front b{font-size:21px;line-height:1.3;padding:18px 16px 4px;font-weight:600}.flip small{font-size:15px;color:var(--soft);padding:0 16px 16px}.flip .back small{color:#fff;padding:0}
-.play img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.q img{border-radius:12px;max-height:44vh}.q h2{font-size:22px;margin:16px 0 14px}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
-.opts button{min-height:56px;font-size:18px;text-align:left;line-height:1.2}
-.opts button:disabled{cursor:default;color:var(--ink);opacity:1}
-.opts .yes:disabled{background:var(--sign);border-color:var(--sign);color:#fff}.opts .no:disabled{border-color:#d93f1c;border-width:3px}
-.say{margin-top:16px}.say p{margin:0 0 6px}.say strong{font-size:20px}
-.done{text-align:center;padding-block:24px}.done h2{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 12px}.done ul{text-align:left;padding:0;list-style:none;margin:20px 0}.done li{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.done li img{width:88px;border-radius:8px;flex:none}
-@keyframes turn{from{transform:perspective(1200px) rotateY(70deg)}}
-@media(prefers-reduced-motion:reduce){.flip{animation:none}}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.kinds{display:flex;flex-wrap:wrap;gap:8px;padding-top:22px}
-.kinds [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-h2{font-size:28px;line-height:1.15;margin:36px 0 16px;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:26px 20px}
-article{display:flex;flex-direction:column}
-article img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--panel)}
-h3{font-size:20px;line-height:1.25;margin:14px 0 10px;font-weight:600}
-.ans{align-self:flex-start;max-width:100%;background:var(--sign);color:#fff;border-radius:9px;padding:9px 14px 6px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 4px #fff;font-size:21px;font-weight:800;line-height:1.2;margin:0}
-article p{margin:10px 0 0}.but{color:var(--soft)}
-article a{display:inline-block;margin-top:8px;padding-block:8px;color:var(--link);font-weight:600}
-#none{padding-block:40px;font-size:19px}
-footer{margin-top:56px;background:var(--panel);padding-block:30px 36px;color:var(--soft)}footer p{margin:0 0 8px;max-width:70ch}footer a{color:var(--link);font-weight:600}
-.wide{max-width:none}.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;max-width:760px}
-.modes button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:24px 22px 18px;background:var(--sign);border-color:var(--sign);color:#fff;border-radius:16px;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 7px #fff;line-height:1.35}
-.modes b{font-size:32px;line-height:1.1;font-weight:800}.modes small{font-size:15px;color:var(--yellow)}
-.bar{display:flex;align-items:center;gap:16px;margin-bottom:10px}.bar .count{flex:1;margin:0}#v-practice{scroll-margin-top:12px}.spot{position:relative}.pano,.chart{position:relative;border-radius:12px;overflow:hidden;background:#12291f}
-.pano{height:clamp(260px,58vh,640px)}.hard .pano{height:clamp(340px,66vh,720px)}.hard .tip{left:10px;top:10px;bottom:auto;translate:none}
-.map{position:absolute;right:12px;bottom:12px;width:260px;display:grid;gap:8px}.map.big{width:min(64%,680px)}.chart{height:165px;background:#a9d3ea;box-shadow:0 0 0 2px #fff,0 4px 16px #0007}.big .chart{height:clamp(200px,42vh,460px)}.map:not(.big) .zoom,.less{display:none}.map .go{width:100%}#p-a:empty{display:none}
-.pano canvas,.chart canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.chart canvas{cursor:crosshair}.spot canvas:focus-visible{outline-offset:-4px}
-.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}.zoom button{width:44px;padding:0;font-size:24px;background:#fff;color:#14211b;border-color:#14211b40}
-.wait{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:12px;margin:0;padding:20px;text-align:center;color:#fff;pointer-events:none}.wait button{pointer-events:auto}.loading .wait{display:grid}.loading canvas{opacity:0}.loading .tip{display:none}
-.tip{position:absolute;left:50%;bottom:12px;translate:-50%;margin:0;padding:7px 14px 4px;border-radius:9px;background:#0b1d16d9;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none}
-.wide .opts{margin-top:14px}.wide .go:disabled{background:var(--panel);border-color:var(--line);color:var(--soft);cursor:default}.say a,.done li a{color:var(--link)}.wide .done{max-width:620px;margin:auto}.wide .done li{justify-content:space-between}.wide .done li span{font-size:15px;line-height:1.45}.wide .done li strong{font-size:18px}.wide .done li b{font-size:20px}
-@media(max-width:600px){nav a{flex:1 1 40%}.pano{height:48vh}.hard .pano{height:max(400px,64vh)}.map{right:10px;bottom:10px;width:150px}.map.big{width:calc(100% - 20px)}.chart{height:105px}.big .chart{height:max(200px,34vh)}.less{display:block}}@media(hover:none){.less{display:block}}
-[hidden]{display:none!important}
-</style></head><body>
-<header><img class="hero" id="hero" src="img/hero.jpg" alt="A green highway sign over a desert road that says Waymark Cheat Sheet">
-<div class="top"><div class="in"><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz me</a><a href="#practice">Practice</a></nav><h1 id="title">What do you see?</h1><p id="intro">24 GeoGuessr clues from the Waymark Shorts. They're strong hints, not rules, so look for a second clue too.</p>
-<div class="bar" id="bar"><input id="q" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"></div></div></div></header>
-<main class="in"><div id="v-clues"><div class="kinds" id="kinds" role="group" aria-label="Filter clues"></div><div id="list" aria-live="polite"></div><p id="none" hidden>No clue for that yet. Try a color, an object or a country.</p></div><div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div><div class="play wide" id="v-practice" hidden></div></main>
-<footer><div class="in"><p><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">Waymark on YouTube</a> posts short videos with these clues.</p><p>Clue pictures are drawings, so real places can look a little different. Practice photos are real, from <a href="https://panoramax.fr">Panoramax</a> (<a href="credits.html">photo credits, with the answers</a>). Map: Natural Earth. Waymark is not affiliated with GeoGuessr or Google.</p><p><strong>Privacy:</strong> We don’t collect your name or email, and we don’t use ads or tracking. Your best scores stay on your device. GitHub hosts this site and logs visitors’ IP addresses for security.</p></div></footer>
+<link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg"><link rel="stylesheet" href="style.css">
+</head><body>
+<div class="nav"><a class="logo" href="#clues" aria-label="Waymark home"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#c)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#practice">Practice</a></nav><a class="yt" href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></div>
+<div class="page">
+<div id="v-clues"><header class="scene hero"><div class="gantry"><div class="sign"><h1>Know where you are.</h1><p>24 picture clues for GeoGuessr. Type what you see and get the country.</p>
+<form class="find" id="find" role="search"><input id="hq" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"><button class="go" id="hgo">Show all 24</button></form>
+<div class="try">Try: <button data-t="stripe">stripes</button><button data-t="letter">letters</button><button data-t="car">the Google car</button></div></div></div></header>
+<main class="in"><section class="band"><h2>Pick your road</h2><p class="lead">Learn a clue, test yourself, then try it in a real place.</p><div class="bento" id="bento"></div></section>
+<section class="band clues-end" id="results"><h2>What do you see?</h2><p class="lead">These are strong hints, not rules, so look for a second clue too.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search clues" aria-label="Search clues" autocomplete="off"><div class="kinds" id="kinds" role="group" aria-label="Filter clues"></div></div>
+<div class="grid" id="list" aria-live="polite"></div><p id="none" hidden>No clue for that yet. Try a color, an object or a country.</p></section></main></div>
+<main class="scene stage" id="stage" hidden><div class="in two"><div class="side"><div class="sign"><h1 id="title"></h1><p id="intro"></p><ul id="facts"></ul></div></div>
+<div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div><div class="play" id="v-practice" hidden></div></div></main>
+</div>
+<footer><div class="in"><div class="foot"><div><a class="logo" href="#clues"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="d"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#d)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><p>Learn to read the world, one clue at a time.</p></div>
+<div><h2>Learn</h2><ul><li><a href="#clues">Clues</a></li><li><a href="#flashcards">Flashcards</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#practice">Practice</a></li></ul></div>
+<div><h2>Waymark</h2><ul><li><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div></div>
+<div class="end"><span>© 2026 Waymark</span><span>Not affiliated with GeoGuessr or Google. Map: Natural Earth.</span></div></div></footer>
 <script>{
 const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads', 'Sun'];
 // kind, picture, what you see, answer, how to remember it, watch out, YouTube id (add the release time after it and the link stays hidden until then), extra search words
@@ -115,7 +60,8 @@ japan: ['South Korea', 'South Africa', 'United Kingdom'], korea: ['Japan', 'Mong
 holes: ['Poland', 'Brazil', 'Austria'], solid: ['Hungary or Romania', 'Brazil', 'Austria'], bollard: ['Poland', 'United Kingdom', 'Japan'],
 uk: ['Netherlands', 'Japan', 'Austria'], nl: ['United Kingdom', 'Poland', 'Austria'], snorkel: ['Mongolia', 'South Africa', 'Chile'], camping: ['Kenya', 'South Africa', 'Chile'],
 yellowroad: ['Brazil', 'Argentina', 'Peru'], safrica: ['Australia', 'United Kingdom', 'Japan'], sunsouth: ['Southern hemisphere'], sunnorth: ['Northern hemisphere']};
-const VIEWS = {clues: ['What do you see?', $0('intro').textContent], flashcards: ['Flashcards', 'Look at the picture, say the country, then tap the card to check.'], quiz: ['Quiz me', 'Ten clues. Pick the best guess for each one.'], practice: ['Practice', 'Stand in a real place, look around, and work out where you are.']};
+const VIEWS = {clues: [], flashcards: ['Flashcards', 'Look at the picture, say the country, then flip the card.', [[24, 'clues to learn'], ['← →', 'still learning, or know it']]],
+quiz: ['Quiz me', 'Pick the best guess for each clue.', [[10, 'questions'], ['1–4', 'keys pick an answer']]], practice: ['Practice', 'Stand in a real place, look around, and work out where you are.', [[5, 'places in each game'], [33, 'countries'], ['360°', 'real photos']]]};
 function $0(i){ return document.getElementById(i) }
 const $ = $0, plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), clue = id => CLUES.find(c => c[1] === id);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a };
@@ -128,12 +74,27 @@ let kind = -1;
 function drawClues(){
   const words = plain($('q').value).split(/\s+/).filter(Boolean);
   const hit = CLUES.filter(c => (kind < 0 || c[0] === kind) && words.every(w => plain([KINDS[c[0]], c[2], c[7], c[3], c[4], c[5]].join(' ')).includes(w)));
-  $('list').innerHTML = KINDS.map((k, i) => { const a = hit.filter(c => c[0] === i); return a.length ? `<section><h2>${k}</h2><div class="grid">${a.map(card).join('')}</div></section>` : '' }).join('');
+  $('list').innerHTML = hit.map(card).join(''); $('hgo').textContent = hit.length === CLUES.length ? 'Show all 24' : hit.length ? `Show ${hit.length} clue${hit.length > 1 ? 's' : ''}` : 'No match'; if ($('hq').value !== $('q').value) $('hq').value = $('q').value;
   $('none').hidden = hit.length > 0; $('kinds').innerHTML = chips(kind);
 }
 for (const c of CLUES) { const [id, at] = c[6].split(' '); c[6] = !at || Date.now() >= Date.parse(at) ? id : ''; }
-const card = c => `<article><img src="img/${c[1]}.jpg" alt="" width="880" height="660" loading="lazy"><h3>${c[2]}</h3><p class="ans">${c[3]}</p>${c[4] ? `<p>${c[4]}</p>` : ''}${c[5] ? `<p class="but">Careful: ${c[5]}</p>` : ''}${c[6] ? `<div><a href="https://www.youtube.com/shorts/${c[6]}" aria-label="Watch the Short: ${c[2]}">Watch the Short</a></div>` : ''}</article>`;
-$('q').addEventListener('input', drawClues);
+const card = c => `<article><div class="sign"><div class="pic"><img src="img/${c[1]}.jpg" alt="" width="880" height="660" loading="lazy"></div><div class="txt"><h3>${c[2]}</h3><p class="ans">${c[3]}</p>${c[4] ? `<p class="note">${c[4]}</p>` : ''}${c[5] ? `<p class="but">Careful: ${c[5]}</p>` : ''}${c[6] ? `<a class="exit" href="https://www.youtube.com/shorts/${c[6]}" aria-label="Watch the Short: ${c[2]}">Watch the Short <i>→</i></a>` : ''}</div></div></article>`;
+const toList = () => $('results').scrollIntoView();
+$('hq').addEventListener('input', () => { $('q').value = $('hq').value; if (kind >= 0) kind = -1; drawClues() });
+$('find').addEventListener('submit', e => { e.preventDefault(); $('hq').blur(); toList() });
+document.querySelector('.try').addEventListener('click', e => { const t = e.target.dataset.t; if (t) { $('q').value = t; kind = -1; drawClues(); toList() } });
+
+// The tiles under the hero. The clue of the day changes at midnight
+let open = false;
+function drawBento(){
+  const now = new Date(), day = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5), c = CLUES[day * 7 % CLUES.length], known = F.total - F.deck.length;
+  $('bento').innerHTML = `<button class="tile day" data-open="${open}" aria-expanded="${open}"><img src="img/${c[1]}.jpg" alt=""><span class="plate">${open ? `<small>${c[2]}</small><b>${c[3]}</b>` : `<small>Clue of the day. Where are you?</small><b>${c[2]}</b><small>Tap for the answer</small>`}</span></button>
+    <a class="tile wide2" href="#practice"><img src="img/snorkel.jpg" alt=""><span class="plate"><b>Practice</b>Look around a real place and guess the country.</span></a>
+    <a class="tile quizt" href="#quiz"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="18" width="64" height="64" rx="7" transform="rotate(45 50 50)" fill="#14211b"/><rect x="21" y="21" width="58" height="58" rx="5" transform="rotate(45 50 50)" fill="#ffc53d"/><text x="50" y="66" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="800" font-size="46" fill="#14211b">?</text></svg><b>Quiz me</b><span>${best ? `Your best: ${best} out of ${LEN}` : 'Ten clues, one score'}</span></a>
+    <a class="tile cardst" href="#flashcards"><span class="fan"><img src="img/pare.jpg" alt=""><img src="img/ua.jpg" alt=""><img src="img/japan.jpg" alt=""></span><b>Flashcards</b><span>${known ? `${known} of ${F.total} known` : 'Flip through all 24'}</span></a>`;
+}
+$('bento').addEventListener('click', e => { if (e.target.closest('.day')) { open = !open; drawBento(); $('bento').querySelector('.day').focus({preventScroll: true}) } });
+$('q').addEventListener('input', () => { $('hq').value = $('q').value; drawClues() });
 $('kinds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kind = +b.dataset.k; drawClues(); $('kinds').children[kind+1].focus(); } });
 
 // Flashcards: deck holds the cards still to learn, the first one is showing
@@ -167,8 +128,8 @@ function drawQuiz(focus){
     $('v-quiz').innerHTML = `<div class="done"><h2 tabindex="-1">${score} out of ${LEN}</h2><p>${miss.length ? 'Here’s what to look at again.' : 'Every one right.'} Your best is ${best}.</p>${miss.length ? `<ul>${miss.map(x => { const c = clue(x.id); return `<li><img src="img/${c[1]}.jpg" alt="" width="880" height="660"><span>${c[2]}<br><strong>${c[3]}</strong></span></li>` }).join('')}</ul>` : ''}<div class="row"><button data-q="new" class="go">New quiz</button></div></div>`;
   } else {
     const c = clue(q.id), a = q.pick !== null;
-    $('v-quiz').innerHTML = `<p class="count"><span>Question ${Q.at + 1} of ${LEN}</span><span>Score ${score}</span></p>${bar(Q.at + a, LEN)}<img src="img/${c[1]}.jpg" alt="" width="880" height="660"><h2>${c[2]}. Where are you?</h2>
-      <div class="opts">${q.opts.map((o, i) => `<button data-o="${i}" ${a ? 'disabled' : ''} class="${a && o === c[3] ? 'yes' : a && o === q.pick ? 'no' : ''}">${o}${a && o === c[3] ? ' ✓' : a && o === q.pick ? ' ✗' : ''}</button>`).join('')}</div>
+    $('v-quiz').innerHTML = `<p class="count"><span>Question ${Q.at + 1} of ${LEN}</span><span>Score ${score}</span></p>${bar(Q.at + a, LEN)}<div class="ask"><img src="img/${c[1]}.jpg" alt="" width="880" height="660"><div><h2>${c[2]}. Where are you?</h2>
+      <div class="opts">${q.opts.map((o, i) => `<button data-o="${i}" ${a ? 'disabled' : ''} class="${a && o === c[3] ? 'yes' : a && o === q.pick ? 'no' : ''}">${o}${a && o === c[3] ? ' ✓' : a && o === q.pick ? ' ✗' : ''}</button>`).join('')}</div></div></div>
       <div class="say" role="status">${a ? `<p><strong>${right(q) ? 'Right!' : `Not quite. It’s ${c[3]}.`}</strong></p>${c[4] ? `<p>${c[4]}</p>` : ''}${c[5] ? `<p class="but">Careful: ${c[5]}</p>` : ''}` : ''}</div>${a ? `<div class="row"><button data-q="next" class="go">${Q.at + 1 < LEN ? 'Next' : 'See my score'}</button></div>` : ''}`;
   }
   if (focus) { const el = $('v-quiz').querySelector(focus); el?.focus({preventScroll: true}); el?.scrollIntoView({block: 'nearest'}); }
@@ -176,7 +137,7 @@ function drawQuiz(focus){
 $('v-quiz').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.o) { const q = Q.qs[Q.at]; q.pick = q.opts[+b.dataset.o]; drawQuiz('[data-q]'); }
-  else if (b.dataset.q === 'new') { Q = newQuiz(); drawQuiz('[data-o]'); scrollTo(0, 0); }
+  else if (b.dataset.q === 'new') { Q = newQuiz(); drawQuiz('[data-o]'); top0(); }
   else {
     Q.at++; const n = Q.qs.filter(right).length;
     if (Q.at === LEN && n > best) { best = n; try { localStorage.setItem('waymark-best', n) } catch {} }
@@ -188,15 +149,23 @@ $('v-quiz').addEventListener('click', e => {
 let P;
 function openPractice(){
   if (P) return; const box = $('v-practice'); box.innerHTML = '<p>Loading practice…</p>';
-  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
+  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=2'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
     .catch(() => { P = null; box.innerHTML = '<p>Practice didn’t load. Check your connection.</p><div class="row"><button class="go">Try again</button></div>'; box.querySelector('button').onclick = openPractice; });
 }
 function show(){
-  const v = view(); $('title').textContent = VIEWS[v][0]; $('intro').textContent = VIEWS[v][1];
-  $('hero').hidden = $('bar').hidden = v !== 'clues'; $('v-clues').hidden = v !== 'clues'; $('v-cards').hidden = v !== 'flashcards'; $('v-quiz').hidden = v !== 'quiz'; $('v-practice').hidden = v !== 'practice'; if (v === 'practice') openPractice();
+  const v = view(), [t, line, facts] = VIEWS[v], home = v === 'clues'; $('v-clues').hidden = !home; $('stage').hidden = home; if (home) drawBento();
+  else { $('title').textContent = t; $('intro').textContent = line; $('facts').innerHTML = facts.map(([n, x]) => `<li><b>${n}</b>${x}</li>`).join('') }
+  $('v-cards').hidden = v !== 'flashcards'; $('v-quiz').hidden = v !== 'quiz'; $('v-practice').hidden = v !== 'practice'; if (v === 'practice') openPractice(); document.title = home ? 'Waymark cheat sheet' : `${t} · Waymark`;
   document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
-addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
+const top0 = () => scrollTo({top: 0, behavior: 'instant'});
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === '#' + view()) { e.preventDefault(); scrollTo(0, 0) } });
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return; const v = view(), press = s => { const b = document.querySelector(s); if (b) { e.preventDefault(); b.click() } };
+  if (v === 'flashcards' && !e.target.closest('.kinds')) { if (e.key === 'ArrowLeft') press('[data-f=again]'); if (e.key === 'ArrowRight') press('[data-f=know]') }
+  if (v === 'quiz' && /^[1-4]$/.test(e.key)) press(`#v-quiz [data-o="${e.key - 1}"]:not(:disabled)`);
+});
+addEventListener('hashchange', () => { show(); top0(); });
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({q: $('q').value, kind, F, Q}));
 const start = d => {
   $('q').value = d?.q || ''; kind = d?.kind ?? -1;

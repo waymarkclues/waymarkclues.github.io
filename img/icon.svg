@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="60 65 680 680"><defs><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath></defs><path d="M400 745 C345 635 145 510 145 320 A255 255 0 0 1 655 320 C655 510 455 635 400 745Z" fill="#FF5A36"/>
+<g clip-path="url(#c)"><rect x="200" y="120" width="400" height="400" fill="#FFE3A3"/>
+<path d="M200 340 L300 235 L390 325 L490 205 L600 335 V520 H200Z" fill="#3E9B6E"/>
+<path d="M378 312 H422 L530 520 H270Z" fill="#14181C"/>
+<path d="M393 335 H407 L412 385 H388Z M385 420 H415 L424 520 H376Z" fill="#FFC53D"/></g></svg>
