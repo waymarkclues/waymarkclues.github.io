@@ -62,7 +62,7 @@ input{flex:1;height:48px;border:0;background:none;padding:0 14px;font:500 17px I
 .day{grid-column:span 2;grid-row:span 2;padding:18px}.plate{border-radius:14px;padding:16px 20px;background:light-dark(#fffffff0,#13262ff0);box-shadow:var(--s1)}
 .day .plate{min-height:112px;display:grid;align-content:center;gap:4px}.day .plate small{font-weight:600;color:var(--soft);font-size:14px}
 .day[data-open=true] .plate{background:var(--sign);color:#fff;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 6px #fff,var(--s1);animation:drop .4s var(--ease)}.day[data-open=true] small{color:#d8ebe1}
-.wide2{grid-column:span 2}.wide2 .plate{align-self:flex-start;max-width:264px}.wide2>img{width:134%;max-width:none;object-position:50% 40%}
+.rusht{background:#ff5a36;color:var(--dark)}.rusht svg{position:absolute;right:18px;top:18px;width:96px;transition:transform .5s var(--ease)}.rusht:hover svg{transform:rotate(12deg)}.wide2{grid-column:span 1}.wide2 .plate{align-self:flex-start;max-width:264px}.wide2>img{width:134%;max-width:none;object-position:50% 40%}
 .quizt{background:var(--yellow);color:var(--dark)}.quizt svg{position:absolute;right:-26px;top:-26px;width:170px;transition:transform .5s var(--ease)}.quizt:hover svg{transform:rotate(12deg)}
 .cardst{background:linear-gradient(170deg,#126847,#0a4a32);color:#fff}.fan{position:absolute!important;top:26px;right:28px;width:118px;height:88px}.fan img{position:absolute;inset:0;border-radius:10px;border:3px solid #fff;height:100%;object-fit:cover;box-shadow:0 6px 14px #0005;transition:transform .35s var(--ease)}
 .fan img:nth-child(1){transform:rotate(-12deg) translateX(-16px)}.fan img:nth-child(3){transform:rotate(10deg) translateX(14px)}.cardst:hover .fan img:nth-child(1){transform:rotate(-18deg) translateX(-30px)}.cardst:hover .fan img:nth-child(3){transform:rotate(15deg) translateX(24px)}
@@ -136,6 +136,11 @@ h3{font-size:18px;font-weight:600;line-height:1.25;color:#dcefe5}.ans{font-size:
 @media(min-width:700px){.flip>.front{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:8px}.flip .front img{grid-row:1/3;height:100%}.flip .front b{align-self:end;font-size:26px}.flip .front small{align-self:start;padding-top:8px}
 .ask{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:center}.ask h2{margin-top:0}.ask .opts{grid-template-columns:minmax(0,1fr)}}
 
+/* clue rush */
+#v-rush .count{font:800 22px/1.2 var(--head);font-variant-numeric:tabular-nums}#v-rush .track i{transition:width .2s linear}#v-rush.late .track i{background:#ff5a36}#v-rush .ask{margin-top:4px}#v-rush .ask h2:focus,#v-rush .done h2:focus{outline:none}
+#v-rush .ask>img{display:block;width:min(100%,calc(58svh*4/3));margin-inline:auto}.done .row .btn{flex:1 1 150px;justify-content:center;min-height:54px}
+@media(max-width:699px){#v-rush .ask>img{width:min(100%,calc(34svh*4/3))}}@media(max-width:1020px){.two:has(#v-rush:not([hidden]) .ask) .side{display:none}}
+
 /* practice */
 #v-practice:has(.modes){background:none;box-shadow:none;padding:0}.stage:has(#v-practice:not([hidden]) .spot){padding-block:84px 20px;align-items:start}
 @media(min-width:1021px){#v-practice .opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -159,6 +164,13 @@ h3{font-size:18px;font-weight:600;line-height:1.25;color:#dcefe5}.ans{font-size:
 
 .modes .drive{grid-column:1/-1;flex-direction:row;align-items:center;gap:18px 32px;min-height:0;padding:20px 24px;font-size:16px;background:var(--road);color:#d5dee2;box-shadow:var(--s2)}.modes .drive::before,.modes .drive::after{display:none}.modes .drive:hover{box-shadow:var(--s2)}.modes .drive b{font-size:32px;line-height:1.1}
 
+/* Why?: the clues in the photo, after a guess */
+.why{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 6px}.why b{margin-right:4px}.why button{min-height:44px;padding:6px 14px;font-size:15px;background:var(--well);border-color:transparent}.why [aria-pressed=true]{background:var(--sign);color:#fff}
+/* the map steps aside while you look at a clue. On phones the clues are one row you can swipe */
+.spot.hard:has(+.result [aria-pressed=true]) .map{top:auto;width:200px}.spot.hard:has(+.result [aria-pressed=true]) .chart{height:120px}
+@media(max-width:600px){.why{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}.why button{flex:none}.spot.hard:has(+.result [aria-pressed=true]) .map{width:112px}.spot.hard:has(+.result [aria-pressed=true]) .chart{height:84px}.spot.hard:has(+.result [aria-pressed=true]) .map .zoom{display:none}}
+.ring{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;border:4px solid var(--yellow);box-shadow:0 0 0 2px #14211b,inset 0 0 0 2px #14211b;pointer-events:none}
+
 /* footer: always starts below the first screen */
 .page{min-height:100svh}
 footer{position:relative;background:var(--road);color:#c5d0d4;padding:64px 0 28px;font-size:15px}
@@ -177,7 +189,7 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;pa
 .two{grid-template-columns:minmax(0,1fr)}.stage{align-items:start}.side::before,.side::after{display:none}.side .sign{padding:24px 26px 20px}.side ul,.side button{display:none}.two:has(#v-practice:not([hidden]) .spot) .side,.two:has(#v-practice:not([hidden]) .done) .side{display:none}.side h1{font-size:34px}.side p{margin-top:4px}.tools{flex-wrap:wrap}.tools input{flex-basis:100%}.modes button{min-height:240px}.modes button::before,.modes button::after{display:none}}
 @media(max-width:600px){.nav{padding:0 6px 0 10px;gap:4px;height:56px}.nav .logo span{display:none}nav{flex:1;justify-content:space-between;gap:0}nav a{padding:0 10px;font-size:14px}
 .tools{position:static}.find{flex-direction:column;background:none;padding:0;box-shadow:none}.find input{background:#fff;border-radius:12px;flex:none}.find:focus-within{box-shadow:none}.find input:focus{box-shadow:0 0 0 4px var(--yellow)}
-.hero{padding-top:98px;background-position:0 0,63% 100%}.bento{gap:14px}.day,.wide2{grid-column:1/-1}.quizt,.cardst{padding:18px}.tile b{font-size:24px}.fan{width:84px;height:64px;right:30px}.quizt svg{width:130px}.stage{padding:82px 0 36px}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{padding-top:98px;background-position:0 0,63% 100%}.bento{gap:14px}.day,.wide2,.rusht{grid-column:1/-1}.quizt,.cardst{padding:18px}.tile b{font-size:24px}.fan{width:84px;height:64px;right:30px}.quizt svg{width:130px}.stage{padding:82px 0 36px}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
 .play:has(.spot):not([hidden]){min-height:calc(100svh - 94px);padding:12px}.stage:has(#v-practice:not([hidden]) .spot){padding-block:74px 20px}.result{flex-direction:column;align-items:stretch;gap:0}.result .say{font-size:15px;line-height:1.4}.result .say strong{font-size:19px}.result .row{margin-top:8px}.map{right:10px;bottom:10px;width:150px}.map.big{width:calc(100% - 20px)}.chart{height:105px}.big .chart{height:max(200px,34vh)}.less{display:block}.opts{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts button{min-height:54px;font-size:15.5px;padding:8px 12px}.modes{gap:14px;grid-template-columns:minmax(0,1fr)}.modes button{min-height:0;padding:22px 24px 20px}.modes svg{flex:none;height:84px;min-height:0}.modes b{font-size:36px}
 .tile.drive,.modes .drive{flex-direction:column;align-items:stretch;gap:16px;padding:20px}.tile.drive .week,.modes .drive .week{justify-content:space-between}.tile.drive>span:first-child,.modes .drive>span:first-child{flex:none}.streak{display:none}.hot .streak{display:flex;order:-1;padding:0 8px}.hot .logo{display:none}.stamps{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stamp{padding:6px 4px;font-size:12px}.stamp b{font-size:14.5px}.week{gap:6px}}
 @media(max-width:720px){.streak:not([data-on=true]){display:none}}

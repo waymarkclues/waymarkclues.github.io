@@ -5,7 +5,7 @@
 <meta name="description" content="45 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
 <meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="45 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg"><link rel="stylesheet" href="style.css?v=4">
+<link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg"><link rel="stylesheet" href="style.css?v=5">
 </head><body>
 <div class="nav"><a class="logo" href="#clues" aria-label="Waymark home"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#c)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#practice">Practice</a></nav><a class="yt" href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></div>
 <div class="page">
@@ -17,10 +17,10 @@
 <div class="tools"><input id="q" type="search" placeholder="Search clues" aria-label="Search clues" autocomplete="off"><div class="kinds" id="kinds" role="group" aria-label="Filter clues"></div></div>
 <div class="grid" id="list" aria-live="polite"></div><p id="none" hidden>No clue for that yet. Try a color, an object or a country.</p></section></main></div>
 <main class="scene stage" id="stage" hidden><div class="in two"><div class="side"><div class="sign"><h1 id="title"></h1><p id="intro"></p><ul id="facts"></ul><button id="hidesign">Hide sign</button></div><button class="showsign" id="showsign"><b aria-hidden="true">→</b><span>Show sign</span></button></div>
-<div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div><div class="play" id="v-practice" hidden></div><div class="play" id="v-passport" hidden></div></div></main>
+<div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div><div class="play q" id="v-rush" hidden></div><div class="play" id="v-practice" hidden></div><div class="play" id="v-passport" hidden></div></div></main>
 </div>
 <footer><div class="in"><div class="foot"><div><a class="logo" href="#clues"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="d"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#d)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><p>Learn to read the world, one clue at a time.</p></div>
-<div><h2>Learn</h2><ul><li><a href="#clues">Clues</a></li><li><a href="#flashcards">Flashcards</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#practice">Practice</a></li><li><a href="#passport">Passport</a></li></ul></div>
+<div><h2>Learn</h2><ul><li><a href="#clues">Clues</a></li><li><a href="#flashcards">Flashcards</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#rush">Clue Rush</a></li><li><a href="#practice">Practice</a></li><li><a href="#passport">Passport</a></li></ul></div>
 <div><h2>Waymark</h2><ul><li><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div></div>
 <div class="end"><span>© 2026 Waymark</span><span>Not affiliated with GeoGuessr or Google. Map: Natural Earth.</span></div></div></footer>
@@ -88,6 +88,7 @@ mailgreen: ['United Kingdom', 'Germany', 'Spain'], mailred: ['Ireland', 'Germany
 hr: ['Hungary', 'Romania', 'Poland'], ch: ['China', 'Czechia', 'Austria'], esp: ['Estonia', 'Ireland', 'Portugal'], yellowroad: ['Brazil', 'Argentina', 'Peru'], safrica: ['Australia', 'United Kingdom', 'Japan'], sunsouth: ['Southern hemisphere'], sunnorth: ['Northern hemisphere']};
 const VIEWS = {clues: [], flashcards: ['Flashcards', 'Look at the picture, say the country, then flip the card.', [[CLUES.length, 'clues to learn'], ['← →', 'still learning, or know it']]],
 quiz: ['Quiz me', 'Pick the best guess for each clue.', [[10, 'questions'], ['1–4', 'keys pick an answer']]], practice: ['Practice', 'Stand in a real place, look around, and work out where you are.', [[5, 'places in each game'], [33, 'countries'], ['360°', 'real photos']]],
+rush: ['Clue Rush', 'Name as many clues as you can before time runs out.', [[60, 'seconds'], ['+1', 'for each right answer'], ['1–4', 'keys pick an answer']]],
 passport: ['Passport', 'Get a country right in Practice and it stamps your passport.', []]};
 function $0(i){ return document.getElementById(i) }
 const $ = $0, plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), clue = id => CLUES.find(c => c[1] === id);
@@ -120,6 +121,7 @@ function drawBento(){
   const now = new Date(), day = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5), c = CLUES[day * 7 % CLUES.length], known = F.total - F.deck.length;
   $('bento').innerHTML = `<button class="tile day" data-open="${open}" aria-expanded="${open}"><img src="img/${c[1]}.jpg" alt=""><span class="plate">${open ? `<small>${c[2]}</small><b>${c[3]}</b>` : `<small>Clue of the day. Where are you?</small><b>${c[2]}</b><small>Tap for the answer</small>`}</span></button>
     <a class="tile wide2" href="#practice"><img src="img/snorkel.jpg" alt=""><span class="plate"><b>Practice</b>Look around a real place and guess the country.</span></a>
+    <a class="tile rusht" href="#rush"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#fff"/><path d="M50 50V14A36 36 0 1 1 14 50Z" fill="#ffc53d"/><path d="M50 50V20M50 50l17 10" stroke="#14211b" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="6" fill="#14211b"/></svg><b>Clue Rush</b><span>${rushBest ? `Your best: ${rushBest} in 60 seconds` : 'How many clues in 60 seconds?'}</span></a>
     <a class="tile quizt" href="#quiz"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="18" width="64" height="64" rx="7" transform="rotate(45 50 50)" fill="#14211b"/><rect x="21" y="21" width="58" height="58" rx="5" transform="rotate(45 50 50)" fill="#ffc53d"/><text x="50" y="66" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="800" font-size="46" fill="#14211b">?</text></svg><b>Quiz me</b><span>${best ? `Your best: ${best} out of ${LEN}` : 'Ten clues, one score'}</span></a>
     <a class="tile cardst" href="#flashcards"><span class="fan"><img src="img/pare.jpg" alt=""><img src="img/ua.jpg" alt=""><img src="img/japan.jpg" alt=""></span><b>Flashcards</b><span>${known ? `${known} of ${F.total} known` : `Flip through all ${CLUES.length}`}</span></a>`;
 }
@@ -155,7 +157,7 @@ function drawQuiz(focus){
   const score = Q.qs.filter(right).length, q = Q.qs[Q.at];
   if (!q) {
     const miss = Q.qs.filter(x => !right(x));
-    $('v-quiz').innerHTML = `<div class="done"><h2 tabindex="-1">${score} out of ${LEN}</h2><p>${miss.length ? 'Here’s what to look at again.' : 'Every one right.'} Your best is ${best}.</p>${miss.length ? `<ul>${miss.map(x => { const c = clue(x.id); return `<li><img src="img/${c[1]}.jpg" alt="" width="880" height="660"><span>${c[2]}<br><strong>${c[3]}</strong></span></li>` }).join('')}</ul>` : ''}<div class="row"><button data-q="new" class="go">New quiz</button></div></div>`;
+    $('v-quiz').innerHTML = `<div class="done"><h2 tabindex="-1">${score} out of ${LEN}</h2><p>${miss.length ? 'Here’s what to look at again.' : 'Every one right.'} Your best is ${best}.</p>${miss.length ? `<ul>${miss.map(x => { const c = clue(x.id); return `<li><img src="img/${c[1]}.jpg" alt="" width="880" height="660"><span>${c[2]}<br><strong>${c[3]}</strong></span></li>` }).join('')}</ul>` : ''}<div class="row"><a class="btn" href="#rush">Try Clue Rush</a><button data-q="new" class="go">New quiz</button></div></div>`;
   } else {
     const c = clue(q.id), a = q.pick !== null;
     $('v-quiz').innerHTML = `<p class="count"><span>Question ${Q.at + 1} of ${LEN}</span><span>Score ${score}</span></p>${bar(Q.at + a, LEN)}<div class="ask"><img src="img/${c[1]}.jpg" alt="" width="880" height="660"><div><h2>${c[2]}. Where are you?</h2>
@@ -174,6 +176,41 @@ $('v-quiz').addEventListener('click', e => {
     drawQuiz(Q.at < LEN ? '[data-o]' : 'h2'); $('v-quiz').scrollIntoView();
   }
 });
+
+// Clue Rush: 60 seconds, one point for each right answer. A wrong one shows the answer first, which costs time
+const RUSH = 60; let R = null, rushBest = 0; try { rushBest = +localStorage.getItem('waymark-rush') || 0 } catch {}
+// the two sun clues only have two answers to pick from, so they stay in the quiz
+const rushDeck = last => { const d = shuffle(CLUES.filter(c => c[0] !== 4).map(c => c[1])); if (d[0] === last) d.push(d.shift()); return d };
+const load = id => { const i = new Image(); i.src = `img/${id}.jpg`; return i.decode().catch(() => {}) };
+function rushMenu(){
+  clearInterval(R?.tick); R = null;
+  $('v-rush').innerHTML = `<div class="done"><h2>Ready?</h2><p>You get ${RUSH} seconds. Wrong answers cost you time.${rushBest ? ` Your best is ${rushBest}.` : ''}</p><div class="row"><button data-r="go" class="go">Start</button></div></div>`;
+}
+async function rushStart(){
+  const r = R = {deck: rushDeck(), score: 0, miss: [], tick: 0}; $('v-rush').querySelector('[data-r]').disabled = true;
+  load(r.deck[1]); await Promise.race([load(r.deck[0]), new Promise(ok => setTimeout(ok, 3000))]); if (R !== r) return;
+  $('v-rush').innerHTML = `<p class="count"><span id="r-t"></span><span id="r-s"></span></p>${bar(1, 1)}<div class="ask" id="r-q"></div>`;
+  r.end = Date.now() + RUSH * 1000; r.tick = setInterval(rushTime, 200); rushTime(); rushNext(); top0();
+}
+function rushTime(){
+  const left = Math.max(0, R.end - Date.now()), s = Math.ceil(left / 1000); $('r-t').textContent = `${s} second${s === 1 ? '' : 's'} left`; $('v-rush').querySelector('.track i').style.width = left / RUSH / 10 + '%';
+  $('v-rush').classList.toggle('late', left <= 10000); if (!left) rushEnd();
+}
+function rushNext(){
+  const id = R.id = R.deck.shift(), c = clue(id); if (!R.deck.length) R.deck = rushDeck(id); R.opts = shuffle([c[3], ...WRONG[id]]); R.busy = false; load(R.deck[0]);
+  $('r-s').textContent = `Score ${R.score}`; $('r-q').innerHTML = `<img src="img/${id}.jpg" alt="" width="880" height="660"><div><h2 tabindex="-1">${c[2]}</h2><div class="opts">${R.opts.map((o, i) => `<button data-o="${i}">${o}</button>`).join('')}</div></div>`; $('r-q').querySelector('h2').focus({preventScroll: true});
+}
+function rushPick(i){
+  const r = R; if (!r?.id || r.busy) return; r.busy = true; const a = clue(r.id)[3], ok = r.opts[i] === a; if (ok) r.score++; else if (!r.miss.includes(r.id)) r.miss.push(r.id); $('r-s').textContent = `Score ${r.score}`;
+  $('r-q').querySelectorAll('[data-o]').forEach((b, j) => { b.disabled = true; if (r.opts[j] === a) { b.className = 'yes'; b.textContent += ' ✓' } else if (j === i) { b.className = 'no'; b.textContent += ' ✗' } });
+  setTimeout(() => { if (R === r) rushNext() }, ok ? 350 : 1500);
+}
+function rushEnd(){
+  const {score, miss, tick} = R, top = score > rushBest; clearInterval(tick); R = null; if (top) { rushBest = score; try { localStorage.setItem('waymark-rush', score) } catch {} }
+  $('v-rush').innerHTML = `<div class="done"><h2 tabindex="-1">${score} clue${score === 1 ? '' : 's'}</h2><p>${top ? 'That’s your best score yet.' : `Your best is ${rushBest}.`}${miss.length ? ' Here’s what to look at again.' : ''}</p><div class="row"><a class="btn" href="#flashcards">Flashcards</a><button data-r="go" class="go">Play again</button></div>${miss.length ? `<ul>${miss.map(id => { const c = clue(id); return `<li><img src="img/${id}.jpg" alt="" width="880" height="660"><span>${c[2]}<br><strong>${c[3]}</strong></span></li>` }).join('')}</ul>` : ''}</div>`;
+  $('v-rush').querySelector('h2').focus({preventScroll: true}); top0();
+}
+$('v-rush').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.dataset.r ? rushStart() : rushPick(+b.dataset.o) });
 
 // Streak and passport. progress.js keeps the numbers, this draws them
 const FLAME = '<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M13 1c1 6 9 9 9 17a10 10 0 0 1-20 0c0-4 2-7 4-9 0 3 1 4 3 5 1-5 0-9 4-13Z" fill="#ff5a36"/><path d="M12 27a5 5 0 0 1-5-5c0-3 3-4 4-8 3 2 6 5 6 8a5 5 0 0 1-5 5Z" fill="#ffc53d"/></svg>';
@@ -198,7 +235,7 @@ addEventListener('waymark', drawMe); addEventListener('storage', drawMe); addEve
 let P;
 function openPractice(){
   if (P) return P; const box = $('v-practice'); box.innerHTML = '<p>Loading practice…</p>';
-  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=4'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
+  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=5'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
     .catch(() => { P = null; box.innerHTML = '<p>Practice didn’t load. Check your connection.</p><div class="row"><button class="go">Try again</button></div>'; box.querySelector('button').onclick = openPractice; });
   return P;
 }
@@ -206,7 +243,7 @@ function show(){
   const daily = location.hash === '#daily'; if (daily) history.replaceState(null, '', '#practice');
   const v = view(), [t, line, facts] = VIEWS[v], home = v === 'clues'; $('v-clues').hidden = !home; $('stage').hidden = home; if (home) drawBento();
   else { $('title').textContent = t; $('intro').textContent = line; $('facts').innerHTML = facts.map(([n, x]) => `<li><b>${n}</b>${x}</li>`).join('') }
-  $('v-cards').hidden = v !== 'flashcards'; $('v-quiz').hidden = v !== 'quiz'; $('v-practice').hidden = v !== 'practice'; $('v-passport').hidden = v !== 'passport'; if (v === 'passport') drawFacts(); if (v === 'practice') openPractice().then(() => daily ? window.practiceGame?.daily() : window.practiceGame?.menu()); document.title = home ? 'Waymark cheat sheet' : `${t} · Waymark`;
+  $('v-cards').hidden = v !== 'flashcards'; $('v-quiz').hidden = v !== 'quiz'; $('v-rush').hidden = v !== 'rush'; rushMenu(); $('v-practice').hidden = v !== 'practice'; $('v-passport').hidden = v !== 'passport'; if (v === 'passport') drawFacts(); if (v === 'practice') openPractice().then(() => daily ? window.practiceGame?.daily() : window.practiceGame?.menu()); document.title = home ? 'Waymark cheat sheet' : `${t} · Waymark`;
   document.querySelectorAll('nav a,.streak').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
 const top0 = () => scrollTo({top: 0, behavior: 'instant'});
@@ -214,6 +251,7 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; const v = view(), press = s => { const b = document.querySelector(s); if (b) { e.preventDefault(); b.click() } };
   if (v === 'flashcards' && !e.target.closest('.kinds')) { if (e.key === 'ArrowLeft') press('[data-f=again]'); if (e.key === 'ArrowRight') press('[data-f=know]') }
+  if (v === 'rush' && /^[1-4]$/.test(e.key)) press(`#v-rush [data-o="${e.key - 1}"]:not(:disabled)`);
   if (v === 'quiz' && /^[1-4]$/.test(e.key)) press(`#v-quiz [data-o="${e.key - 1}"]:not(:disabled)`);
 });
 // The sign on the left can be hidden so the game fills the page. The choice is remembered

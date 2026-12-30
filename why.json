@@ -1,0 +1,938 @@
+{
+"22c47b11-ff76-4d47-a072-95a82de98cbb": [
+[
+"Sign says EXCEPTE",
+"It means except. France usually writes SAUF, so think Belgium.",
+0.521,
+0.425
+],
+[
+"Narrow brick houses",
+"Rows of narrow brick houses, all different, are very Belgian.",
+0.943,
+0.47
+]
+],
+"980cfc3d-6a34-4748-88e8-4263ce3a2fc5": [
+[
+"Orange-red dirt",
+"Bright orange-red dirt is common in Brazil.",
+0.899,
+0.543
+],
+[
+"Wide roads, big modern blocks",
+"This is Brasília, the capital. It was planned with huge roads.",
+0.379,
+0.444
+]
+],
+"deef9d52-f27d-46fa-9a43-0134cd918083": [
+[
+"Yellow middle line",
+"Yellow lines down the middle are rare in Europe. Think Norway first.",
+0.455,
+0.57
+],
+[
+"Red wooden hut",
+"You see these all over Norway, but Sweden and Finland have them too.",
+0.295,
+0.51
+]
+],
+"23b66d51-7d98-43cf-a3b5-7b253f5fb422": [
+[
+"OXXO store",
+"OXXO is a Mexican shop chain. A few other countries have it, but Mexico has the most.",
+0.925,
+0.421
+],
+[
+"Bars on the windows",
+"Metal window bars are common in Mexico and much of Latin America.",
+0.451,
+0.43
+]
+],
+"91ffb212-3da6-494d-9f95-b8155fa6fd24": [
+[
+"Boxy letters",
+"Every letter is boxy and full of lines, with no curvy ones. That means Taiwan, not Japan.",
+0.078,
+0.443
+],
+[
+"Red line on the curb",
+"Taiwan paints curbs red where you can’t stop.",
+0.17,
+0.58
+],
+[
+"Rows of scooters",
+"Scooters are everywhere in Taiwan.",
+0.82,
+0.53
+]
+],
+"2fa38afa-1ca5-4dd0-9668-644b39a788b1": [
+[
+"Long dashes on the road’s edge",
+"France often uses long dashes for the edge line. It’s a great clue.",
+0.553,
+0.584
+]
+],
+"65f74e2a-e25f-45ec-828f-a16d6ed8a956": [
+[
+"Lacy white balconies",
+"Old British-style buildings in a dry place fit South Africa.",
+0.653,
+0.479
+],
+[
+"Dry, bare hills",
+"Hills like these are common in South Africa’s dry Karoo.",
+0.978,
+0.466
+],
+[
+"Double-decker bus",
+"It’s a hint that the British were here once.",
+0.285,
+0.5
+]
+],
+"bd7bb637-057b-4ca3-935a-fd3bb248c1d6": [
+[
+"Boxy, flat-roofed houses",
+"Cube houses like this are common in Czechia and Slovakia.",
+0.204,
+0.435
+],
+[
+"Patterned concrete fence",
+"Fences made of concrete blocks with holes fit Czechia and Slovakia too.",
+0.108,
+0.528
+]
+],
+"b33a0512-37a8-424e-9449-dfb0346cc5d8": [
+[
+"Yellow plate on the back",
+"UK cars have a yellow plate on the back and a white one on the front.",
+0.497,
+0.548
+],
+[
+"Red mailbox",
+"Red mailbox and English signs? Think UK. In Ireland they’re green.",
+0.013,
+0.515
+],
+[
+"Post Office sign",
+"The words are in English, so it’s not the Netherlands or Belgium.",
+0.35,
+0.46
+]
+],
+"001d8699-79b7-4114-afa5-f21fe1785d43": [
+[
+"Yellow dashes by the curb",
+"In New Zealand, broken yellow lines mean no stopping.",
+0.014,
+0.586
+],
+[
+"Yellow traffic light pole",
+"You see these at crossings in New Zealand.",
+0.146,
+0.479
+],
+[
+"Driving on the left",
+"Traffic keeps left, so it’s not Canada or the US.",
+0.981,
+0.53
+]
+],
+"9b7efb78-b5b9-4c27-b8c3-3b6e5f19fd54": [
+[
+"CENTRUM KULTURY",
+"That’s Polish for culture center.",
+0.844,
+0.523
+],
+[
+"Big old town square",
+"Many Polish towns have a huge market square with red roofs around it.",
+0.723,
+0.451
+]
+],
+"cf789ab0-3e7d-4e8c-a558-42ef71383f5e": [
+[
+"Yellow line in the middle",
+"Yellow in the middle means you’re probably in North America.",
+0.486,
+0.556
+],
+[
+"Pointy spruce tree",
+"Spruce trees grow all over Canada. This is a hard one.",
+0.343,
+0.495
+]
+],
+"a2982ea2-6abf-4fc8-8668-b9125b54e581": [
+[
+"Taxi door sticker",
+"Irish taxis have a green and blue sticker on the front doors.",
+0.705,
+0.555
+],
+[
+"Driving on the left",
+"Oncoming cars are on the right side of the photo, so people here keep left.",
+0.276,
+0.513
+],
+[
+"Bright front door",
+"Low houses with a brightly painted door are common in Ireland.",
+0.984,
+0.543
+]
+],
+"d3657804-3029-4d1d-9590-bdf3d67adad7": [
+[
+"E with a line through it",
+"E is for estacionar, which means to park. South America uses this sign.",
+0.448,
+0.47
+],
+[
+"VW Amarok pickup",
+"This truck is built in Argentina, so you see lots of them there.",
+0.586,
+0.533
+],
+[
+"Palm trees in the city",
+"Buenos Aires has big palms in its parks.",
+0.797,
+0.425
+]
+],
+"31c9e631-6b57-429a-b874-8a36cb2d8ab0": [
+[
+"Blue, yellow and red flag",
+"That’s the flag of Romania.",
+0.969,
+0.407
+],
+[
+"CERCUL MILITAR",
+"Lots of Romanian words end in -ul.",
+0.617,
+0.438
+]
+],
+"4f3087d2-8860-4db5-aa87-fab3f0af5482": [
+[
+"Patterned pavement",
+"Small black and white stones in a pattern are a Portugal favorite. Brazil has them too.",
+0.24,
+0.574
+],
+[
+"Bright buildings",
+"Red and yellow city buildings fit Portugal well.",
+0.71,
+0.435
+]
+],
+"266882a2-4ca3-4ed3-9e40-8589b3d903d8": [
+[
+"Tiny van, yellow plate",
+"Small cars and vans in Japan get a yellow plate.",
+0.307,
+0.561
+],
+[
+"Driving on the left",
+"The cars keep left, so it’s not Taiwan or South Korea.",
+0.979,
+0.508
+],
+[
+"Road above the city",
+"Tokyo has highways that run between the buildings.",
+0.755,
+0.53
+]
+],
+"70e7ffe0-edbc-4bd9-82e0-23af9429a338": [
+[
+"Sign says MIMO",
+"It means except in Czech. Slovak uses a different word.",
+0.569,
+0.511
+],
+[
+"Street name ends in -ova",
+"Lots of Czech street names end in -ova.",
+0.767,
+0.538
+],
+[
+"Albert supermarket",
+"Albert is a big store chain in Czechia.",
+0.239,
+0.46
+]
+],
+"823e84a3-3333-42d5-8bf2-b90179368b98": [
+[
+"Rocky, nearly dry stream",
+"Streams that shrink in summer fit the mountains of Greece.",
+0.143,
+0.562
+],
+[
+"Dark pine trees",
+"Pines on steep, rocky hills fit northern Greece. This is a hard one.",
+0.73,
+0.4
+]
+],
+"64c8fb66-dabf-4e96-81f5-287977b9cd6d": [
+[
+"Walls along the highway",
+"Swiss highways often have tall walls to block the noise.",
+0.297,
+0.486
+],
+[
+"White lines only",
+"No yellow lines on the highway, so it’s not Norway. This is a hard one.",
+0.789,
+0.53
+]
+],
+"99d31a58-b824-43e6-9de0-b12d366ee862": [
+[
+"Boxy letters on a green sign",
+"Green street signs with boxy letters fit Taiwan.",
+0.183,
+0.406
+],
+[
+"Yellow and black stripes",
+"Taiwan paints these stripes on lots of poles. Japan does too.",
+0.355,
+0.511
+],
+[
+"Yellow lines, driving right",
+"Japan drives on the left, so it’s not Japan.",
+0.537,
+0.528
+]
+],
+"4bdde0d1-cb78-4451-a60d-843222903c07": [
+[
+"Yellow middle, white edges",
+"Yellow in the middle points to the Americas, not Europe or South Africa.",
+0.435,
+0.57
+],
+[
+"Dry, flat farmland",
+"Dry land with rows of tall, thin trees fits western Argentina.",
+0.29,
+0.495
+]
+],
+"53f97cdd-fb83-48d5-983d-8aca2c8e404d": [
+[
+"Spiky cabbage trees",
+"They look a bit like palms, and they come from New Zealand.",
+0.108,
+0.486
+],
+[
+"Tall, feathery grass",
+"This looks like toetoe, a grass from New Zealand.",
+0.118,
+0.543
+],
+[
+"Long, stiff leaves",
+"This is flax. It grows all over New Zealand.",
+0.274,
+0.581
+]
+],
+"5e942baf-5e77-4fd8-ba55-daabc978c70d": [
+[
+"MAXIMUM 40 sign",
+"Canada writes MAXIMUM. The United States writes SPEED LIMIT.",
+0.526,
+0.501
+],
+[
+"Yellow line in the middle",
+"Yellow in the middle means you’re probably in North America.",
+0.437,
+0.594
+]
+],
+"0a99fae4-605a-4c01-82f8-266a35f28f04": [
+[
+"Old red brick factory",
+"Big red brick factories are common in Poland.",
+0.736,
+0.498
+],
+[
+"Green church tower",
+"Old church towers with pointy tops fit Poland. This is a hard one.",
+0.679,
+0.47
+]
+],
+"ddc61290-9031-43e7-90b1-69886351016c": [
+[
+"Two yellow lines",
+"Yellow in the middle and white on the edge. Think United States or Canada.",
+0.04,
+0.57
+],
+[
+"Mailbox on a post",
+"A box on a post by the road is very American. Canada has them too.",
+0.092,
+0.514
+],
+[
+"Wooden power poles",
+"Plain wooden poles line roads all over the United States.",
+0.523,
+0.45
+]
+],
+"165e9e63-3e76-44cc-a9e8-7a84825fdd76": [
+[
+"Homes up the hillside",
+"Hills packed with homes by the sea fit Turkey. This is the city of İzmir.",
+0.765,
+0.473
+],
+[
+"Ferry on the bay",
+"Ferries cross the bay in İzmir all day.",
+0.466,
+0.526
+]
+],
+"50ccc86e-dc54-45d2-9972-673c9770dd06": [
+[
+"White triangles on the road",
+"In France, they warn you about a speed bump.",
+0.274,
+0.503
+],
+[
+"Shutters and warm colors",
+"Orange and pink houses with shutters fit the south of France. This is Corsica.",
+0.867,
+0.422
+]
+],
+"b8ca2caf-af8d-4874-a2dc-4566e5e72086": [
+[
+"Bright blue-green lake",
+"Melting ice makes lakes this color. Norway has lots of them.",
+0.771,
+0.581
+],
+[
+"Ice on the mountain",
+"A glacier and no trees. Think Norway or Iceland.",
+0.22,
+0.54
+]
+],
+"69544e06-1730-447d-970f-7f0844902103": [
+[
+"Big iron bridge",
+"This is the Dom Luís I Bridge, a famous one in Porto, Portugal.",
+0.58,
+0.511
+],
+[
+"Colorful houses by the river",
+"Tall, narrow houses stacked up the hill fit Porto.",
+0.707,
+0.533
+]
+],
+"909de9c5-9165-40b2-bdac-885698985aac": [
+[
+"Blue, yellow and red flag",
+"That’s the flag of Romania.",
+0.274,
+0.388
+],
+[
+"Dacia taxi",
+"Dacia is a car brand from Romania.",
+0.265,
+0.543
+],
+[
+"Church with round domes",
+"Orthodox churches like this are common in Romania.",
+0.24,
+0.422
+]
+],
+"24dc58b8-6eff-4913-afd6-dd00939afc75": [
+[
+"Rock wall with small caves",
+"This is a famous rock shelter in Angono, in the Philippines.",
+0.23,
+0.482
+],
+[
+"Thick green forest",
+"So many green plants means it’s hot and wet. Think Southeast Asia.",
+0.867,
+0.47
+]
+],
+"f7b337f7-bc39-4495-884b-7291d77b2114": [
+[
+"Yellow line on the left edge",
+"Norway paints this line yellow. In Sweden it’s white.",
+0.335,
+0.559
+],
+[
+"Road cut into the rock",
+"Steep rock right by the highway fits Norway.",
+0.236,
+0.39
+]
+],
+"a72ae6d0-697d-4162-902e-89c34213a2dc": [
+[
+"Italian sign",
+"“Controllo della velocità” means speed check. The à is a good Italy clue.",
+0.147,
+0.435
+],
+[
+"Green shutters",
+"Wooden shutters on old stone houses fit Italy.",
+0.593,
+0.4
+],
+[
+"Tall, thin tree",
+"Cypress trees like this line roads in Italy.",
+0.054,
+0.473
+]
+],
+"78eb9e9e-2ce8-4105-a68c-cf4d9e9d019e": [
+[
+"Japanese sign",
+"A green highway sign with Japanese writing on it.",
+0.495,
+0.44
+],
+[
+"ETC on the road",
+"ETC is the name of Japan’s toll system.",
+0.87,
+0.61
+],
+[
+"Blue and white arrows",
+"They lead cars into the ETC toll lane.",
+0.475,
+0.55
+]
+],
+"fffcd202-28db-4ddd-b107-9843737a6307": [
+[
+"Yellow number plate",
+"New South Wales, in Australia, uses lots of yellow plates.",
+0.982,
+0.55
+],
+[
+"Bins with red lids",
+"Trash bins with red lids are common in Australia.",
+0.756,
+0.532
+],
+[
+"Lacy metal balcony",
+"Old houses in Sydney have these.",
+0.354,
+0.422
+]
+],
+"b6567a81-8779-4573-b727-ca9e3bf6ec36": [
+[
+"Bright green moss",
+"Moss on dark volcano rock means Iceland.",
+0.679,
+0.489
+],
+[
+"Huge waterfall, no trees",
+"Iceland has lots of waterfalls and very few trees.",
+0.399,
+0.457
+]
+],
+"f8a8fe5e-3127-49c0-b2c2-472d7b31aa14": [
+[
+"E with a line through it",
+"E is for estacionar, which means to park. Brazil and its neighbors use this sign.",
+0.877,
+0.429
+],
+[
+"Tall, pointy graffiti",
+"This writing is famous in São Paulo, Brazil.",
+0.402,
+0.484
+]
+],
+"b1915a9a-790f-4174-bc50-ef2ddeba3b2e": [
+[
+"Birch trees",
+"Thin white trunks fit Finland, but its neighbors have them too.",
+0.701,
+0.438
+],
+[
+"Red wooden house",
+"Red wooden houses are common in Finland and Sweden. This is a hard one.",
+0.596,
+0.403
+]
+],
+"34b4c1d6-809a-41c9-9230-e8e472378365": [
+[
+"String over the door",
+"Many homes in India hang a string of leaves or flowers over the door.",
+0.474,
+0.485
+],
+[
+"Street dog",
+"You often see dogs on the street in India.",
+0.96,
+0.541
+]
+],
+"6f6c40ec-1d64-468d-b010-93a6cab8ead6": [
+[
+"Dutch words",
+"Look for “straat”. It means street in Dutch. Belgium uses it too.",
+0.809,
+0.543
+],
+[
+"Big red bike road",
+"Wide red bike roads are a great Netherlands clue.",
+0.1,
+0.57
+],
+[
+"Bikes everywhere",
+"So many bikes, so few cars. Very Dutch.",
+0.614,
+0.56
+]
+],
+"5591c6f6-62d4-4f04-8634-0e225361fb22": [
+[
+"Mixed row of buildings",
+"Tall, narrow buildings that don’t match fit Brussels, Belgium. This is a hard one.",
+0.911,
+0.403
+],
+[
+"Blocks with rounded corners",
+"Brussels has lots of old apartment blocks like this.",
+0.569,
+0.482
+]
+],
+"db3955e6-f45a-459d-94a1-1427b25ade73": [
+[
+"Glass balconies",
+"White glass balconies are common in the north of Spain.",
+0.632,
+0.479
+],
+[
+"Huge stone cathedral",
+"This is the cathedral of Burgos, Spain.",
+0.478,
+0.457
+]
+],
+"78608db5-0017-4f1a-b1b2-a2ab07180055": [
+[
+"20% AUF ALLES",
+"That’s German for 20% off everything.",
+0.956,
+0.454
+],
+[
+"Steep, pointy roof",
+"Plain white houses with steep roofs fit Germany.",
+0.787,
+0.438
+]
+],
+"58640325-90ff-443d-bc71-219209cd529d": [
+[
+"Short dashes on the edge",
+"Small roads in Sweden often have dashed lines on both edges.",
+0.405,
+0.57
+],
+[
+"Old stone wall",
+"Low walls of piled-up rocks are common in the south of Sweden.",
+0.835,
+0.517
+],
+[
+"Spruce forest",
+"Sweden has forests like this for miles.",
+0.319,
+0.482
+]
+],
+"40dd9b9f-e5ef-408a-b5cb-93c8c22127e0": [
+[
+"Şekerbank",
+"Look for the ş, an S with a little tail. It fits Turkey.",
+0.623,
+0.463
+],
+[
+"Garanti BBVA",
+"Garanti is a big bank in Turkey.",
+0.569,
+0.46
+],
+[
+"Yellow bus",
+"Lots of Istanbul’s city buses are yellow.",
+0.156,
+0.527
+]
+],
+"681292a4-9917-40a5-8be5-91673834d323": [
+[
+"Yellow diamond sign",
+"Australia puts warnings on yellow diamonds. Europe mostly uses triangles.",
+0.793,
+0.46
+],
+[
+"Yellow number plate",
+"New South Wales, in Australia, uses lots of yellow plates.",
+0.9,
+0.545
+],
+[
+"Gum tree",
+"Tall gum trees come from Australia.",
+0.561,
+0.419
+]
+],
+"78a17d94-e5eb-46e8-8c0f-719267179005": [
+[
+"Two yellow lines",
+"Yellow in the middle means you’re probably in North America.",
+0.86,
+0.556
+],
+[
+"Power poles in the city",
+"Lots of American cities have wires hanging over the street.",
+0.282,
+0.457
+],
+[
+"Huge black SUV",
+"Cars this big are very American.",
+0.86,
+0.511
+]
+],
+"38b8abd3-7bdc-4b86-b86f-9e2f29aadd37": [
+[
+"Yellow dashes on the road",
+"Switzerland marks its bike lanes in yellow.",
+0.054,
+0.564
+],
+[
+"CUMULUS flag",
+"Cumulus is the points card from Migros, a Swiss store.",
+0.667,
+0.492
+],
+[
+"Tram tracks",
+"Zurich has trams all over the city.",
+0.287,
+0.581
+]
+],
+"8f1f0f44-bdae-443f-8a11-bb6a59a70b12": [
+[
+"Tall, thin trees",
+"Cypress trees on green hills are a classic Italy view.",
+0.591,
+0.511
+],
+[
+"Umbrella-shaped pine",
+"Pines with a wide, flat top are common in Italy.",
+0.035,
+0.39
+]
+],
+"d65a9412-bf24-4dc3-affb-6dbd6e425430": [
+[
+"Sign with ш",
+"That letter is Cyrillic, so think Ukraine or its neighbors. This is a hard one.",
+0.004,
+0.405
+]
+],
+"ebcce84b-75be-4391-975f-e098dc4d3e27": [
+[
+"Calle and plaza",
+"They mean street and square in Spanish, so it’s not Portugal or Italy.",
+0.92,
+0.443
+],
+[
+"Madrid on the bus",
+"The bus ad says Madrid, the capital of Spain.",
+0.608,
+0.565
+]
+],
+"e5242dc0-741b-438e-9619-72508252a044": [
+[
+"Blue highway signs",
+"German highways have blue signs. In Italy they’re green.",
+0.477,
+0.5
+],
+[
+"Speed limits on screens",
+"Lots of German highways show the speed limit on signs above the road.",
+0.488,
+0.476
+],
+[
+"White post, black stripe",
+"Germany puts these along its roads.",
+0.59,
+0.517
+]
+],
+"a92fb3ed-313d-4b63-94f5-6c93fb18641b": [
+[
+"Black sign, white arrows",
+"Mexico uses these to show which way traffic goes.",
+0.57,
+0.493
+],
+[
+"Rows of matching houses",
+"Gated streets of matching houses are common in Mexico.",
+0.312,
+0.492
+]
+],
+"44376eea-230b-4472-a071-1967e1ad77d9": [
+[
+"Red bike path",
+"Smooth red bike paths are a great Netherlands clue.",
+0.013,
+0.565
+],
+[
+"Bike parking sign",
+"A P with a bike on it? They park a lot of bikes here.",
+0.035,
+0.463
+],
+[
+"Brick street",
+"Dutch towns pave lots of streets with small bricks.",
+0.128,
+0.572
+]
+],
+"be5bd96c-390f-4506-82f6-81f67720c933": [
+[
+"The sign says Galway",
+"Galway is a city in Ireland. Place names on shops are great clues.",
+0.342,
+0.435
+],
+[
+"Two yellow lines by the curb",
+"Ireland and the UK both paint these. They mean no parking.",
+0.545,
+0.51
+],
+[
+"Painted shops",
+"Bright shop fronts on old stone buildings are common in Ireland.",
+0.23,
+0.49
+]
+],
+"3484e11f-c0b0-4f12-bff2-4b0631ae35b9": [
+[
+"Orange tile roofs",
+"Simple houses with orange roofs are common in Serbia and nearby.",
+0.038,
+0.454
+],
+[
+"Concrete pole",
+"Square concrete poles fit this part of Europe. This is a hard one.",
+0.114,
+0.552
+],
+[
+"House with bare bricks",
+"Unfinished brick houses are common in Serbia.",
+0.69,
+0.492
+]
+]
+}

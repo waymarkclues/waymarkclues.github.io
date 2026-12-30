@@ -2,6 +2,7 @@
 // Places are in places.json (made by scripts/practice/build.py), the map is map.json (Natural Earth, public domain).
 window.Practice = async (root, clues) => {
 const [PLACES, MAP] = await Promise.all(['places.json', 'map.json'].map(f => fetch(f).then(r => { if (!r.ok) throw Error(f); return r.json() })));
+const WHY = await fetch('why.json').then(r => r.ok ? r.json() : {}).catch(() => ({})); // clues for each photo, by its Panoramax id: name, why it helps, where it is in the photo
 const ROUNDS = 5, MAX = {easy: 1000, hard: 5000}, ME = window.Waymark;
 // wrong answers for Easy: countries that really look alike
 const LIKE = {'France': 'Belgium,Switzerland,Italy,Spain,Portugal', 'Germany': 'Austria,Netherlands,Czechia,Poland,Denmark', 'Spain': 'Portugal,Italy,Greece,France,Mexico', 'Italy': 'Spain,Greece,Croatia,France,Portugal',
@@ -20,7 +21,7 @@ const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // ---- look around: a 360° photo drawn with WebGL
 function viewer(box){
-  const cv = box.querySelector('canvas'), gl = cv.getContext('webgl', {antialias: false}), msg = box.querySelector('.wait'); let yaw = 0, pitch = 0, fov = 85, img, prog, U, raf, turn = 0, dead;
+  const cv = box.querySelector('canvas'), gl = cv.getContext('webgl', {antialias: false}), msg = box.querySelector('.wait'); let yaw = 0, pitch = 0, fov = 85, img, prog, U, raf, turn = 0, dead, go = 0, mark = null; const ring = box.querySelector('.ring');
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
   const FS = 'precision highp float;varying vec2 v;uniform sampler2D t;uniform vec4 c;void main(){vec3 d=normalize(vec3(v.x*c.z*c.w,v.y*c.z,1.));float s=sin(c.y),k=cos(c.y);d=vec3(d.x,d.y*k+d.z*s,d.z*k-d.y*s);float l=atan(d.x,d.z)+c.x;gl_FragColor=texture2D(t,vec2(fract(l/6.2831853+.5),.5-asin(clamp(d.y,-1.,1.))/3.1415927));}';
   function init(){
@@ -38,17 +39,21 @@ function viewer(box){
     raf = 0; if (!img || dead || !gl) return; const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * r), h = Math.round(cv.clientHeight * r); if (!w || !h) return;
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h }
     gl.viewport(0, 0, w, h); const rad = Math.PI / 180, asp = w / h, tall = Math.tan(fov * rad / 2) / Math.max(asp, 1); gl.uniform4f(U, yaw * rad, pitch * rad, tall, asp); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    ring.hidden = !mark; if (mark) { const a = (mark[0] - .5) * 2 * Math.PI - yaw * rad, b = (.5 - mark[1]) * Math.PI, s = Math.sin(pitch * rad), k = Math.cos(pitch * rad), Z = Math.cos(b) * Math.cos(a), z = Z * k + Math.sin(b) * s, x = Math.cos(b) * Math.sin(a) / z / (tall * asp), y = (Math.sin(b) * k - Z * s) / z / tall; if (z <= 0) ring.hidden = true; else ring.style.transform = `translate(${(x + 1) / 2 * cv.clientWidth}px,${(1 - y) / 2 * cv.clientHeight}px)` }
     if (turn) { yaw += .06; ask() }
+    if (go) { const t = clamp((performance.now() - go.at) / 700, 0, 1), e = 1 - (1 - t) ** 3; yaw = go.yaw + go.dy * e; pitch = go.pitch + go.dp * e; fov = go.fov + (62 - go.fov) * e; if (t === 1) go = 0; ask() }
   }
-  const ask = () => { if (!raf) raf = requestAnimationFrame(draw) }, look = (dy, dp) => { turn = 0; yaw += dy; pitch = clamp(pitch + dp, -50, 85); ask() }, zoom = f => { turn = 0; fov = clamp(fov * f, 30, 110); ask() };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(draw) }, look = (dy, dp) => { turn = go = 0; yaw += dy; pitch = clamp(pitch + dp, -50, 85); ask() }, zoom = f => { turn = go = 0; fov = clamp(fov * f, 30, 110); ask() };
   if (gl) { init(); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = 1 }); cv.addEventListener('webglcontextrestored', () => { dead = 0; init(); if (img) upload(); ask() }) }
   drag(cv, (dx, dy) => { const k = fov / Math.max(cv.clientWidth, cv.clientHeight); look(-dx * k, dy * k) }, f => zoom(1 / f));
   cv.addEventListener('keydown', e => { const k = {ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, 6], ArrowDown: [0, -6]}[e.key]; if (k) look(...k); else if (e.key === '+' || e.key === '=') zoom(.85); else if (e.key === '-') zoom(1.18); else return; e.preventDefault() });
   new ResizeObserver(ask).observe(cv); let want;
   return {zoom, show(pl){
-    want = pl.f; img = null; yaw = pl.y || 0; pitch = 0; fov = 85; box.classList.add('loading'); msg.textContent = gl ? 'Loading the place…' : 'This browser can’t show 360° photos. Try another one.'; if (!gl) return;
-    const i = new Image(); i.onload = () => { if (want !== pl.f) return; img = i; upload(); turn = !still; box.classList.remove('loading'); ask() }; i.onerror = () => { if (want === pl.f) msg.innerHTML = 'That photo didn’t load. <button data-p="reload">Try again</button>' }; i.src = 'practice/' + pl.f;
-  }, pause(){ turn = 0 }, get state(){ return {yaw, pitch, fov, ready: !!img} }};
+    want = pl.f; img = mark = null; go = 0; ring.hidden = true; yaw = pl.y || 0; pitch = 0; fov = 85; box.classList.add('loading'); msg.textContent = gl ? 'Loading the place…' : 'This browser can’t show 360° photos. Try another one.'; if (!gl) return;
+    const i = new Image(); i.onload = () => { if (want !== pl.f) return; img = i; upload(); turn = !still && !mark; if (go) go.at = performance.now(); box.classList.remove('loading'); ask() }; i.onerror = () => { if (want === pl.f) msg.innerHTML = 'That photo didn’t load. <button data-p="reload">Try again</button>' }; i.src = 'practice/' + pl.f;
+  }, pause(){ turn = 0 }, face(x, y){ // turn to a clue and circle it
+    turn = 0; mark = [x, y]; const to = (x - .5) * 360; go = {at: performance.now() - (still ? 1e4 : 0), yaw, pitch, fov, dy: ((to - yaw) % 360 + 540) % 360 - 180, dp: clamp((.5 - y) * 180, -50, 85) - pitch}; ask();
+  }, get state(){ return {yaw, pitch, fov, ready: !!img} }};
 }
 
 // one finger or mouse drags, two fingers or the wheel zoom. tap(x, y) fires when nothing was dragged
@@ -116,7 +121,11 @@ function stamped(country){
 // ---- the game
 let G, V, M;
 const credit = p => `Photo: ${p.w}, <a href="${p.lu}">${p.l}</a>, <a href="https://api.panoramax.xyz/#focus=pic&pic=${p.id}">Panoramax</a> (edited)`;
-const hint = p => { const c = clues.find(c => c[3] === p.c || c[3].split(' or ').includes(p.c)); return c ? `<p>From the cheat sheet: ${c[2]}. Think ${c[3]}.</p>` : '' };
+const why = p => WHY[p.id] ? `<div class="why"><b>Why?</b>${WHY[p.id].map(([t], i) => `<button data-w="${i}" aria-pressed="false">${t}</button>`).join('')}</div><p id="p-w">Tap a clue to see it in the photo.</p>` : '';
+function show(i){
+  const [, text, x, y] = WHY[G.list[G.at].id][i]; $('#p-w').textContent = text; root.querySelectorAll('[data-w]').forEach((b, j) => { b.setAttribute('aria-pressed', i === j); if (i === j) b.parentNode.scrollTo({left: i ? b.offsetLeft - b.parentNode.offsetLeft - 60 : 0, behavior: still ? 'auto' : 'smooth'}) }); $('.map')?.classList.remove('big'); $('.tip')?.remove(); V.face(x, y);
+}
+const hint = p => { if (WHY[p.id]) return why(p); const c = clues.find(c => c[3] === p.c || c[3].split(' or ').includes(p.c)); return c ? `<p>From the cheat sheet: ${c[2]}. Think ${c[3]}.</p>` : '' };
 function menu(){
   G = V = M = null; const b = m => store.get(m) ? `Your best: ${num(store.get(m))}` : 'No score yet';
   const d = ME.status(), say = d.done ? `Done today: ${d.right} out of ${ROUNDS}. Next one in ${ME.until()}.` : d.started ? 'You’re partway through. Finish today’s drive.' : d.onSpare ? `Drive today and your spare tire saves your ${ME.days(d.streak)}.` : d.streak ? `Drive today to keep your ${ME.days(d.streak)}.` : 'Same 5 places for everyone today. One try each.';
@@ -129,7 +138,7 @@ function begin(kind){
   if (history.state?.game) history.replaceState({game: 1}, ''); else history.pushState({game: 1}, ''); was = location.hash;
   if (G.at >= ROUNDS) return finish();
   root.innerHTML = `<div class="bar"><button data-p="back">Back</button><p class="count"><span id="p-n" tabindex="-1"></span><span id="p-s"></span></p></div><div class="track"><i id="p-t"></i></div>
-    <div class="spot ${mode}"><div class="pano loading"><canvas tabindex="0" role="img" aria-label="A real place. Drag or use the arrow keys to look around."></canvas><p class="wait"></p><div class="zoom"><button data-p="in" aria-label="Zoom in">+</button><button data-p="out" aria-label="Zoom out">−</button></div><p class="tip">Drag to look around</p></div>
+    <div class="spot ${mode}"><div class="pano loading"><canvas tabindex="0" role="img" aria-label="A real place. Drag or use the arrow keys to look around."></canvas><p class="wait"></p><i class="ring" hidden></i><div class="zoom"><button data-p="in" aria-label="Zoom in">+</button><button data-p="out" aria-label="Zoom out">−</button></div><p class="tip">Drag to look around</p></div>
     ${mode === 'hard' ? '<div class="map"><div class="chart"><canvas tabindex="0" role="application" aria-label="World map. Tap to drop your pin. With a keyboard, use the arrow keys to move, plus and minus to zoom, and Enter to drop the pin."></canvas><div class="zoom"><button data-p="min" aria-label="Zoom map in">+</button><button data-p="mout" aria-label="Zoom map out">−</button><button data-p="small" class="less" aria-label="Make the map smaller">↘</button></div></div><div id="p-a"></div></div>' : ''}</div>${mode === 'easy' ? '<div id="p-a"></div>' : ''}<div class="result"><div class="say" id="p-r" role="status"></div><div id="p-x"></div></div>`;
   V = viewer($('.pano')); $('.pano canvas').addEventListener('pointerdown', () => $('.tip')?.remove(), {once: true});
   if (mode === 'hard') M = chart($('.chart canvas'), ll => { G.pin = ll; const b = $('[data-p=guess]'); b.disabled = false; b.textContent = 'Guess' }, corner($('.map')));
@@ -152,7 +161,7 @@ function round(focus){
 }
 function settle(points, line){
   const p = G.list[G.at]; G.done = 1; G.score += points; G.log.push({p, points}); V.pause(); $('#p-s').textContent = tally(); $('#p-t').style.width = (G.at + 1) / ROUNDS * 100 + '%';
-  $('#p-r').innerHTML = `<p><strong>${line}</strong></p>${hint(p)}<p class="but">${credit(p)}</p>`; $('#p-x').innerHTML = `<div class="row"><button data-p="next" class="go">${G.at + 1 < ROUNDS ? 'Next place' : G.day ? 'See your result' : 'See your score'}</button></div>`; $('[data-p=next]').focus({preventScroll: true});
+  $('#p-r').innerHTML = `<p><strong>${line}</strong></p>${hint(p)}<p class="but">${credit(p)}</p>`; $('#p-x').innerHTML = `<div class="row"><button data-p="next" class="go">${G.at + 1 < ROUNDS ? 'Next place' : G.day ? 'See your result' : 'See your score'}</button></div>`; $('[data-p=next]').focus({preventScroll: true}); if (WHY[p.id] && G.mode === 'easy') show(0);
 }
 function pick(i){
   if (G.done) return; const p = G.list[G.at], ok = G.opts[i] === p.c;
@@ -182,7 +191,7 @@ function finish(){
   G = V = M = null; $('h2').focus({preventScroll: true}); root.scrollIntoView();
 }
 root.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; if (b.dataset.o) return pick(+b.dataset.o);
+  const b = e.target.closest('button'); if (!b) return; if (b.dataset.o) return pick(+b.dataset.o); if (b.dataset.w) return show(+b.dataset.w);
   ({daily: () => begin('daily'), share: () => send(b), easy: () => begin('easy'), hard: () => begin('hard'), back: () => history.state?.game ? history.back() : leave(), in: () => V.zoom(.8), out: () => V.zoom(1.25), min: () => M.zoom(1.6), mout: () => M.zoom(1 / 1.6), small: () => $('.map').classList.remove('big'), guess, reload: () => V.show(G.list[G.at]), next: () => { G.at++; G.at < ROUNDS ? round(1) : finish() }})[b.dataset.p]?.();
 });
 // the browser's own back button also leaves a game for the mode menu. Switching tabs keeps the game going
