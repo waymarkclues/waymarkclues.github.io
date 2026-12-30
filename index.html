@@ -5,9 +5,9 @@
 <meta name="description" content="45 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
 <meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="45 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg"><link rel="stylesheet" href="style.css?v=5">
+<link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg"><link rel="stylesheet" href="style.css?v=6">
 </head><body>
-<div class="nav"><a class="logo" href="#clues" aria-label="Waymark home"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#c)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#practice">Practice</a></nav><a class="yt" href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></div>
+<div class="nav"><a class="logo" href="#clues" aria-label="Waymark home"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#c)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards" aria-label="Flashcards"><span class="wide">Flashcards</span><span class="slim">Cards</span></a><a href="#quiz">Quiz</a><a href="#rush" aria-label="Clue Rush"><span class="wide">Clue Rush</span><span class="slim">Rush</span></a><a href="#practice">Practice</a></nav><a class="yt" href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></div>
 <div class="page">
 <div id="v-clues"><header class="scene hero"><div class="gantry"><div class="sign"><h1>Know where you are.</h1><p>45 picture clues for GeoGuessr. Type what you see and get the country.</p>
 <form class="find" id="find" role="search"><input id="hq" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"><button class="go" id="hgo">Show all 28</button></form>
@@ -24,7 +24,7 @@
 <div><h2>Waymark</h2><ul><li><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div></div>
 <div class="end"><span>© 2026 Waymark</span><span>Not affiliated with GeoGuessr or Google. Map: Natural Earth.</span></div></div></footer>
-<script src="progress.js?v=1"></script>
+<script src="progress.js?v=2"></script>
 <script>{
 const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads', 'Sun'];
 // kind, picture, what you see, answer, how to remember it, watch out, YouTube id (add the release time after it and the link stays hidden until then), extra search words
@@ -235,7 +235,7 @@ addEventListener('waymark', drawMe); addEventListener('storage', drawMe); addEve
 let P;
 function openPractice(){
   if (P) return P; const box = $('v-practice'); box.innerHTML = '<p>Loading practice…</p>';
-  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=5'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
+  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=6'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
     .catch(() => { P = null; box.innerHTML = '<p>Practice didn’t load. Check your connection.</p><div class="row"><button class="go">Try again</button></div>'; box.querySelector('button').onclick = openPractice; });
   return P;
 }

@@ -126,14 +126,28 @@ function show(i){
   const [, text, x, y] = WHY[G.list[G.at].id][i]; $('#p-w').textContent = text; root.querySelectorAll('[data-w]').forEach((b, j) => { b.setAttribute('aria-pressed', i === j); if (i === j) b.parentNode.scrollTo({left: i ? b.offsetLeft - b.parentNode.offsetLeft - 60 : 0, behavior: still ? 'auto' : 'smooth'}) }); $('.map')?.classList.remove('big'); $('.tip')?.remove(); V.face(x, y);
 }
 const hint = p => { if (WHY[p.id]) return why(p); const c = clues.find(c => c[3] === p.c || c[3].split(' or ').includes(p.c)); return c ? `<p>From the cheat sheet: ${c[2]}. Think ${c[3]}.</p>` : '' };
+// Weak spots: Easy, but with the countries this player gets wrong and the ones they pick instead
+function weakRow(){
+  const w = ME.weak().filter(s => PLACES.some(p => p.c === s.c)), a = w[0], many = w.length === 1 ? 'One country to work on.' : `${w.length} countries to work on.`;
+  const say = !ME.tried().length ? 'Play a few places first. The countries you get wrong show up here.' : !a ? 'Nothing to fix right now. Keep playing.' : a.mixed[0] ? `You ${a.times > 1 ? 'keep picking' : 'picked'} ${a.mixed[0]} when it’s ${a.c}. ${many}` : `${a.c} is a tricky one for you. ${many}`;
+  return `<button class="drive weak" data-p="weak" ${a ? '' : 'disabled'}><span><b>Weak Spots</b>${say}</span>${a ? '<span class="btn go">Fix them</span>' : ''}</button>`;
+}
+const lastPhoto = {};
+function weakList(){
+  const w = ME.weak(), want = [...new Set([...w.map(s => s.c), ...w.flatMap(s => s.mixed.slice(0, 1)), ...shuffle(PLACES).map(p => p.c)])];
+  const one = c => { const all = shuffle(PLACES.filter(p => p.c === c)), p = all.find(p => p.f !== lastPhoto[c]) || all[0]; if (p) lastPhoto[c] = p.f; return p };
+  const list = []; for (const c of want) { if (list.length === ROUNDS) break; const p = one(c); if (p) list.push(p) } return shuffle(list);
+}
+// what they mix this country up with goes first, so they have to tell the two apart
+const rivals = c => { const all = ME.tried(); return [...new Set([...(all.find(s => s.c === c)?.mixed.slice(0, 2) || []), ...all.filter(s => s.weak && s.mixed[0] === c).map(s => s.c)])].filter(x => x !== c).slice(0, 3) };
 function menu(){
   G = V = M = null; const b = m => store.get(m) ? `Your best: ${num(store.get(m))}` : 'No score yet';
   const d = ME.status(), say = d.done ? `Done today: ${d.right} out of ${ROUNDS}. Next one in ${ME.until()}.` : d.started ? 'You’re partway through. Finish today’s drive.' : d.onSpare ? `Drive today and your spare tire saves your ${ME.days(d.streak)}.` : d.streak ? `Drive today to keep your ${ME.days(d.streak)}.` : 'Same 5 places for everyone today. One try each.';
-  root.innerHTML = `<div class="modes"><button class="drive" data-p="daily"><span><b>Daily Drive</b>${say}</span>${ME.week()}<span class="btn go">${d.done ? 'See result' : d.started ? 'Keep going' : 'Start'}</span></button><button class="sign" data-p="easy"><svg viewBox="0 0 240 130" aria-hidden="true">${[[6, 8], [124, 8], [6, 70], [124, 70]].map(([x, y], i) => `<g ${i === 1 ? 'class="hop"' : ''}><rect x="${x}" y="${y}" width="110" height="52" rx="9" fill="${i === 1 ? '#ffc53d' : '#fff'}" ${i === 1 ? '' : 'opacity=".22"'}/>${i === 1 ? '<path d="m164 34 11 11 20-22" fill="none" stroke="#14211b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' : ''}</g>`).join('')}</svg><b>Easy</b><span>Pick from four countries</span><small>${b('easy')}</small></button><button class="sign" data-p="hard"><svg viewBox="0 0 240 130" aria-hidden="true"><path d="m8 34 72-22 80 22 72-22v84l-72 22-80-22-72 22Z" fill="#fff" opacity=".22"/><path d="M80 12v84m80-62v84" stroke="#fff" stroke-width="3" opacity=".45"/><path class="hop" d="M122 92c-6-14-26-26-26-46a26 26 0 0 1 52 0c0 20-20 32-26 46Zm0-37a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" fill="#ffc53d"/></svg><b>Hard</b><span>Drop a pin on the map. Closer is better.</span><small>${b('hard')}</small></button></div>`;
+  root.innerHTML = `<div class="modes"><button class="drive" data-p="daily"><span><b>Daily Drive</b>${say}</span>${ME.week()}<span class="btn go">${d.done ? 'See result' : d.started ? 'Keep going' : 'Start'}</span></button><button class="sign" data-p="easy"><svg viewBox="0 0 240 130" aria-hidden="true">${[[6, 8], [124, 8], [6, 70], [124, 70]].map(([x, y], i) => `<g ${i === 1 ? 'class="hop"' : ''}><rect x="${x}" y="${y}" width="110" height="52" rx="9" fill="${i === 1 ? '#ffc53d' : '#fff'}" ${i === 1 ? '' : 'opacity=".22"'}/>${i === 1 ? '<path d="m164 34 11 11 20-22" fill="none" stroke="#14211b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' : ''}</g>`).join('')}</svg><b>Easy</b><span>Pick from four countries</span><small>${b('easy')}</small></button><button class="sign" data-p="hard"><svg viewBox="0 0 240 130" aria-hidden="true"><path d="m8 34 72-22 80 22 72-22v84l-72 22-80-22-72 22Z" fill="#fff" opacity=".22"/><path d="M80 12v84m80-62v84" stroke="#fff" stroke-width="3" opacity=".45"/><path class="hop" d="M122 92c-6-14-26-26-26-46a26 26 0 0 1 52 0c0 20-20 32-26 46Zm0-37a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" fill="#ffc53d"/></svg><b>Hard</b><span>Drop a pin on the map. Closer is better.</span><small>${b('hard')}</small></button>${weakRow()}</div>`;
 }
 function begin(kind){
-  const day = kind === 'daily' ? ME.today() : 0, mode = day ? 'easy' : kind, seen = new Set(), list = shuffle(PLACES).filter(p => !seen.has(p.c) && seen.add(p.c)).slice(0, ROUNDS);
-  G = {mode, day, at: 0, score: 0, log: [], list: day ? dailyList(day) : list};
+  const day = kind === 'daily' ? ME.today() : 0, weak = kind === 'weak', mode = day || weak ? 'easy' : kind, seen = new Set(), list = shuffle(PLACES).filter(p => !seen.has(p.c) && seen.add(p.c)).slice(0, ROUNDS);
+  G = {mode, day, at: 0, score: 0, log: [], list: day ? dailyList(day) : weak ? weakList() : list, weak: weak && ME.weak().map(s => s.c)};
   if (day) for (const a of ME.picks(day)) { const p = G.list[G.at++], points = +(a === p.c); G.score += points; G.log.push({p, points}) } // carry on where they left off
   if (history.state?.game) history.replaceState({game: 1}, ''); else history.pushState({game: 1}, ''); was = location.hash;
   if (G.at >= ROUNDS) return finish();
@@ -152,10 +166,10 @@ function corner(el){
   $('.chart canvas').addEventListener('focus', grow); $('.chart canvas').addEventListener('keydown', () => { first = 0 }, true); $('.pano canvas').addEventListener('pointerdown', shrink); $('.pano canvas').addEventListener('focus', () => { if (!G?.done) shrink() });
   return () => first; // the tap that opens the map doesn't drop a pin
 }
-const tally = () => G.day ? `${G.score} right` : `Score ${num(G.score)}`;
+const tally = () => G.day || G.weak ? `${G.score} right` : `Score ${num(G.score)}`;
 function round(focus){
   const p = G.list[G.at]; G.done = 0; G.pin = null; $('.thump')?.remove(); $('#p-n').textContent = `Place ${G.at + 1} of ${ROUNDS}`; $('#p-s').textContent = tally(); $('#p-t').style.width = G.at / ROUNDS * 100 + '%'; $('#p-r').innerHTML = $('#p-x').innerHTML = '';
-  if (G.mode === 'easy') { const r = G.day ? dice(G.day * 10 + G.at + 1e6) : Math.random; G.opts = shuffle([p.c, ...shuffle(LIKE[p.c].split(','), r).slice(0, 3)], r); $('#p-a').innerHTML = `<div class="opts">${G.opts.map((o, i) => `<button data-o="${i}">${o}</button>`).join('')}</div>` }
+  if (G.mode === 'easy') { const r = G.day ? dice(G.day * 10 + G.at + 1e6) : Math.random; const like = shuffle(LIKE[p.c].split(','), r); G.opts = shuffle([p.c, ...(G.weak ? [...new Set([...rivals(p.c), ...like])] : like).slice(0, 3)], r); $('#p-a').innerHTML = `<div class="opts">${G.opts.map((o, i) => `<button data-o="${i}">${o}</button>`).join('')}</div>` }
   else { $('.map').classList.remove('big'); M.reset(); $('#p-a').innerHTML = '<button data-p="guess" class="go" disabled>Drop a pin</button>' }
   V.show(p); if (focus) { $('#p-n').focus({preventScroll: true}); root.scrollIntoView() }
 }
@@ -167,11 +181,12 @@ function pick(i){
   if (G.done) return; const p = G.list[G.at], ok = G.opts[i] === p.c;
   root.querySelectorAll('[data-o]').forEach((b, j) => { b.disabled = true; if (G.opts[j] === p.c) { b.className = 'yes'; b.textContent += ' ✓' } else if (j === i) { b.className = 'no'; b.textContent += ' ✗' } });
   if (G.day) ME.pick(G.day, G.opts[i], ok, ROUNDS);
-  settle(ok ? G.day ? 1 : MAX.easy : 0, ok ? `Right! It’s ${p.c}.${stamped(p.c)}` : `Not quite. It’s ${p.c}.`);
+  ME.learn(p.c, ok, G.opts[i]); settle(ok ? G.day || G.weak ? 1 : MAX.easy : 0, ok ? `Right! It’s ${p.c}.${stamped(p.c)}` : `Not quite. It’s ${p.c}.`);
 }
 function guess(){
   if (G.done || !G.pin) return; const p = G.list[G.at], d = km(G.pin, p.ll), s = d < 25 ? MAX.hard : Math.round(MAX.hard * Math.exp(-d / 2000)); G.done = 1; $('.map').classList.add('big'); $('#p-a').innerHTML = ''; M.reveal(p.ll);
-  settle(s, `${p.c}. You were ${d < 1 ? 'less than 1' : num(d)} km (${num(Math.max(d * .6214, 1))} mi) away: ${num(s)} point${s === 1 ? '' : 's'}.${d < 25 || inside(p.c, G.pin) ? stamped(p.c) : ''}`);
+  const ok = d < 25 || inside(p.c, G.pin); ME.learn(p.c, ok, ok ? '' : land().find(l => inside(l.name, G.pin))?.name);
+  settle(s, `${p.c}. You were ${d < 1 ? 'less than 1' : num(d)} km (${num(Math.max(d * .6214, 1))} mi) away: ${num(s)} point${s === 1 ? '' : 's'}.${ok ? stamped(p.c) : ''}`);
 }
 let shown; // the day on the result page, which can be yesterday just after midnight
 const share = () => { const d = ME.status(), day = shown, right = dailyList(day).filter((p, i) => ME.picks(day)[i] === p.c).length; return `Waymark Daily Drive ${ME.number(day)}\n${dailyList(day).map((p, i) => ME.picks(day)[i] === p.c ? '🟩' : '⬜').join('')} ${right} out of ${ROUNDS}\n${d.streak > 1 ? ME.days(d.streak) + '\n' : ''}https://waymarkclues.github.io/#daily` };
@@ -184,15 +199,20 @@ function result(){
   root.innerHTML = `<div class="done daily"><h2 tabindex="-1">${G.score} out of ${ROUNDS}</h2><p>${line}</p><div class="drive">${ME.week()}</div><div class="row"><a class="btn" href="#passport">Passport</a><button data-p="share" class="go">Share result</button></div><div id="p-copy" role="status"></div><p class="but">${G.day < ME.today() ? 'A new drive is ready.' : `Next drive in ${ME.until()}.`}</p><ul>${G.log.map(({p, points}) => `<li><span><strong>${p.c}</strong><br>${credit(p)}</span><b aria-label="${points ? 'Right' : 'Wrong'}">${points ? '✓' : '✗'}</b></li>`).join('')}</ul><div class="row"><button data-p="back">Back</button></div></div>`;
   G = V = M = null; $('h2').focus({preventScroll: true}); root.scrollIntoView();
 }
+function fixed(){
+  const all = ME.tried(), rows = G.weak.filter(c => G.log.some(l => l.p.c === c)).map(c => all.find(s => s.c === c)), done = rows.filter(s => !s.weak).length, left = ME.weak().length;
+  root.innerHTML = `<div class="done"><h2 tabindex="-1">${G.score} out of ${ROUNDS}</h2><p>${done ? `You fixed ${done} weak spot${done === 1 ? '' : 's'}.` : 'Get a country right three times in a row to fix it.'}</p><ul>${rows.map(s => `<li><span><strong>${s.c}</strong><br>${s.weak ? `${3 - s.run} more in a row to fix it` : 'Fixed'}</span><b>${s.right} of ${s.of}</b></li>`).join('')}</ul><div class="row"><button data-p="back" ${left ? '' : 'class="go"'}>Back</button>${left ? '<button data-p="weak" class="go">Keep going</button>' : ''}</div><p class="but">Photos: ${G.log.map(({p}) => `<a href="https://api.panoramax.xyz/#focus=pic&pic=${p.id}">${p.w}</a>`).join(', ')}</p></div>`;
+  G = V = M = null; $('h2').focus({preventScroll: true}); root.scrollIntoView();
+}
 function finish(){
-  if (G.day) return result();
+  if (G.day) return result(); if (G.weak) return fixed();
   const best = store.get(G.mode), top = G.score > best; if (top) store.set(G.mode, G.score); const mode = G.mode, all = ROUNDS * MAX[mode];
   root.innerHTML = `<div class="done"><h2 tabindex="-1">${num(G.score)} out of ${num(all)}</h2><p>${top ? 'That’s your best score yet.' : `Your best is ${num(best)}.`}</p><ul>${G.log.map(({p, points}) => `<li><span><strong>${p.c}</strong><br>${credit(p)}</span><b>${num(points)}</b></li>`).join('')}</ul><div class="row"><button data-p="back">Back</button><button data-p="${mode}" class="go">Play again</button></div></div>`;
   G = V = M = null; $('h2').focus({preventScroll: true}); root.scrollIntoView();
 }
 root.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; if (b.dataset.o) return pick(+b.dataset.o); if (b.dataset.w) return show(+b.dataset.w);
-  ({daily: () => begin('daily'), share: () => send(b), easy: () => begin('easy'), hard: () => begin('hard'), back: () => history.state?.game ? history.back() : leave(), in: () => V.zoom(.8), out: () => V.zoom(1.25), min: () => M.zoom(1.6), mout: () => M.zoom(1 / 1.6), small: () => $('.map').classList.remove('big'), guess, reload: () => V.show(G.list[G.at]), next: () => { G.at++; G.at < ROUNDS ? round(1) : finish() }})[b.dataset.p]?.();
+  ({daily: () => begin('daily'), share: () => send(b), easy: () => begin('easy'), hard: () => begin('hard'), weak: () => begin('weak'), back: () => history.state?.game ? history.back() : leave(), in: () => V.zoom(.8), out: () => V.zoom(1.25), min: () => M.zoom(1.6), mout: () => M.zoom(1 / 1.6), small: () => $('.map').classList.remove('big'), guess, reload: () => V.show(G.list[G.at]), next: () => { G.at++; G.at < ROUNDS ? round(1) : finish() }})[b.dataset.p]?.();
 });
 // the browser's own back button also leaves a game for the mode menu. Switching tabs keeps the game going
 const leave = () => { menu(); $('[data-p=easy]').focus({preventScroll: true}); scrollTo(0, 0) }; let was = location.hash;
