@@ -10,7 +10,9 @@
 --s1:0 1px 2px #0c2a331a,0 4px 10px #0c2a3314,0 14px 34px #0c2a331f;--s2:0 2px 4px #0c2a331f,0 10px 22px #0c2a3324,0 30px 60px #0c2a3333;
 --head:Overpass,"Highway Gothic",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.3,1.2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:96px}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}/* no double-tap zoom. While playing, no pinch zoom either (the photo and map have their own) */
+body:has(.play:not([hidden],#v-passport)),body:has(.play:not([hidden],#v-passport)) :not(canvas){touch-action:pan-x pan-y}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .in{max-width:1240px;margin:auto;width:min(1240px,100% - 32px)}
 h1,h2,h3,.ans{font-family:var(--head);font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
@@ -30,11 +32,16 @@ button:not(:disabled):active,.btn:active{transform:scale(.97);box-shadow:none}
 background:light-dark(#ffffffa8,#10242da8);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);border:1px solid light-dark(#ffffffb0,#ffffff24);box-shadow:var(--s1),inset 0 1px 0 light-dark(#fff,#ffffff1f)}
 .logo{display:flex;align-items:center;gap:8px;font:800 22px/1 var(--head);color:var(--ink);text-decoration:none;margin-right:auto}.logo span{padding-top:4px}
 .logo svg{width:28px;height:36px;transition:transform .3s var(--ease);transform-origin:50% 100%}.logo:hover svg{transform:translateY(-3px) rotate(-8deg)}
-nav{display:flex;gap:4px}nav a,.yt{min-height:44px;display:grid;place-items:center;padding:0 16px;border-radius:12px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;transition:background-color .2s,color .2s,transform .18s var(--ease)}
-.slim{display:none}
+.nav nav{display:flex;gap:4px}nav a,.yt{min-height:44px;display:grid;place-items:center;padding:0 16px;border-radius:12px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;transition:background-color .2s,color .2s,transform .18s var(--ease)}
 nav a:hover{background:light-dark(#0e5a3d1c,#ffffff1a)}nav a:active{transform:scale(.95)}
 nav a[aria-current]{background:var(--sign);color:#fff;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
 .yt{border-left:1px solid var(--line);border-radius:0;margin-left:4px}
+/* phones and tablets: a sidebar that slides out */
+.open{display:none}.nav .open,.drawer button{width:44px;min-height:44px;padding:0;place-items:center;border:0;background:none;box-shadow:none}.nav .open svg,.drawer button svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.drawer{position:fixed;inset:0 auto 0 0;width:min(300px,84vw);height:100%;margin:0;padding:14px 16px 24px;border:0;border-radius:0 24px 24px 0;overflow-y:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);box-shadow:var(--s2);translate:-105%;transition:translate .28s cubic-bezier(.2,.8,.3,1),display .28s allow-discrete,overlay .28s allow-discrete}
+.drawer:popover-open{translate:0}@starting-style{.drawer:popover-open{translate:-105%}}
+.drawer::backdrop{background:#061a2b80}.drawer p{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;padding-left:16px}.drawer p b{font:800 24px/1 var(--head)}.drawer button{display:grid}
+.drawer nav{display:grid;gap:4px}.drawer nav a{justify-content:start;min-height:50px;font-size:17px}
 
 /* anything that is a highway sign */
 .sign{background:linear-gradient(170deg,#12684780,#0a4a3200) var(--sign);color:#fff;border-radius:20px;box-shadow:inset 0 0 0 5px var(--sign),inset 0 0 0 8px #fff,var(--s2)}
@@ -85,7 +92,7 @@ input{flex:1;height:48px;border:0;background:none;padding:0 14px;font:500 17px I
 .stamp:nth-child(3n){--ink2:light-dark(#a8371a,#ff9b80);rotate:2deg}.stamp:nth-child(3n+1){--ink2:light-dark(#1c5a86,#8cc8ee);rotate:-1deg}.stamp.blank{color:var(--line);border-style:dashed;outline:0;rotate:0deg}
 .thump{position:absolute;z-index:3;left:24px;top:24px;pointer-events:none;animation:thump 3.2s both}.thump .stamp{background:#fffffff2;color:#a8371a;min-width:168px;min-height:98px;rotate:-7deg;font-size:15px}.thump b{font-size:23px}.thump svg{width:84px}.thump .stamp{--paper:#fff}
 @keyframes thump{0%{opacity:0;transform:scale(2.2)}9%{opacity:1;transform:scale(.94)}14%,82%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-#p-copy textarea{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}.daily h2{margin-bottom:6px}.daily .drive{justify-content:center}.daily .row .btn{flex:1 1 150px;min-height:54px}.daily>.but{margin-top:12px}
+#p-copy textarea{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}.daily h2{margin-bottom:6px}.daily .drive{justify-content:center}.daily .row .btn{flex:1 1 150px;min-height:54px}.daily>.but{margin-top:12px}
 
 /* the Clues page snaps to the top, Pick your road and What do you see. index.html takes .snap off once you are in the clue list, so it scrolls normally */
 html.snap:has(#v-clues:not([hidden])){scroll-snap-type:y mandatory}
@@ -170,7 +177,7 @@ h3{font-size:18px;font-weight:600;line-height:1.25;color:#dcefe5}.ans{font-size:
 .why{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 6px}.why b{margin-right:4px}.why button{min-height:44px;padding:6px 14px;font-size:15px;background:var(--well);border-color:transparent}.why [aria-pressed=true]{background:var(--sign);color:#fff}
 /* the map steps aside while you look at a clue. On phones the clues are one row you can swipe */
 .spot.hard:has(+.result [aria-pressed=true]) .map{top:auto;width:200px}.spot.hard:has(+.result [aria-pressed=true]) .chart{height:120px}
-@media(max-width:600px){.why{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}.why button{flex:none}.spot.hard:has(+.result [aria-pressed=true]) .map{width:112px}.spot.hard:has(+.result [aria-pressed=true]) .chart{height:84px}.spot.hard:has(+.result [aria-pressed=true]) .map .zoom{display:none}}
+@media(max-width:600px){.why>b{flex:none}.why{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}.why button{flex:none}.spot.hard:has(+.result [aria-pressed=true]) .map{width:112px}.spot.hard:has(+.result [aria-pressed=true]) .chart{height:84px}.spot.hard:has(+.result [aria-pressed=true]) .map .zoom{display:none}}
 .ring{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;border:4px solid var(--yellow);box-shadow:0 0 0 2px #14211b,inset 0 0 0 2px #14211b;pointer-events:none}
 
 /* footer: always starts below the first screen */
@@ -187,15 +194,17 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;pa
 
 @keyframes turn{from{transform:perspective(1200px) rotateY(70deg)}}@keyframes drop{from{transform:translateY(14px) rotate(-1.5deg)}}@keyframes pop{40%{transform:scale(1.04)}}@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}@keyframes hang{0%{transform:translateY(-22px) rotate(-1.2deg)}60%{transform:rotate(.5deg)}}
 .gantry .sign,.side .sign{animation:hang .7s cubic-bezier(.2,.8,.3,1);transform-origin:50% 0}
-@media(max-width:1020px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:440px}.foot{grid-template-columns:repeat(3,minmax(0,1fr))}.foot>:first-child{grid-column:1/-1}.yt{display:none}
+@media(max-width:1020px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:440px}.foot{grid-template-columns:repeat(3,minmax(0,1fr))}.foot>:first-child{grid-column:1/-1}.yt,.nav nav{display:none}.nav .open{display:grid}.nav{padding:0 10px 0 8px}
 .two{grid-template-columns:minmax(0,1fr)}.stage{align-items:start}.side::before,.side::after{display:none}.side .sign{padding:24px 26px 20px}.side ul,.side button{display:none}.two:has(#v-practice:not([hidden]) .spot) .side,.two:has(#v-practice:not([hidden]) .done) .side{display:none}.side h1{font-size:34px}.side p{margin-top:4px}.tools{flex-wrap:wrap}.tools input{flex-basis:100%}.modes button{min-height:240px}.modes button::before,.modes button::after{display:none}}
-@media(max-width:600px){.nav{padding:0 6px 0 10px;gap:4px;height:56px}.nav .logo span{display:none}nav{flex:1;justify-content:space-between;gap:0}nav a{padding:0 9px;font-size:14px}.wide{display:none}.slim{display:block}
+@media(max-width:600px){.nav{gap:4px;height:56px}
 .tools{position:static}.find{flex-direction:column;background:none;padding:0;box-shadow:none}.find input{background:#fff;border-radius:12px;flex:none}.find:focus-within{box-shadow:none}.find input:focus{box-shadow:0 0 0 4px var(--yellow)}
 .hero{padding-top:98px;background-position:0 0,63% 100%}.bento{gap:14px}.day,.wide2,.rusht{grid-column:1/-1}.quizt,.cardst{padding:18px}.tile b{font-size:24px}.fan{width:84px;height:64px;right:30px}.quizt svg{width:130px}.stage{padding:82px 0 36px}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
 .play:has(.spot):not([hidden]){min-height:calc(100svh - 94px);padding:12px}.stage:has(#v-practice:not([hidden]) .spot){padding-block:74px 20px}.result{flex-direction:column;align-items:stretch;gap:0}.result .say{font-size:15px;line-height:1.4}.result .say strong{font-size:19px}.result .row{margin-top:8px}.map{right:10px;bottom:10px;width:150px}.map.big{width:calc(100% - 20px)}.chart{height:105px}.big .chart{height:max(200px,34vh)}.less{display:block}.opts{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts button{min-height:54px;font-size:15.5px;padding:8px 12px}.modes{gap:14px;grid-template-columns:minmax(0,1fr)}.modes button{min-height:0;padding:22px 24px 20px}.modes svg{flex:none;height:84px;min-height:0}.modes b{font-size:36px}
-.tile.drive,.modes .drive{flex-direction:column;align-items:stretch;gap:16px;padding:20px}.tile.drive .week,.modes .drive .week{justify-content:space-between}.tile.drive>span:first-child,.modes .drive>span:first-child{flex:none}.streak{display:none}.hot .streak{display:flex;order:-1;padding:0 8px}.hot .logo{display:none}.stamps{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stamp{padding:6px 4px;font-size:12px}.stamp b{font-size:14.5px}.week{gap:6px}}
-@media(max-width:720px){.streak:not([data-on=true]){display:none}}
+.tile.drive,.modes .drive{flex-direction:column;align-items:stretch;gap:16px;padding:20px}.tile.drive .week,.modes .drive .week{justify-content:space-between}.tile.drive>span:first-child,.modes .drive>span:first-child{flex:none}.stamps{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stamp{padding:6px 4px;font-size:12px}.stamp b{font-size:14.5px}.week{gap:6px}}
+@media(max-width:1020px){.streak:not([data-on=true]){display:none}}
 @media(hover:none){.less{display:block}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-height:480px){.spot.hard{min-height:205px}.chart{height:105px}.big .chart{height:120px}}
-@media(max-width:350px){nav a{padding:0 4px;font-size:13px}.hot .streak{padding:0 4px}}
+.done li>b{flex:none}
+/* very small phones */
+@media(max-width:374px){.cardst b,.quizt b{font-size:20px}.quizt,.cardst{padding:14px}.stamp b{font-size:13.5px}}@media(max-width:349px){.stamps{grid-template-columns:repeat(2,minmax(0,1fr))}.week{gap:0}.week>span,.week i{width:26px}}
