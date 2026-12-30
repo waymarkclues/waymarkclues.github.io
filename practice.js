@@ -106,7 +106,8 @@ function chart(cv, onpin, busy){
 // ---- Daily Drive: the same five places for everyone. Every photo comes up once before any comes back
 const dice = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
 function dailyList(day){
-  const n = Math.floor(PLACES.length / ROUNDS), r = dice(Math.floor(day / n)), all = shuffle([...PLACES].sort((a, b) => a.f < b.f ? -1 : 1), r), sets = Array.from({length: n}, () => []), fits = (s, p) => s.length < ROUNDS && !s.some(q => q.c === p.c);
+  const pool = PLACES.filter(p => !p.from || day >= p.from); // new photos join on their from day, so no drive changes halfway through a day
+  const n = Math.floor(pool.length / ROUNDS), r = dice(Math.floor(day / n)), all = shuffle([...pool].sort((a, b) => a.f < b.f ? -1 : 1), r), sets = Array.from({length: n}, () => []), fits = (s, p) => s.length < ROUNDS && !s.some(q => q.c === p.c);
   for (const p of all) sets.find(s => fits(s, p))?.push(p);
   const s = sets[day % n]; for (const p of all) if (fits(s, p)) s.push(p); return s;
 }

@@ -235,7 +235,7 @@ addEventListener('waymark', drawMe); addEventListener('storage', drawMe); addEve
 let P;
 function openPractice(){
   if (P) return P; const box = $('v-practice'); box.innerHTML = '<p>Loading practice…</p>';
-  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=6'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
+  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=7'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
     .catch(() => { P = null; box.innerHTML = '<p>Practice didn’t load. Check your connection.</p><div class="row"><button class="go">Try again</button></div>'; box.querySelector('button').onclick = openPractice; });
   return P;
 }
