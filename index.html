@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Waymark cheat sheet</title>
-<meta name="claude:search" content="A GeoGuessr cheat sheet with 28 picture clues from the Waymark Shorts, each on a green highway sign: stop signs, letters, poles, number plates, road lines and the sun. Search or filter by what you see. Flip through flashcards, take a ten-question quiz, or practice in real 360 photos. Also a geography clue guide or list of metas, with a big road scene at the top.">
-<meta name="description" content="28 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
-<meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="28 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
+<meta name="claude:search" content="A GeoGuessr cheat sheet with 45 picture clues from the Waymark Shorts, each on a green highway sign: stop signs, letters, animals, mailboxes, poles, number plates, road lines and the sun. Search or filter by what you see. Flip through flashcards, take a ten-question quiz, or practice in real 360 photos. Also a geography clue guide or list of metas, with a big road scene at the top.">
+<meta name="description" content="45 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
+<meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="45 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg"><link rel="stylesheet" href="style.css?v=4">
 </head><body>
 <div class="nav"><a class="logo" href="#clues" aria-label="Waymark home"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#c)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#practice">Practice</a></nav><a class="yt" href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></div>
 <div class="page">
-<div id="v-clues"><header class="scene hero"><div class="gantry"><div class="sign"><h1>Know where you are.</h1><p>28 picture clues for GeoGuessr. Type what you see and get the country.</p>
+<div id="v-clues"><header class="scene hero"><div class="gantry"><div class="sign"><h1>Know where you are.</h1><p>45 picture clues for GeoGuessr. Type what you see and get the country.</p>
 <form class="find" id="find" role="search"><input id="hq" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"><button class="go" id="hgo">Show all 28</button></form>
 <div class="try">Try: <button data-t="stripe">stripes</button><button data-t="letter">letters</button><button data-t="car">the Google car</button></div></div></div></header>
 <main class="in"><section class="band"><h2>Pick your road</h2><p class="lead">Learn a clue, test yourself, then try it in a real place.</p><div id="drive"></div><div class="bento" id="bento"></div></section>
@@ -31,10 +31,17 @@ const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads', 'Sun'];
 const CLUES = [
 [0,'alto','Stop sign says ALTO','Mexico or Central America','Alto also means high in Spanish, and it’s higher on the map.','','xi-NhNDExjY 2026-12-27T20:00-08:00','red octagon guatemala'],
 [0,'pare','Stop sign says PARE','South America','It’s the one lower on the map.','Puerto Rico and the Dominican Republic say PARE too.','xi-NhNDExjY 2026-12-27T20:00-08:00','red octagon chile brazil argentina'],
-[0,'arret','Stop sign says ARRÊT','Quebec, Canada','It’s French, but stop signs in France say STOP.','If it says ARRÊT and STOP, it could be New Brunswick.','','red octagon french france canadian'],
-[0,'hangul','Letters with circles in them','South Korea','','','','letter language korean hangul script writing'],
-[0,'kana','Soft, curvy letters','Japan','','Japanese uses boxy letters too, so look for a curvy one first.','','letter language japanese hiragana script writing'],
-[0,'hanzi','Letters that are all boxy and full of lines','Taiwan or Hong Kong','','Japanese uses boxy letters too. Check for a curvy one first.','','letter language chinese characters script writing'],
+[0,'arret','Stop sign says ARRÊT','Quebec, Canada','It’s French, but stop signs in France say STOP.','If it says ARRÊT and STOP, it could be New Brunswick.','GvUoALD_F68','red octagon french france canadian'],
+[0,'jpstop','Red triangle pointing down, red all over','Japan','It means stop. A yield sign is only red around the edge.','','Y6taIeF7Yis 2026-12-31T16:00-08:00','stop sign yield japanese'],
+[0,'yellowtri','Warning triangle that’s yellow inside','Sweden, Finland, Iceland or Poland','Most of Europe uses white.','Greece uses yellow too, and road work signs can be yellow anywhere.','zwhd30gANP0 2026-12-29T15:00-08:00','red edge moose warning sign'],
+[0,'moose','Moose on a white warning sign','Norway','In Sweden, the sign is yellow.','','wO0wcrBgngk 2027-01-01T19:00-08:00','animal triangle elk'],
+[0,'roo','Kangaroo on a yellow sign','Australia','','','wO0wcrBgngk 2027-01-01T19:00-08:00','animal diamond warning'],
+[0,'kiwi','Round little bird with a long beak on a sign','New Zealand','That’s a kiwi.','','wO0wcrBgngk 2027-01-01T19:00-08:00','animal diamond warning yellow'],
+[0,'maximum','Speed sign says MAXIMUM','Canada','American signs say SPEED LIMIT.','','XoL4xFSfvBQ 2027-01-01T17:00-08:00','100 km/h kilometers white canadian'],
+[0,'twonums','Two house numbers, one red and one blue','Czechia','Blue is the number on the street. Red is the number in the neighborhood.','Slovakia can have two numbers too, so look for the letter ř.','R_c2GxXnv7g 2026-12-31T14:00-08:00','prague czech republic'],
+[0,'hangul','Letters with circles in them','South Korea','','','xNpMANCgbL4 2026-12-29T12:00-08:00','letter language korean hangul script writing'],
+[0,'kana','Soft, curvy letters','Japan','','Japanese uses boxy letters too, so look for a curvy one first.','xNpMANCgbL4 2026-12-29T12:00-08:00','letter language japanese hiragana script writing'],
+[0,'hanzi','Letters that are all boxy and full of lines','Taiwan or Hong Kong','','Japanese uses boxy letters too. Check for a curvy one first.','xNpMANCgbL4 2026-12-29T12:00-08:00','letter language chinese characters script writing'],
 [0,'pl','ł, an L with a line through it','Poland','','','h8FauUSBOm8','letter language polish'],
 [0,'cz','ř, an R with a little hook','Czechia','','','h8FauUSBOm8','letter language czech republic'],
 [0,'hu','ő, an O with two long dots','Hungary','','','h8FauUSBOm8','letter language hungarian'],
@@ -43,14 +50,24 @@ const CLUES = [
 [0,'tr','ı, a small I with no dot','Turkey or Azerbaijan','','','5RVK070lpvc 2026-12-28T12:00-08:00','letter language turkish azerbaijani dotless'],
 [0,'de','ß, a B with a tail','Germany or Austria','','','5RVK070lpvc 2026-12-28T12:00-08:00','letter language german eszett'],
 [0,'ro','ț, a T with a tiny comma under it','Romania','','Moldova uses it too.','5RVK070lpvc 2026-12-28T12:00-08:00','letter language romanian'],
+[0,'oslash','ø, an O with a line through it','Norway or Denmark','If you see a mountain, it’s not Denmark.','The Faroe Islands use it too.','WmlCsGmgN-Y 2027-01-01T15:00-08:00','letter language norwegian danish crossed'],
+[0,'odots','ö, an O with two dots, up north','Sweden or Finland','','Other countries use it too, like Germany and Iceland.','WmlCsGmgN-Y 2027-01-01T15:00-08:00','letter language swedish finnish'],
+[0,'atilde','ã, an A with a little wave','Brazil or Portugal','Find a stop sign: PARE is Brazil, STOP is Portugal.','','FXEv3VXMoqc 2027-01-02T05:00-08:00','letter language portuguese spanish tilde'],
 [1,'japan','Striped pole, and they drive on the left','Japan','Picture a bee on the left side of the road.','','mVhbT2ty6SA 2026-12-27T16:00-08:00','yellow black stripes'],
 [1,'korea','Striped pole, and they drive on the right','South Korea','Same stripes as Japan, other side of the road.','','mVhbT2ty6SA 2026-12-27T16:00-08:00','yellow black stripes'],
 [1,'ladder','Concrete pole with dents like a ladder','Brazil','Climb the ladder to Brazil.','Chile, France and Senegal can have similar poles.','','steps'],
 [1,'holes','Holes go all the way down the pole','Hungary or Romania','','','YHDJ2LQzB_c','concrete holey'],
 [1,'solid','Holes stop above the ground','Poland','Poland keeps its feet dry.','','YHDJ2LQzB_c','concrete holey pole'],
 [1,'bollard','White post with a black cap','Austria','A top hat at the Vienna opera.','','UYYAJfTdskw','bollard hat reflector'],
+[1,'mailgreen','Green mailbox, and you’re in Europe','Ireland','','','_Cu9rFhFvd4 2026-12-30T16:00-08:00','post box letterbox irish'],
+[1,'mailred','Red mailbox','United Kingdom or Japan','Check the writing to tell them apart.','Other countries use red too.','_Cu9rFhFvd4 2026-12-30T16:00-08:00','post box letterbox england britain uk'],
+[1,'mailyellow','Yellow mailbox','Germany, France or Spain','','Other countries use yellow too.','_Cu9rFhFvd4 2026-12-30T16:00-08:00','post box letterbox'],
+[1,'mailblue','Blue mailbox with an eagle','United States','','','_Cu9rFhFvd4 2026-12-30T16:00-08:00','post box letterbox usa america'],
 [2,'uk','Yellow plate on the back, white on the front','United Kingdom','','','U6-Dsm2c4cE 2026-12-27T12:00-08:00','uk england britain number license plate'],
 [2,'nl','Yellow plates on both ends','Netherlands','Two yellow tulips: one front, one back.','It could be Luxembourg. Dutch words like “straat” mean Netherlands.','U6-Dsm2c4cE 2026-12-27T12:00-08:00','number license plate holland dutch'],
+[2,'hr','HR on the number plate','Croatia','People there call it Hrvatska.','It’s not Hungary.','yk_lTkY6wVc 2026-12-30T14:00-08:00','license plate country code blue strip'],
+[2,'ch','CH on the car','Switzerland','','It’s not China.','yk_lTkY6wVc 2026-12-30T14:00-08:00','license plate country code sticker swiss'],
+[2,'esp','Just the letter E on the number plate','Spain','E is for España.','','yk_lTkY6wVc 2026-12-30T14:00-08:00','license plate country code blue strip'],
 [2,'snorkel','Snorkel pipe on the Google car','Kenya','Snorkel safari.','','5qZd1j2InBg','street view car black pipe'],
 [2,'camping','Camping gear on the Google car','Mongolia','No hotels, so pack a bed.','','vUr4rUnBhiM','street view car bags roof'],
 [3,'yellowroad','Every line is yellow, and you’re in South America','Chile','Picture a yellow chili.','Chile has lots of white lines too.','HxuG48OC3yc','road middle edges'],
@@ -65,7 +82,10 @@ is: ['Norway', 'Poland', 'Germany or Austria'], tr: ['Hungary', 'Romania', 'Pola
 japan: ['South Korea', 'South Africa', 'United Kingdom'], korea: ['Japan', 'Mongolia', 'Brazil'], ladder: ['Poland', 'Hungary or Romania', 'Japan'],
 holes: ['Poland', 'Brazil', 'Austria'], solid: ['Hungary or Romania', 'Brazil', 'Austria'], bollard: ['Poland', 'United Kingdom', 'Japan'],
 uk: ['Netherlands', 'Japan', 'Austria'], nl: ['United Kingdom', 'Poland', 'Austria'], snorkel: ['Mongolia', 'South Africa', 'Chile'], camping: ['Kenya', 'South Africa', 'Chile'],
-yellowroad: ['Brazil', 'Argentina', 'Peru'], safrica: ['Australia', 'United Kingdom', 'Japan'], sunsouth: ['Southern hemisphere'], sunnorth: ['Northern hemisphere']};
+jpstop: ['South Korea', 'Taiwan or Hong Kong', 'Brazil'], yellowtri: ['Norway', 'Germany', 'Denmark'], moose: ['Sweden', 'Finland', 'Canada'], roo: ['New Zealand', 'South Africa', 'United States'], kiwi: ['Australia', 'United Kingdom', 'Japan'],
+maximum: ['United States', 'United Kingdom', 'Australia'], twonums: ['Poland', 'France', 'Netherlands'], oslash: ['Sweden or Finland', 'Iceland', 'Poland'], odots: ['Norway or Denmark', 'Poland', 'Czechia'], atilde: ['Spain', 'Mexico or Central America', 'Italy'],
+mailgreen: ['United Kingdom', 'Germany', 'Spain'], mailred: ['Ireland', 'Germany', 'France'], mailyellow: ['Ireland', 'United Kingdom', 'Poland'], mailblue: ['Canada', 'Ireland', 'Australia'],
+hr: ['Hungary', 'Romania', 'Poland'], ch: ['China', 'Czechia', 'Austria'], esp: ['Estonia', 'Ireland', 'Portugal'], yellowroad: ['Brazil', 'Argentina', 'Peru'], safrica: ['Australia', 'United Kingdom', 'Japan'], sunsouth: ['Southern hemisphere'], sunnorth: ['Northern hemisphere']};
 const VIEWS = {clues: [], flashcards: ['Flashcards', 'Look at the picture, say the country, then flip the card.', [[CLUES.length, 'clues to learn'], ['← →', 'still learning, or know it']]],
 quiz: ['Quiz me', 'Pick the best guess for each clue.', [[10, 'questions'], ['1–4', 'keys pick an answer']]], practice: ['Practice', 'Stand in a real place, look around, and work out where you are.', [[5, 'places in each game'], [33, 'countries'], ['360°', 'real photos']]],
 passport: ['Passport', 'Get a country right in Practice and it stamps your passport.', []]};
