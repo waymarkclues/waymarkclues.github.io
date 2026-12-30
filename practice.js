@@ -115,7 +115,7 @@ function dailyList(day){
 const pen = document.createElement('canvas').getContext('2d'), inside = (name, ll) => { const l = land().find(l => l.name === name), [x, y] = toXY(ll); return !!l && pen.isPointInPath(l.p, x, y, 'evenodd') };
 function stamped(country){
   const before = ME.level().name; if (!ME.stamp(country)) return ''; const now = ME.level().name;
-  $('.spot').insertAdjacentHTML('beforeend', `<div class="thump" aria-hidden="true"><span class="stamp"><b>${country}</b>${ME.date(ME.today())}</span></div>`);
+  $('.spot').insertAdjacentHTML('beforeend', `<div class="thump" aria-hidden="true"><span class="stamp">${ME.art(country)}<b>${country}</b>${ME.date(ME.today())}</span></div>`);
   return ` New stamp!${now !== before ? ` You’re now ${now === 'Explorer' ? 'an' : 'a'} ${now}.` : ''}`;
 }
 

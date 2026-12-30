@@ -81,8 +81,9 @@ input{flex:1;height:48px;border:0;background:none;padding:0 14px;font:500 17px I
 .play .drive{justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:18px;margin:18px 0}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
 .stamp{--ink2:light-dark(#0e5a3d,#7fd8ac);display:grid;place-content:center;text-align:center;gap:3px;min-height:74px;padding:8px;border-radius:12px;color:var(--ink2);border:2px solid;outline:1px solid;outline-offset:-6px;font-size:13px;font-weight:600;rotate:-2deg}.stamp b{font:800 17px/1.05 var(--head)}
+.stamp svg{width:62px;aspect-ratio:4/3;margin:2px auto;fill:currentColor;overflow:visible}.stamp .l,.stamp .k{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.stamp .k{stroke:var(--paper,var(--card));stroke-width:1.7}
 .stamp:nth-child(3n){--ink2:light-dark(#a8371a,#ff9b80);rotate:2deg}.stamp:nth-child(3n+1){--ink2:light-dark(#1c5a86,#8cc8ee);rotate:-1deg}.stamp.blank{color:var(--line);border-style:dashed;outline:0;rotate:0deg}
-.thump{position:absolute;z-index:3;left:24px;top:24px;pointer-events:none;animation:thump 3.2s both}.thump .stamp{background:#fffffff2;color:#a8371a;min-width:168px;min-height:98px;rotate:-7deg;font-size:15px}.thump b{font-size:23px}
+.thump{position:absolute;z-index:3;left:24px;top:24px;pointer-events:none;animation:thump 3.2s both}.thump .stamp{background:#fffffff2;color:#a8371a;min-width:168px;min-height:98px;rotate:-7deg;font-size:15px}.thump b{font-size:23px}.thump svg{width:84px}.thump .stamp{--paper:#fff}
 @keyframes thump{0%{opacity:0;transform:scale(2.2)}9%{opacity:1;transform:scale(.94)}14%,82%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 #p-copy textarea{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}.daily h2{margin-bottom:6px}.daily .drive{justify-content:center}.daily .row .btn{flex:1 1 150px;min-height:54px}.daily>.but{margin-top:12px}
 

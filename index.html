@@ -5,7 +5,7 @@
 <meta name="description" content="45 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
 <meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="45 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg"><link rel="stylesheet" href="style.css?v=6">
+<link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg"><link rel="stylesheet" href="style.css?v=7">
 </head><body>
 <div class="nav"><a class="logo" href="#clues" aria-label="Waymark home"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#c)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards" aria-label="Flashcards"><span class="wide">Flashcards</span><span class="slim">Cards</span></a><a href="#quiz">Quiz</a><a href="#rush" aria-label="Clue Rush"><span class="wide">Clue Rush</span><span class="slim">Rush</span></a><a href="#practice">Practice</a></nav><a class="yt" href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></div>
 <div class="page">
@@ -25,6 +25,7 @@
 <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div></div>
 <div class="end"><span>© 2026 Waymark</span><span>Not affiliated with GeoGuessr or Google. Map: Natural Earth.</span></div></div></footer>
 <script src="progress.js?v=2"></script>
+<script src="stamps.js?v=1"></script>
 <script>{
 const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads', 'Sun'];
 // kind, picture, what you see, answer, how to remember it, watch out, YouTube id (add the release time after it and the link stays hidden until then), extra search words
@@ -224,7 +225,7 @@ function drawMe(){
   const got = Object.entries(d.stamps).sort((a, b) => a[1] - b[1]), blank = Math.max(0, Waymark.TOTAL - got.length);
   $('v-passport').innerHTML = `<div class="level"><h2>${l.name}</h2><p>${l.next ? `${l.left} more stamp${l.left === 1 ? '' : 's'} to ${l.next}` : 'You have every stamp'}</p></div>${bar(l.next ? d.count - l.from : 1, l.next ? l.to - l.from : 1)}
     <div class="drive">${Waymark.week()}<a class="btn go" href="#daily">${d.done ? 'See today’s result' : 'Drive today'}</a></div>
-    <div class="stamps" role="list">${got.map(([c, day]) => `<span class="stamp" role="listitem"><b>${c}</b>${Waymark.date(day)}</span>`).join('')}${'<span class="stamp blank" aria-hidden="true"></span>'.repeat(blank)}</div>
+    <div class="stamps" role="list">${got.map(([c, day]) => `<span class="stamp" role="listitem">${Waymark.art(c)}<b>${c}</b>${Waymark.date(day)}</span>`).join('')}${'<span class="stamp blank" aria-hidden="true"></span>'.repeat(blank)}</div>
     <p class="but">You can miss one day a week: your spare tire covers it. Everything here is saved in this browser only.</p>`;
   if (view() === 'passport') drawFacts();
 }
@@ -235,7 +236,7 @@ addEventListener('waymark', drawMe); addEventListener('storage', drawMe); addEve
 let P;
 function openPractice(){
   if (P) return P; const box = $('v-practice'); box.innerHTML = '<p>Loading practice…</p>';
-  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=7'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
+  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=8'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
     .catch(() => { P = null; box.innerHTML = '<p>Practice didn’t load. Check your connection.</p><div class="row"><button class="go">Try again</button></div>'; box.querySelector('button').onclick = openPractice; });
   return P;
 }
