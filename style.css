@@ -85,6 +85,10 @@ input{flex:1;height:48px;border:0;background:none;padding:0 14px;font:500 17px I
 @keyframes thump{0%{opacity:0;transform:scale(2.2)}9%{opacity:1;transform:scale(.94)}14%,82%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 #p-copy textarea{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}.daily h2{margin-bottom:6px}.daily .drive{justify-content:center}.daily .row .btn{flex:1 1 150px;min-height:54px}.daily>.but{margin-top:12px}
 
+/* the Clues page snaps to the top, Pick your road and What do you see. index.html takes .snap off once you are in the clue list, so it scrolls normally */
+html.snap:has(#v-clues:not([hidden])){scroll-snap-type:y mandatory}
+#v-clues .hero,#v-clues .band{scroll-snap-align:start}#v-clues .band{padding-top:96px;scroll-margin-top:-96px;min-height:100svh}
+
 /* clue signs */
 .tools{position:sticky;top:84px;z-index:10;display:flex;gap:10px;align-items:center;margin:26px 0 30px;padding:8px;border-radius:18px;background:light-dark(#ffffffb8,#10242db8);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid light-dark(#fffc,#ffffff1f);box-shadow:var(--s1)}
 .tools input{color:var(--ink);background:var(--card);border-radius:12px;height:46px;flex:1 1 200px}.tools input::placeholder{color:var(--soft)}.tools input:focus{box-shadow:0 0 0 3px var(--yellow)}
