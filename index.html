@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Waymark cheat sheet</title>
-<meta name="claude:search" content="A GeoGuessr cheat sheet with 45 picture clues from the Waymark Shorts, each on a green highway sign: stop signs, letters, animals, mailboxes, poles, number plates, road lines and the sun. Search or filter by what you see. Flip through flashcards, take a ten-question quiz, or practice in real 360 photos. Also a geography clue guide or list of metas, with a big road scene at the top.">
-<meta name="description" content="45 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
-<meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="45 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
+<meta name="claude:search" content="A GeoGuessr cheat sheet with 42 picture clues from the Waymark Shorts, each on a green highway sign: stop signs, letters, animals, mailboxes, poles, number plates and road lines. Search or filter by what you see. Flip through flashcards, take a ten-question quiz, or practice in real 360 photos. Also a geography clue guide or list of metas, with a big road scene at the top.">
+<meta name="description" content="42 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
+<meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="42 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg" media="(min-width:601px)"><link rel="preload" as="image" href="img/scenetall.jpg" media="(max-width:600px)"><link rel="stylesheet" href="style.css?v=9">
 </head><body>
 <div class="nav"><button class="open" popovertarget="drawer" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="logo" href="#clues" aria-label="Waymark home"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#c)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#rush">Clue Rush</a><a href="#practice">Practice</a></nav><a class="yt" href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></div>
 <div class="drawer" id="drawer" popover><p><b>Waymark</b><button popovertarget="drawer" popovertargetaction="hide" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></p><nav aria-label="Menu"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#rush">Clue Rush</a><a href="#practice">Practice</a><a href="#passport">Passport</a><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></nav></div>
 <div class="page">
-<div id="v-clues"><header class="scene hero"><div class="gantry"><div class="sign"><h1>Know where you are.</h1><p>45 picture clues for GeoGuessr. Type what you see and get the country.</p>
-<form class="find" id="find" role="search"><input id="hq" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"><button class="go" id="hgo">Show all 28</button></form>
+<div id="v-clues"><header class="scene hero"><div class="gantry"><div class="sign"><h1>Know where you are.</h1><p>42 picture clues for GeoGuessr. Type what you see and get the country.</p>
+<form class="find" id="find" role="search"><input id="hq" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"><button class="go" id="hgo">Show all 42</button></form>
 <div class="try">Try: <button data-t="stripe">stripes</button><button data-t="letter">letters</button><button data-t="car">the Google car</button></div></div></div></header>
 <main class="in"><section class="band"><h2>Pick your road</h2><p class="lead">Learn a clue, test yourself, then try it in a real place.</p><div id="drive"></div><div class="bento" id="bento"></div></section>
 <section class="band clues-end" id="results"><h2>What do you see?</h2><p class="lead">These are strong hints, not rules, so look for a second clue too.</p>
@@ -28,7 +28,7 @@
 <script src="progress.js?v=2"></script>
 <script src="stamps.js?v=1"></script>
 <script>{
-const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads', 'Sun'];
+const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads'];
 // kind, picture, what you see, answer, how to remember it, watch out, YouTube id (add the release time after it and the link stays hidden until then), extra search words
 const CLUES = [
 [0,'alto','Stop sign says ALTO','Mexico or Central America','Alto also means high in Spanish, and it’s higher on the map.','','xi-NhNDExjY 2026-12-27T20:00-08:00','red octagon guatemala'],
@@ -57,7 +57,6 @@ const CLUES = [
 [0,'atilde','ã, an A with a little wave','Brazil or Portugal','Find a stop sign: PARE is Brazil, STOP is Portugal.','','FXEv3VXMoqc 2027-01-02T05:00-08:00','letter language portuguese spanish tilde'],
 [1,'japan','Striped pole, and they drive on the left','Japan','Picture a bee on the left side of the road.','','mVhbT2ty6SA 2026-12-27T16:00-08:00','yellow black stripes'],
 [1,'korea','Striped pole, and they drive on the right','South Korea','Same stripes as Japan, other side of the road.','','mVhbT2ty6SA 2026-12-27T16:00-08:00','yellow black stripes'],
-[1,'ladder','Concrete pole with dents like a ladder','Brazil','Climb the ladder to Brazil.','Chile, France and Senegal can have similar poles.','','steps'],
 [1,'holes','Holes go all the way down the pole','Hungary or Romania','','','YHDJ2LQzB_c','concrete holey'],
 [1,'solid','Holes stop above the ground','Poland','Poland keeps its feet dry.','','YHDJ2LQzB_c','concrete holey pole'],
 [1,'bollard','White post with a black cap','Austria','A top hat at the Vienna opera.','','UYYAJfTdskw','bollard hat reflector'],
@@ -73,21 +72,19 @@ const CLUES = [
 [2,'snorkel','Snorkel pipe on the Google car','Kenya','Snorkel safari.','','5qZd1j2InBg','street view car black pipe'],
 [2,'camping','Camping gear on the Google car','Mongolia','No hotels, so pack a bed.','','vUr4rUnBhiM','street view car bags roof'],
 [3,'yellowroad','Every line is yellow, and you’re in South America','Chile','Picture a yellow chili.','Chile has lots of white lines too.','HxuG48OC3yc','road middle edges'],
-[3,'safrica','Yellow edge lines, left-side driving, sun in the north','South Africa','You need all three together.','Botswana, Namibia and Eswatini can look close.','X33KXIYrWik','southern africa'],
-[4,'sunsouth','Sun in the south','Northern hemisphere','Think opposite: sun south, you’re north.','Near the equator it can be either.','','compass half europe asia north america'],
-[4,'sunnorth','Sun in the north','Southern hemisphere','Think opposite: sun north, you’re south.','Near the equator it can be either.','','compass half australia south america africa']];
+[3,'safrica','Yellow edge lines, left-side driving, sun in the north','South Africa','You need all three together.','Botswana, Namibia and Eswatini can look close.','X33KXIYrWik','southern africa']];
 // wrong answers for the quiz, picked by hand so that none of them could also be right
 const WRONG = {alto: ['South America', 'Turkey', 'Quebec, Canada'], pare: ['Mexico or Central America', 'Turkey', 'Quebec, Canada'],
 arret: ['France', 'Mexico or Central America', 'South America'], hangul: ['Japan', 'Taiwan or Hong Kong', 'Mongolia'], kana: ['South Korea', 'Taiwan or Hong Kong', 'Mongolia'], hanzi: ['South Korea', 'Mongolia', 'Turkey or Azerbaijan'],
 pl: ['Czechia', 'Hungary', 'Ukraine'], cz: ['Poland', 'Hungary', 'Ukraine'], hu: ['Poland', 'Czechia', 'Ukraine'], ua: ['Poland', 'Czechia', 'Hungary'],
 is: ['Norway', 'Poland', 'Germany or Austria'], tr: ['Hungary', 'Romania', 'Poland'], de: ['Netherlands', 'Poland', 'Czechia'], ro: ['Poland', 'Hungary', 'Turkey or Azerbaijan'],
-japan: ['South Korea', 'South Africa', 'United Kingdom'], korea: ['Japan', 'Mongolia', 'Brazil'], ladder: ['Poland', 'Hungary or Romania', 'Japan'],
+japan: ['South Korea', 'South Africa', 'United Kingdom'], korea: ['Japan', 'Mongolia', 'Brazil'],
 holes: ['Poland', 'Brazil', 'Austria'], solid: ['Hungary or Romania', 'Brazil', 'Austria'], bollard: ['Poland', 'United Kingdom', 'Japan'],
 uk: ['Netherlands', 'Japan', 'Austria'], nl: ['United Kingdom', 'Poland', 'Austria'], snorkel: ['Mongolia', 'South Africa', 'Chile'], camping: ['Kenya', 'South Africa', 'Chile'],
 jpstop: ['South Korea', 'Taiwan or Hong Kong', 'Brazil'], yellowtri: ['Norway', 'Germany', 'Denmark'], moose: ['Sweden', 'Finland', 'Canada'], roo: ['New Zealand', 'South Africa', 'United States'], kiwi: ['Australia', 'United Kingdom', 'Japan'],
 maximum: ['United States', 'United Kingdom', 'Australia'], twonums: ['Poland', 'France', 'Netherlands'], oslash: ['Sweden or Finland', 'Iceland', 'Poland'], odots: ['Norway or Denmark', 'Poland', 'Czechia'], atilde: ['Spain', 'Mexico or Central America', 'Italy'],
 mailgreen: ['United Kingdom', 'Germany', 'Spain'], mailred: ['Ireland', 'Germany', 'France'], mailyellow: ['Ireland', 'United Kingdom', 'Poland'], mailblue: ['Canada', 'Ireland', 'Australia'],
-hr: ['Hungary', 'Romania', 'Poland'], ch: ['China', 'Czechia', 'Austria'], esp: ['Estonia', 'Ireland', 'Portugal'], yellowroad: ['Brazil', 'Argentina', 'Peru'], safrica: ['Australia', 'United Kingdom', 'Japan'], sunsouth: ['Southern hemisphere'], sunnorth: ['Northern hemisphere']};
+hr: ['Hungary', 'Romania', 'Poland'], ch: ['China', 'Czechia', 'Austria'], esp: ['Estonia', 'Ireland', 'Portugal'], yellowroad: ['Brazil', 'Argentina', 'Peru'], safrica: ['Australia', 'United Kingdom', 'Japan']};
 const VIEWS = {clues: [], flashcards: ['Flashcards', 'Look at the picture, say the country, then flip the card.', [[CLUES.length, 'clues to learn'], ['← →', 'still learning, or know it']]],
 quiz: ['Quiz me', 'Pick the best guess for each clue.', [[10, 'questions'], ['1–4', 'keys pick an answer']]], practice: ['Practice', 'Stand in a real place, look around, and work out where you are.', [[5, 'places in each game'], [33, 'countries'], ['360°', 'real photos']]],
 rush: ['Clue Rush', 'Name as many clues as you can before time runs out.', [[60, 'seconds'], ['+1', 'for each right answer'], ['1–4', 'keys pick an answer']]],
@@ -120,7 +117,7 @@ document.querySelector('.try').addEventListener('click', e => { const t = e.targ
 // The tiles under the hero. The clue of the day changes at midnight
 let open = false;
 function drawBento(){
-  const now = new Date(), day = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5), c = CLUES[day * 7 % CLUES.length], known = F.total - F.deck.length;
+  const now = new Date(), day = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5), c = CLUES[day * 5 % CLUES.length], known = F.total - F.deck.length;
   $('bento').innerHTML = `<button class="tile day" data-open="${open}" aria-expanded="${open}"><img src="img/${c[1]}.jpg" alt=""><span class="plate">${open ? `<small>${c[2]}</small><b>${c[3]}</b>` : `<small>Clue of the day. Where are you?</small><b>${c[2]}</b><small>Tap for the answer</small>`}</span></button>
     <a class="tile wide2" href="#practice"><img src="img/snorkel.jpg" alt=""><span class="plate"><b>Practice</b>Look around a real place and guess the country.</span></a>
     <a class="tile rusht" href="#rush"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#fff"/><path d="M50 50V14A36 36 0 1 1 14 50Z" fill="#ffc53d"/><path d="M50 50V20M50 50l17 10" stroke="#14211b" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="6" fill="#14211b"/></svg><b>Clue Rush</b><span>${rushBest ? `Your best: ${rushBest} in 60 seconds` : 'How many clues in 60 seconds?'}</span></a>
@@ -181,8 +178,7 @@ $('v-quiz').addEventListener('click', e => {
 
 // Clue Rush: 60 seconds, one point for each right answer. A wrong one shows the answer first, which costs time
 const RUSH = 60; let R = null, rushBest = 0; try { rushBest = +localStorage.getItem('waymark-rush') || 0 } catch {}
-// the two sun clues only have two answers to pick from, so they stay in the quiz
-const rushDeck = last => { const d = shuffle(CLUES.filter(c => c[0] !== 4).map(c => c[1])); if (d[0] === last) d.push(d.shift()); return d };
+const rushDeck = last => { const d = shuffle(CLUES.map(c => c[1])); if (d[0] === last) d.push(d.shift()); return d };
 const load = id => { const i = new Image(); i.src = `img/${id}.jpg`; return i.decode().catch(() => {}) };
 function rushMenu(){
   clearInterval(R?.tick); R = null;
