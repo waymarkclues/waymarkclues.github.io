@@ -48,7 +48,7 @@ nav a[aria-current]{background:var(--sign);color:#fff;box-shadow:inset 0 0 0 2px
 
 /* hero */
 .scene{position:relative;background:linear-gradient(var(--night),var(--night)),url(img/scene.jpg) 54% 100%/cover #83b9cf}
-.hero{min-height:max(620px,100svh);display:grid;justify-items:center;align-content:start;padding:clamp(100px,15svh,150px) 16px 0}
+.hero{min-height:calc(max(620px,100lvh) + var(--clock));display:grid;justify-items:center;align-content:start;padding:clamp(100px,15svh,150px) 16px 0}
 .gantry{position:relative;width:min(800px,100%)}
 .gantry::before,.gantry::after{content:"";position:absolute;top:-26px;height:calc(100% + clamp(110px,24svh,210px));width:16px;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#5d7480,#a9bcc5 38%,#6b818c 70%,#4e636e)}.gantry::before{left:7%}.gantry::after{right:7%}
 .gantry .sign{position:relative;z-index:1;padding:clamp(30px,4.4vw,46px) clamp(24px,5vw,56px) clamp(28px,4vw,42px);text-align:center;border-radius:26px}
@@ -96,7 +96,9 @@ input{flex:1;height:48px;border:0;background:none;padding:0 14px;font:500 17px I
 
 /* the Clues page snaps to the top, Pick your road and What do you see. index.html takes .snap off once you are in the clue list, so it scrolls normally */
 html.snap:has(#v-clues:not([hidden])){scroll-snap-type:y mandatory}
-#v-clues .hero,#v-clues .band{scroll-snap-align:start}#v-clues .band{padding-top:96px;scroll-margin-top:-96px;min-height:100svh}
+#v-clues .hero,#v-clues .band{scroll-snap-align:start}#v-clues .band{padding-top:calc(96px + var(--clock));scroll-margin-top:calc(-96px - var(--clock));min-height:100lvh}
+/* iPhone Safari also shows the page behind the clock, which lvh leaves out. So sections are that much taller on phones */
+:root{--clock:0px}@media(max-width:600px) and (pointer:coarse){:root{--clock:64px}}
 
 /* clue signs */
 .tools{position:sticky;top:84px;z-index:10;display:flex;gap:10px;align-items:center;margin:26px 0 30px;padding:8px;border-radius:18px;background:light-dark(#ffffffb8,#10242db8);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid light-dark(#fffc,#ffffff1f);box-shadow:var(--s1)}
@@ -181,7 +183,9 @@ h3{font-size:18px;font-weight:600;line-height:1.25;color:#dcefe5}.ans{font-size:
 .ring{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;border:4px solid var(--yellow);box-shadow:0 0 0 2px #14211b,inset 0 0 0 2px #14211b;pointer-events:none}
 
 /* footer: always starts below the first screen */
-.page{min-height:100svh}
+.page{min-height:100svh;background:var(--sky)}
+/* Safari paints the strip behind the clock in the body color, so match the sky while the scene is at the top */
+.insky:has(#v-clues:not([hidden])) body,body:has(#stage:not([hidden])),body:has(.doc){background:light-dark(#82bad1,#315265)}
 footer{position:relative;background:var(--road);color:#c5d0d4;padding:64px 0 28px;font-size:15px}
 footer::before{content:"";position:absolute;inset:22px 0 auto;height:6px;background:repeating-linear-gradient(90deg,var(--yellow) 0 54px,#0000 54px 96px)}
 .foot{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}footer .logo{color:#fff;margin-bottom:12px}footer h2{font-size:18px;color:#fff;margin-bottom:8px}
@@ -198,7 +202,7 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;pa
 .two{grid-template-columns:minmax(0,1fr)}.stage{align-items:start}.side::before,.side::after{display:none}.side .sign{padding:24px 26px 20px}.side ul,.side button{display:none}.two:has(#v-practice:not([hidden]) .spot) .side,.two:has(#v-practice:not([hidden]) .done) .side{display:none}.side h1{font-size:34px}.side p{margin-top:4px}.tools{flex-wrap:wrap}.tools input{flex-basis:100%}.modes button{min-height:240px}.modes button::before,.modes button::after{display:none}}
 @media(max-width:600px){.nav{gap:4px;height:56px}
 .tools{position:static}.find{flex-direction:column;background:none;padding:0;box-shadow:none}.find input{background:#fff;border-radius:12px;flex:none}.find:focus-within{box-shadow:none}.find input:focus{box-shadow:0 0 0 4px var(--yellow)}
-.hero{padding-top:98px;background-position:0 0,63% 100%}.bento{gap:14px}.day,.wide2,.rusht{grid-column:1/-1}.quizt,.cardst{padding:18px}.tile b{font-size:24px}.fan{width:84px;height:64px;right:30px}.quizt svg{width:130px}.stage{padding:82px 0 36px}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{padding-top:98px;background:linear-gradient(var(--night),var(--night)),url(img/scenetall.jpg) 63% 0/auto calc(max(620px,100svh)*1.2286) #4f5d66}.bento{gap:14px}.day,.wide2,.rusht{grid-column:1/-1}.quizt,.cardst{padding:18px}.tile b{font-size:24px}.fan{width:84px;height:64px;right:30px}.quizt svg{width:130px}.stage{padding:82px 0 36px}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
 .play:has(.spot):not([hidden]){min-height:calc(100svh - 94px);padding:12px}.stage:has(#v-practice:not([hidden]) .spot){padding-block:74px 20px}.result{flex-direction:column;align-items:stretch;gap:0}.result .say{font-size:15px;line-height:1.4}.result .say strong{font-size:19px}.result .row{margin-top:8px}.map{right:10px;bottom:10px;width:150px}.map.big{width:calc(100% - 20px)}.chart{height:105px}.big .chart{height:max(200px,34vh)}.less{display:block}.opts{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts button{min-height:54px;font-size:15.5px;padding:8px 12px}.modes{gap:14px;grid-template-columns:minmax(0,1fr)}.modes button{min-height:0;padding:22px 24px 20px}.modes svg{flex:none;height:84px;min-height:0}.modes b{font-size:36px}
 .tile.drive,.modes .drive{flex-direction:column;align-items:stretch;gap:16px;padding:20px}.tile.drive .week,.modes .drive .week{justify-content:space-between}.tile.drive>span:first-child,.modes .drive>span:first-child{flex:none}.stamps{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stamp{padding:6px 4px;font-size:12px}.stamp b{font-size:14.5px}.week{gap:6px}}
 @media(max-width:1020px){.streak:not([data-on=true]){display:none}}
