@@ -11,7 +11,7 @@
 --head:Overpass,"Highway Gothic",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.3,1.2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;touch-action:manipulation}/* no double-tap zoom. While playing, no pinch zoom either (the photo and map have their own) */
-body:has(.play:not([hidden],#v-passport)),body:has(.play:not([hidden],#v-passport)) :not(canvas){touch-action:pan-x pan-y}
+body:has(.play:not([hidden],#v-passport,#v-account)),body:has(.play:not([hidden],#v-passport,#v-account)) :not(canvas){touch-action:pan-x pan-y}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .in{max-width:1240px;margin:auto;width:min(1240px,100% - 32px)}
@@ -36,12 +36,17 @@ background:light-dark(#ffffffa8,#10242da8);-webkit-backdrop-filter:blur(18px) sa
 nav a:hover{background:light-dark(#0e5a3d1c,#ffffff1a)}nav a:active{transform:scale(.95)}
 nav a[aria-current]{background:var(--sign);color:#fff;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
 .yt{border-left:1px solid var(--line);border-radius:0;margin-left:4px}
+/* Learn opens a small menu */
+.learn{position:relative}.learn summary{min-height:44px;display:flex;align-items:center;gap:6px;padding:0 12px 0 16px;border-radius:12px;font-weight:600;font-size:15px;cursor:pointer;list-style:none;transition:background-color .2s}.learn summary::-webkit-details-marker{display:none}.learn summary:hover{background:light-dark(#0e5a3d1c,#ffffff1a)}
+.learn summary svg{width:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:rotate .2s}.learn[open] summary svg{rotate:180deg}.learn:has([aria-current]) summary{background:var(--sign);color:#fff;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
+.learn div{position:absolute;top:calc(100% + 14px);left:0;min-width:190px;display:grid;gap:4px;padding:8px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--s2)}.learn div a{justify-content:start}
+.signin{min-height:44px;display:grid;place-items:center;padding:0 16px;border-radius:12px;background:var(--yellow);color:var(--dark);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}.signin[data-in=true]{background:var(--well);color:var(--ink)}.signin[aria-current]{background:var(--sign);color:#fff;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
 /* phones and tablets: a sidebar that slides out */
 .open{display:none}.nav .open,.drawer button{width:44px;min-height:44px;padding:0;place-items:center;border:0;background:none;box-shadow:none}.nav .open svg,.drawer button svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .drawer{position:fixed;inset:0 auto 0 0;width:min(300px,84vw);height:100%;margin:0;padding:14px 16px 24px;border:0;border-radius:0 24px 24px 0;overflow-y:auto;overscroll-behavior:contain;background:var(--card);color:var(--ink);box-shadow:var(--s2);translate:-105%;transition:translate .28s cubic-bezier(.2,.8,.3,1),display .28s allow-discrete,overlay .28s allow-discrete}
 .drawer:popover-open{translate:0}@starting-style{.drawer:popover-open{translate:-105%}}
 .drawer::backdrop{background:#061a2b80}.drawer p{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;padding-left:16px}.drawer p b{font:800 24px/1 var(--head)}.drawer button{display:grid}
-.drawer nav{display:grid;gap:4px}.drawer nav a{justify-content:start;min-height:50px;font-size:17px}
+.drawer nav{display:grid;gap:4px}.drawer nav h2{font:700 14px/1 var(--head);color:var(--soft);margin:14px 0 4px;padding-left:16px}.drawer nav a{justify-content:start;min-height:50px;font-size:17px}
 
 /* anything that is a highway sign */
 .sign{background:linear-gradient(170deg,#12684780,#0a4a3200) var(--sign);color:#fff;border-radius:20px;box-shadow:inset 0 0 0 5px var(--sign),inset 0 0 0 8px #fff,var(--s2)}
@@ -182,6 +187,13 @@ h3{font-size:18px;font-weight:600;line-height:1.25;color:#dcefe5}.ans{font-size:
 @media(max-width:600px){.why>b{flex:none}.why{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}.why button{flex:none}.spot.hard:has(+.result [aria-pressed=true]) .map{width:112px}.spot.hard:has(+.result [aria-pressed=true]) .chart{height:84px}.spot.hard:has(+.result [aria-pressed=true]) .map .zoom{display:none}}
 .ring{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;border:4px solid var(--yellow);box-shadow:0 0 0 2px #14211b,inset 0 0 0 2px #14211b;pointer-events:none}
 
+/* challenges and live games: your column and your friend's */
+.vs li{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px}#v-practice .vs b{text-align:center;overflow-wrap:anywhere}.vs li:first-child b{font-size:16px!important;line-height:1.2!important}.vs i,.done b i{font-style:normal}
+.big{font:800 54px/1.1 var(--head);letter-spacing:.12em;margin:14px 0}.oops{color:light-dark(#b3310f,#ff9d80);font-weight:600}.oops:empty{display:none}.lobby p+p{margin-top:8px}.done .but{margin-top:16px}
+.code{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}.code label{font-weight:600}.code input{width:130px;height:50px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);font:700 20px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;text-align:center}
+#v-practice .opts [aria-pressed=true]{transition:none;border-color:var(--yellow);box-shadow:inset 0 0 0 2px var(--yellow)}.opts [data-them]:not([data-them=""])::after{content:attr(data-them);display:block;margin-top:2px;font-size:13px;font-weight:600}#p-n.live,#p-n.live~#p-s{font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:400px){#p-n.live,#p-n.live~#p-s{font-size:14px;line-height:1.3}#p-n.live{white-space:normal}#p-n.live~#p-s{white-space:pre;flex:none}}
+.acct{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}.acct h2{font-size:24px;margin-bottom:6px}.acct .oops{margin-top:10px;color:var(--ink)}.acct+.stamps{margin-top:26px}@media(max-width:600px){.vs li{grid-template-columns:minmax(0,1fr) 58px 58px;gap:8px}}.acct label{flex:1 1 150px;font-weight:600}.acct select{display:block;width:100%;height:52px;margin-top:6px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--well);color:var(--ink);font:16px Inter,system-ui,sans-serif}
+
 /* footer: always starts below the first screen */
 .page{min-height:100svh;background:var(--sky)}
 /* Safari paints the strip behind the clock in the body color, so match the sky while the scene is at the top */
@@ -205,7 +217,7 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;pa
 .hero{padding-top:98px;background:linear-gradient(var(--night),var(--night)),url(img/scenetall.jpg) 63% 0/auto calc(max(620px,100svh)*1.2286) #4f5d66}.bento{gap:14px}.day,.wide2,.rusht{grid-column:1/-1}.quizt,.cardst{padding:18px}.tile b{font-size:24px}.fan{width:84px;height:64px;right:30px}.quizt svg{width:130px}.stage{padding:82px 0 36px}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
 .play:has(.spot):not([hidden]){min-height:calc(100svh - 94px);padding:12px}.stage:has(#v-practice:not([hidden]) .spot){padding-block:74px 20px}.result{flex-direction:column;align-items:stretch;gap:0}.result .say{font-size:15px;line-height:1.4}.result .say strong{font-size:19px}.result .row{margin-top:8px}.map{right:10px;bottom:10px;width:150px}.map.big{width:calc(100% - 20px)}.chart{height:105px}.big .chart{height:max(200px,34vh)}.less{display:block}.opts{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.opts button{min-height:54px;font-size:15.5px;padding:8px 12px}.modes{gap:14px;grid-template-columns:minmax(0,1fr)}.modes button{min-height:0;padding:22px 24px 20px}.modes svg{flex:none;height:84px;min-height:0}.modes b{font-size:36px}
 .tile.drive,.modes .drive{flex-direction:column;align-items:stretch;gap:16px;padding:20px}.tile.drive .week,.modes .drive .week{justify-content:space-between}.tile.drive>span:first-child,.modes .drive>span:first-child{flex:none}.stamps{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stamp{padding:6px 4px;font-size:12px}.stamp b{font-size:14.5px}.week{gap:6px}}
-@media(max-width:1020px){.streak:not([data-on=true]){display:none}}
+@media(max-width:1020px){.streak:not([data-on=true]),.signin[data-in=true]{display:none}}@media(max-width:400px){.nav.hot:has(.signin[data-in=false]) .logo span{display:none}}#v-account .acct{margin:0;padding:0;border:0}
 @media(hover:none){.less{display:block}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-height:480px){.spot.hard{min-height:205px}.chart{height:105px}.big .chart{height:120px}}

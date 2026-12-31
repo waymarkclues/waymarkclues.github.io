@@ -5,10 +5,10 @@
 <meta name="description" content="42 picture clues for GeoGuessr, with flashcards, a quiz and real places to practice in. From the Waymark Shorts.">
 <meta property="og:title" content="Waymark cheat sheet"><meta property="og:description" content="42 picture clues for GeoGuessr, with flashcards, a quiz and practice."><meta property="og:image" content="https://waymarkclues.github.io/img/hero.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg" media="(min-width:601px)"><link rel="preload" as="image" href="img/scenetall.jpg" media="(max-width:600px)"><link rel="stylesheet" href="style.css?v=9">
+<link rel="icon" href="img/icon.svg"><link rel="preload" as="image" href="img/scene.jpg" media="(min-width:601px)"><link rel="preload" as="image" href="img/scenetall.jpg" media="(max-width:600px)"><link rel="stylesheet" href="style.css?v=10">
 </head><body>
-<div class="nav"><button class="open" popovertarget="drawer" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="logo" href="#clues" aria-label="Waymark home"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#c)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><nav aria-label="Sections"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#rush">Clue Rush</a><a href="#practice">Road Trip</a></nav><a class="yt" href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></div>
-<div class="drawer" id="drawer" popover><p><b>Waymark</b><button popovertarget="drawer" popovertargetaction="hide" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></p><nav aria-label="Menu"><a href="#clues">Clues</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#rush">Clue Rush</a><a href="#practice">Road Trip</a><a href="#passport">Passport</a><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></nav></div>
+<div class="nav"><button class="open" popovertarget="drawer" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="logo" href="#clues" aria-label="Waymark home"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="c"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#c)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><nav aria-label="Sections"><a href="#clues">Clues</a><details class="learn"><summary>Learn<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#rush">Clue Rush</a></div></details><a href="#practice">Road Trip</a></nav><a class="yt" href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></div>
+<div class="drawer" id="drawer" popover><p><b>Waymark</b><button popovertarget="drawer" popovertargetaction="hide" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></p><nav aria-label="Menu"><a href="#clues">Clues</a><a href="#practice">Road Trip</a><a href="#passport">Passport</a><h2>Learn</h2><a href="#flashcards">Flashcards</a><a href="#quiz">Quiz</a><a href="#rush">Clue Rush</a><h2>More</h2><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></nav></div>
 <div class="page">
 <div id="v-clues"><header class="scene hero"><div class="gantry"><div class="sign"><h1>Know where you are.</h1><p>42 picture clues for GeoGuessr. Type what you see and get the country.</p>
 <form class="find" id="find" role="search"><input id="hq" type="search" placeholder="Try yellow, pole or Chile" aria-label="Search clues" autocomplete="off"><button class="go" id="hgo">Show all 42</button></form>
@@ -18,14 +18,16 @@
 <div class="tools"><input id="q" type="search" placeholder="Search clues" aria-label="Search clues" autocomplete="off"><div class="kinds" id="kinds" role="group" aria-label="Filter clues"></div></div>
 <div class="grid" id="list" aria-live="polite"></div><p id="none" hidden>No clue for that yet. Try a color, an object or a country.</p></section></main></div>
 <main class="scene stage" id="stage" hidden><div class="in two"><div class="side"><div class="sign"><h1 id="title"></h1><p id="intro"></p><ul id="facts"></ul><button id="hidesign">Hide sign</button></div><button class="showsign" id="showsign"><b aria-hidden="true">→</b><span>Show sign</span></button></div>
-<div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div><div class="play q" id="v-rush" hidden></div><div class="play" id="v-practice" hidden></div><div class="play" id="v-passport" hidden></div></div></main>
+<div class="play" id="v-cards" hidden></div><div class="play q" id="v-quiz" hidden></div><div class="play q" id="v-rush" hidden></div><div class="play" id="v-practice" hidden></div><div class="play" id="v-passport" hidden></div><div class="play" id="v-account" hidden></div></div></main>
 </div>
 <footer><div class="in"><div class="foot"><div><a class="logo" href="#clues"><svg viewBox="145 65 510 680" aria-hidden="true"><path d="M400 745C345 635 145 510 145 320a255 255 0 0 1 510 0c0 190-200 315-255 425Z" fill="#ff5a36"/><clipPath id="d"><circle cx="400" cy="320" r="190"/></clipPath><g clip-path="url(#d)"><path fill="#ffe3a3" d="M200 120h400v400H200z"/><path d="m200 340 100-105 90 90 100-120 110 130v185H200Z" fill="#3e9b6e"/><path d="M378 312h44l108 208H270Z" fill="#14181c"/><path d="M393 335h14l5 50h-24Zm-8 85h30l9 100h-48Z" fill="#ffc53d"/></g></svg><span>Waymark</span></a><p>Learn to read the world, one clue at a time.</p></div>
 <div><h2>Learn</h2><ul><li><a href="#clues">Clues</a></li><li><a href="#flashcards">Flashcards</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#rush">Clue Rush</a></li><li><a href="#practice">Road Trip</a></li><li><a href="#passport">Passport</a></li></ul></div>
 <div><h2>Waymark</h2><ul><li><a href="https://www.youtube.com/channel/UCYiub5kdVBzq9lqNI4kMzOg">YouTube</a></li><li><a href="credits.html">Photo credits</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div></div>
 <div class="end"><span>© 2026 Waymark</span><span>Not affiliated with GeoGuessr or Google. Map: Natural Earth.</span></div></div></footer>
-<script src="progress.js?v=3"></script>
+<script src="progress.js?v=4"></script>
+<script src="firebase.js?v=1"></script>
+<script src="account.js?v=1"></script>
 <script src="stamps.js?v=1"></script>
 <script>{
 const KINDS = ['Signs and letters', 'Poles and posts', 'Cars', 'Roads'];
@@ -88,13 +90,14 @@ hr: ['Hungary', 'Romania', 'Poland'], ch: ['China', 'Czechia', 'Austria'], esp: 
 const VIEWS = {clues: [], flashcards: ['Flashcards', 'Look at the picture, say the country, then flip the card.', [[CLUES.length, 'clues to learn'], ['← →', 'still learning, or know it']]],
 quiz: ['Quiz me', 'Pick the best guess for each clue.', [[10, 'questions'], ['1–4', 'keys pick an answer']]], practice: ['Road Trip', 'Practice in real places. Look around and work out where you are.', [[5, 'places in each game'], [33, 'countries'], ['360°', 'real photos']]],
 rush: ['Clue Rush', 'Name as many clues as you can before time runs out.', [[60, 'seconds'], ['+1', 'for each right answer'], ['1–4', 'keys pick an answer']]],
-passport: ['Passport', 'Get a country right in Road Trip and it stamps your passport.', []]};
+passport: ['Passport', 'Get a country right in Road Trip and it stamps your passport.', []],
+account: ['Account', 'Keep your streak, stamps and scores on every device.', []]};
 function $0(i){ return document.getElementById(i) }
 const $ = $0, plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), clue = id => CLUES.find(c => c[1] === id);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a };
 const chips = on => ['All', ...KINDS].map((k, i) => `<button data-k="${i-1}" aria-pressed="${on === i-1}">${k}</button>`).join('');
 const bar = (n, of) => `<div class="track"><i style="width:${n / of * 100}%"></i></div>`;
-const view = () => { const h = location.hash.slice(1); return h === 'daily' ? 'practice' : h in VIEWS ? h : 'clues' };
+const view = () => { const h = location.hash.slice(1); return h === 'daily' || /^(beat|room)=/.test(h) ? 'practice' : h === 'account' && !WaymarkFirebase.on ? 'passport' : h in VIEWS ? h : 'clues' };
 
 // Clues
 let kind = -1;
@@ -171,7 +174,7 @@ $('v-quiz').addEventListener('click', e => {
   else if (b.dataset.q === 'new') { Q = newQuiz(); drawQuiz('[data-o]'); top0(); }
   else {
     Q.at++; const n = Q.qs.filter(right).length;
-    if (Q.at === LEN && n > best) { best = n; try { localStorage.setItem('waymark-best', n) } catch {} }
+    if (Q.at === LEN && n > best) { best = n; try { localStorage.setItem('waymark-best', n) } catch {} dispatchEvent(new Event('waymark')) }
     drawQuiz(Q.at < LEN ? '[data-o]' : 'h2'); $('v-quiz').scrollIntoView();
   }
 });
@@ -204,7 +207,7 @@ function rushPick(i){
   setTimeout(() => { if (R === r) rushNext() }, ok ? 350 : 1500);
 }
 function rushEnd(){
-  const {score, miss, tick} = R, top = score > rushBest; clearInterval(tick); R = null; if (top) { rushBest = score; try { localStorage.setItem('waymark-rush', score) } catch {} }
+  const {score, miss, tick} = R, top = score > rushBest; clearInterval(tick); R = null; if (top) { rushBest = score; try { localStorage.setItem('waymark-rush', score) } catch {} dispatchEvent(new Event('waymark')) }
   $('v-rush').innerHTML = `<div class="done"><h2 tabindex="-1">${score} clue${score === 1 ? '' : 's'}</h2><p>${top ? 'That’s your best score yet.' : `Your best is ${rushBest}.`}${miss.length ? ' Here’s what to look at again.' : ''}</p><div class="row"><a class="btn" href="#flashcards">Flashcards</a><button data-r="go" class="go">Play again</button></div>${miss.length ? `<ul>${miss.map(id => { const c = clue(id); return `<li><img src="img/${id}.jpg" alt="" width="880" height="660"><span>${c[2]}<br><strong>${c[3]}</strong></span></li>` }).join('')}</ul>` : ''}</div>`;
   $('v-rush').querySelector('h2').focus({preventScroll: true}); top0();
 }
@@ -213,6 +216,8 @@ $('v-rush').addEventListener('click', e => { const b = e.target.closest('button'
 // Streak and passport. progress.js keeps the numbers, this draws them
 const FLAME = '<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M13 1c1 6 9 9 9 17a10 10 0 0 1-20 0c0-4 2-7 4-9 0 3 1 4 3 5 1-5 0-9 4-13Z" fill="#ff5a36"/><path d="M12 27a5 5 0 0 1-5-5c0-3 3-4 4-8 3 2 6 5 6 8a5 5 0 0 1-5 5Z" fill="#ffc53d"/></svg>';
 const chip = document.createElement('a'); chip.className = 'streak'; chip.href = '#passport'; document.querySelector('.nav nav').after(chip);
+// Sign in, or Account once you're in. Only there when accounts are on
+const sign = document.createElement('a'), sign2 = sign.cloneNode(); sign.className = 'signin'; sign.href = sign2.href = '#account'; if (WaymarkFirebase.on) { document.querySelector('.nav').append(sign); document.querySelector('.drawer nav a[href="#passport"]').after(sign2) }
 function drawMe(){
   const d = Waymark.status(), l = Waymark.level(d.count), days = Waymark.days(d.streak);
   chip.innerHTML = d.streak ? `${FLAME}<b>${d.streak}</b>` : 'Passport'; chip.dataset.on = !!d.streak; d.streak ? chip.setAttribute('aria-label', `${days}. Open your passport`) : chip.removeAttribute('aria-label');
@@ -223,29 +228,58 @@ function drawMe(){
   $('v-passport').innerHTML = `<div class="level"><h2>${l.name}</h2><p>${l.next ? `${l.left} more stamp${l.left === 1 ? '' : 's'} to ${l.next}` : 'You have every stamp'}</p></div>${bar(l.next ? d.count - l.from : 1, l.next ? l.to - l.from : 1)}
     <div class="drive">${Waymark.week()}<a class="btn go" href="#daily">${d.done ? 'See today’s result' : 'Drive today'}</a></div>
     <div class="stamps" role="list">${got.map(([c, day]) => `<span class="stamp" role="listitem">${Waymark.art(c)}<b>${c}</b>${Waymark.date(day)}</span>`).join('')}${'<span class="stamp blank" aria-hidden="true"></span>'.repeat(blank)}</div>
-    <p class="but">You can miss one day a week: your spare tire covers it. Everything here is saved in this browser only.</p>`;
+    <p class="but">You can miss one day a week: your spare tire covers it.</p>${!AC.on ? accountBox() : AC.in ? '' : '<p class="but"><a href="#account">Sign in</a> to keep your passport on every device.</p>'}`;
+  sign.textContent = sign2.textContent = AC.in ? 'Account' : 'Sign in'; sign.dataset.in = AC.in; if (!($('ageform') && sure === 'age')) $('v-account').innerHTML = AC.on ? accountBox() : '';
   if (view() === 'passport') drawFacts();
 }
 const drawFacts = () => { const d = Waymark.status(); $('facts').innerHTML = [[d.streak, 'day streak'], [d.best, 'longest streak'], [d.count, `of ${Waymark.TOTAL} stamps`]].map(([n, x]) => `<li><b>${n}</b>${x}</li>`).join('') };
+const learn = document.querySelector('.learn'); document.addEventListener('click', e => { if (!e.target.closest('.learn > summary')) learn.open = false }); document.addEventListener('keydown', e => { if (e.key === 'Escape' && learn.open) { learn.open = false; learn.firstElementChild.focus() } });
 document.querySelector('.drawer nav').addEventListener('click', e => { if (e.target.closest('a')) $('drawer').hidePopover?.() });
 // older iPhones need this too, or a pinch zooms the page in the middle of a game
 document.addEventListener('gesturestart', e => { if (document.querySelector('.play:not([hidden],#v-passport)')) e.preventDefault() }, {passive: false});
-addEventListener('waymark', drawMe); addEventListener('storage', drawMe); addEventListener('visibilitychange', () => { if (!document.hidden) drawMe() });
+addEventListener('waymark', () => { const s = Waymark.all().top; best = s.quiz; rushBest = s.rush; drawMe(); if (view() === 'clues') drawBento(); window.practiceGame?.menu() });
+// Accounts: account.js does the work, this is what you see. Hidden until firebase.js is filled in
+const AC = WaymarkAccount; let sure = '', said = '', busy = false;
+const accountBox = () => {
+  const b = (a, t, go) => `<button data-a="${a}" ${go ? 'class="go"' : ''} ${busy ? 'disabled' : ''}>${t}</button>`, some = Waymark.any(Waymark.all()), box = (h, p, row) => `<div class="acct"><h2>${h}</h2><p>${p}</p><div class="row">${row}</div><p class="oops" role="status">${said}</p></div>`;
+  if (sure === 'wipe') return box('Delete your progress?', `${AC.in ? 'This deletes it on all your devices.' : 'This deletes your streak, stamps and scores.'} Today’s finished drive stays. You can’t undo this.`, b('no', 'Keep it', 1) + b('wipe2', 'Yes, delete it'));
+  if (sure === 'gone') return box('Delete your account?', 'This deletes your login and the progress saved in your account. The copy on this device stays. You can’t undo this.', b('no', 'Keep my account', 1) + b('gone2', 'Confirm with Google'));
+  if (AC.in) return AC.ask ? box('Add this device’s progress?', 'This device has progress that isn’t in your account. If you keep it separate, it comes back when you sign out.', b('apart', 'Keep separate') + b('add', 'Add to my account', 1)) : box('Your account', AC.state === 'offline' ? 'Couldn’t reach your account. Your progress is saved in this browser, and we’ll try again.' : AC.state ? 'Your progress is saved to your account.' : 'Saving your progress…', b('out', 'Sign out') + b('wipe', 'Delete progress') + b('gone', 'Delete account'));
+  if (sure === 'age') return `<form class="acct" id="ageform"><h2>When were you born?</h2>${said ? `<p class="oops">${said}</p>` : ''}<p>We use this once, on this device, and never save or send it.</p><div class="row"><label>Month<select id="agem" required><option value=""></option>${Array.from({length: 12}, (_, i) => `<option value="${i}">${new Date(2000, i, 1).toLocaleString('en-US', {month: 'long'})}</option>`).join('')}</select></label><label>Year<select id="agey" required><option value=""></option>${Array.from({length: 110}, (_, i) => `<option>${new Date().getFullYear() - i}</option>`).join('')}</select></label></div><div class="row"><button type="button" data-a="no">Cancel</button><button class="go">Continue</button></div></form>`;
+  if (sure === 'google') return box('Continue with Google', 'We only ask for your email, to sign you in. By continuing, you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy policy</a>.', b('no', 'Cancel') + b('make', 'Continue with Google', 1));
+  const wipe = some ? b('wipe', 'Delete progress') : '';
+  if (!AC.on) return some ? box('Saved in this browser only', 'Your streak, stamps and scores stay on this device.', wipe) : '';
+  if (AC.may() === 0) return box('Saved on this device', 'You can’t have an account yet, but the whole game is yours to play.', wipe);
+  return box('Keep it on every device', 'An account saves your streak, stamps and scores. You can play everything without one.', b('up', 'Sign up', 1) + b('in', 'Sign in') + wipe);
+};
+const oops = e => /popup-closed|cancelled/.test(e?.code) ? 'Sign in didn’t finish. Try again.' : /popup-blocked/.test(e?.code) ? 'Your browser blocked the Google window. Allow pop-ups, then try again.' : /not-supported|disallowed/.test(e?.code) ? 'Google sign in doesn’t work in this browser. Try Safari or Chrome.' : e?.code === 'other-account' ? 'That was a different Google account, so nothing was deleted.' : 'Couldn’t connect. Check your connection and try again.';
+async function account(a){
+  if (busy) return; said = ''; const run = async (f, ok) => { busy = true; drawMe(); try { const r = await f(); sure = ''; said = ok?.(r) || '' } catch (e) { console.warn('Account:', e.message); if (e.code === 'no-account') { sure = AC.may() === 1 ? 'google' : 'age'; said = 'That Google account doesn’t have a Waymark account yet. You can make one here.' } else said = oops(e) } busy = false; drawMe() };
+  if (a === 'up') sure = AC.may() === 1 ? 'google' : 'age'; else if (a === 'no') sure = ''; else if (a === 'wipe' || a === 'gone') sure = a; else if (a === 'apart') AC.apart();
+  else if (a === 'in') return run(() => AC.enter(false)); else if (a === 'make') return run(() => AC.enter(true), made => made ? 'Account made.' : 'You already had an account, so we signed you in.');
+  else if (a === 'add') return run(AC.add); else if (a === 'wipe2') return run(AC.wipe, () => 'Your progress is deleted.');
+  else if (a === 'out') return run(AC.signOut, r => r.left ? 'You’re signed out. Some progress couldn’t be saved to your account, so it’s still on this device.' : r.back ? 'You’re signed out. The progress you kept separate is back.' : 'You’re signed out. Your progress is saved in your account.');
+  else if (a === 'gone2') return run(async () => { await AC.remove(); window.WaymarkRooms?.forget().catch(() => {}) }, () => 'Your account is deleted.');
+  if (sure === 'google' || sure === 'gone') AC.ready().catch(() => {}); drawMe(); document.querySelector('.acct :is(select,button)')?.focus({preventScroll: true});
+}
+$('stage').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) account(b.dataset.a) });
+$('stage').addEventListener('submit', e => { if (e.target.id !== 'ageform') return; e.preventDefault(); const m = $('agem').value, y = $('agey').value; if (m === '' || !y) return; said = ''; sure = AC.born(+m, +y) ? 'google' : ''; if (sure) AC.ready().catch(() => {}); drawMe() });
+addEventListener('waymark-account', drawMe); addEventListener('storage', drawMe); addEventListener('visibilitychange', () => { if (!document.hidden) drawMe() });
 
 // Road Trip (it used to be called Practice, and its address is still #practice) lives in practice.js and only loads when someone opens the tab
 let P;
 function openPractice(){
   if (P) return P; const box = $('v-practice'); box.innerHTML = '<p>Loading Road Trip…</p>';
-  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=8'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
+  P = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'practice.js?v=9'; s.onload = ok; s.onerror = no; document.head.append(s) }).then(() => Practice(box, CLUES)).then(g => window.practiceGame = g)
     .catch(() => { P = null; box.innerHTML = '<p>Road Trip didn’t load. Check your connection.</p><div class="row"><button class="go">Try again</button></div>'; box.querySelector('button').onclick = openPractice; });
   return P;
 }
 function show(){
-  const daily = location.hash === '#daily'; if (daily) history.replaceState(null, '', '#practice');
+  const daily = location.hash === '#daily', [, link, code] = /^#(beat|room)=([\w.-]+)$/.exec(location.hash) || []; if (daily || link === 'beat') history.replaceState(null, '', '#practice');
   const v = view(), [t, line, facts] = VIEWS[v], home = v === 'clues'; $('v-clues').hidden = !home; $('stage').hidden = home; if (home) drawBento();
   else { $('title').textContent = t; $('intro').textContent = line; $('facts').innerHTML = facts.map(([n, x]) => `<li><b>${n}</b>${x}</li>`).join('') }
-  $('v-cards').hidden = v !== 'flashcards'; $('v-quiz').hidden = v !== 'quiz'; $('v-rush').hidden = v !== 'rush'; rushMenu(); $('v-practice').hidden = v !== 'practice'; $('v-passport').hidden = v !== 'passport'; if (v === 'passport') drawFacts(); if (v === 'practice') openPractice().then(() => daily ? window.practiceGame?.daily() : window.practiceGame?.menu()); document.title = home ? 'Waymark cheat sheet' : `${t} · Waymark`;
-  document.querySelectorAll('nav a,.streak').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('v-cards').hidden = v !== 'flashcards'; $('v-quiz').hidden = v !== 'quiz'; $('v-rush').hidden = v !== 'rush'; rushMenu(); $('v-practice').hidden = v !== 'practice'; $('v-passport').hidden = v !== 'passport'; $('v-account').hidden = v !== 'account'; if (v === 'passport') drawFacts(); if (v === 'practice') openPractice().then(() => link === 'beat' ? window.practiceGame?.dare(code) : link ? window.practiceGame?.room(code) : daily ? window.practiceGame?.daily() : window.practiceGame?.menu()); document.title = home ? 'Waymark cheat sheet' : `${t} · Waymark`;
+  document.querySelector('.learn').open = false; document.querySelectorAll('nav a,.streak,.signin').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
 const top0 = () => scrollTo({top: 0, behavior: 'instant'});
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === '#' + view()) { e.preventDefault(); scrollTo(0, 0) } });
@@ -267,5 +301,5 @@ const start = d => {
   F = d?.F?.deck?.every(clue) ? d.F : newDeck(-1); Q = d?.Q?.qs?.every(q => clue(q.id)) ? d.Q : newQuiz();
   drawClues(); drawCards(); drawQuiz(); drawMe(); show();
 };
-start(); hot?.ready ? hot.ready(d => d && 'Q' in d && start(d)) : hot?.data && start(hot.data);
+start(); AC.sync(); hot?.ready ? hot.ready(d => d && 'Q' in d && start(d)) : hot?.data && start(hot.data);
 }</script></body></html>
