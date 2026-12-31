@@ -26,7 +26,7 @@ function pick(day, answer, ok, of){
   m.drive.picks.push(answer); m.drive.right += ok ? 1 : 0;
   if (m.drive.picks.length === of && day > m.last) {
     const gap = day - m.last, spare = m.last && gap === 2 && spareFor(m, day - 1); if (spare) m.spare = day - 1;
-    m.streak = m.last && (gap === 1 || spare) ? m.streak + 1 : 1; m.best = Math.max(m.best, m.streak); m.last = day; m.log = [...m.log, day].slice(-14);
+    m.streak = m.last && (gap === 1 || spare) ? m.streak + 1 : 1; m.best = Math.max(m.best, m.streak); m.last = day; m.log = [...new Set([...m.log, day])]; // every day is kept, so the streak can be worked out again later
   }
   save(m);
 }
