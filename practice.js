@@ -1,4 +1,4 @@
-// Practice: stand in a real place and guess where it is. Easy = four countries, Hard = a pin on the map.
+// Road Trip (called Practice before Dec 30, 2026): stand in a real place and guess where it is. Easy = four countries, Hard = a pin on the map.
 // Places are in places.json (made by scripts/practice/build.py), the map is map.json (Natural Earth, public domain).
 window.Practice = async (root, clues) => {
 const [PLACES, MAP] = await Promise.all(['places.json', 'map.json'].map(f => fetch(f).then(r => { if (!r.ok) throw Error(f); return r.json() })));
